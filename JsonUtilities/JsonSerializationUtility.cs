@@ -20,5 +20,11 @@ namespace HyRest.Utilities
             => JsonSerializer.Serialize(item, Options);
         public static string? Serialize(object item)
             => JsonSerializer.Serialize(item, Options);
+        public static string? Serialize(object item, Type type)
+            => JsonSerializer.Serialize(item, type, Options);
+        public static object? Deserialize(string json, Type type)
+            => JsonSerializer.Deserialize(json, type, Options);
+        public static T? Deserialize<T>(string json)
+            => JsonSerializer.Deserialize<T>(json, Options);
     }
 }
