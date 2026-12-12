@@ -5,7 +5,7 @@ namespace HyRest;
 /// <summary>
 /// Base abstract class for all model colletions, for Documents, Keywords, etc.
 /// </summary>
-/// <typeparam name="IOnBaseItem"></typeparam>
+/// <typeparam name="T">The item model type.</typeparam>
 public abstract class OnBaseItemCollection<T> : OnBaseItemCollection
     where T : class, IOnBaseItem
 {

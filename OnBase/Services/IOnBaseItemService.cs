@@ -5,11 +5,10 @@ using Ternary.Data.Conversion.Extensions;
 namespace HyRest;
 
 /// <summary>
-/// Represents the base abstract class for retrieving collections of items.
+/// Base class for HyRest objects that wrap an OnBase item model, such as a document or a keyword.
 /// </summary>
-/// <typeparam name="IHylandRestAPI"></typeparam>
-/// <typeparam name="IOnBaseModule"></typeparam>
-/// <typeparam name="IOnBaseItemService"></typeparam>
+/// <typeparam name="TModule">The module the items belong to.</typeparam>
+/// <typeparam name="TItem">The model type wrapped.</typeparam>
 public abstract class OnBaseItemService<TModule,TItem> : OnBaseRestService, IOnBaseItemService
     where TModule : class, IOnBaseModule
     where TItem : class, IOnBaseItem

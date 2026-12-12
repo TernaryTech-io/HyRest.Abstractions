@@ -8,6 +8,7 @@ namespace HyRest.Utilities;
 public class EnumToStringWithSpace<TEnum> : JsonConverter<TEnum>
     where TEnum : Enum
 {
+    /// <inheritdoc />
     public override TEnum? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
     {
         if (reader.TokenType == JsonTokenType.Null)
@@ -23,6 +24,7 @@ public class EnumToStringWithSpace<TEnum> : JsonConverter<TEnum>
         else
             return default;
     }
+    /// <inheritdoc />
     public override void Write(Utf8JsonWriter writer, TEnum value, JsonSerializerOptions options)
     {
         if (value == null)
@@ -35,6 +37,7 @@ public class EnumToStringWithSpace<TEnum> : JsonConverter<TEnum>
 }
 public class StreamToBase64StringConverter : JsonConverter<Stream>
 {
+    /// <inheritdoc />
     public override Stream? Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
     {
         if (reader.TokenType == JsonTokenType.Null)
@@ -51,6 +54,7 @@ public class StreamToBase64StringConverter : JsonConverter<Stream>
         return new MemoryStream(bytes);
     }
 
+    /// <inheritdoc />
     public override void Write(Utf8JsonWriter writer, Stream value, JsonSerializerOptions options)
     {
         if (value == null)
@@ -70,6 +74,7 @@ public class StreamToBase64StringConverter : JsonConverter<Stream>
 public class StructToStringConverter<T> : JsonConverter<T>
     where T : struct, IBaseStruct
 {
+    /// <inheritdoc />
     public override T Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
     {
         if (reader.TokenType != JsonTokenType.String)
@@ -80,6 +85,7 @@ public class StructToStringConverter<T> : JsonConverter<T>
             ? item
             : throw new JsonException($"'{strValue}' is not a known {typeof(T).Name}.");
     }
+    /// <inheritdoc />
     public override void Write(Utf8JsonWriter writer, T value, JsonSerializerOptions options)
     {
         writer.WriteStringValue(value.ToString());
@@ -88,6 +94,7 @@ public class StructToStringConverter<T> : JsonConverter<T>
 
 public class TypeToStringConverter : JsonConverter<Type>
 {
+    /// <inheritdoc />
     public override Type Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
     {
         if (reader.TokenType != JsonTokenType.String)
@@ -98,6 +105,7 @@ public class TypeToStringConverter : JsonConverter<Type>
         return type;
     }   
 
+    /// <inheritdoc />
     public override void Write(Utf8JsonWriter writer, Type value, JsonSerializerOptions options)
     {
         writer.WriteStringValue(value.FullName);

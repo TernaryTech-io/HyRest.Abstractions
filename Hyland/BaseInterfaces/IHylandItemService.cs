@@ -20,7 +20,7 @@ public abstract class HylandItemCollectionService<TModule, TItem> : HylandRestSe
     /// <summary>
     /// Search the collection for the item. 
     /// </summary>
-    /// <param name="Identifier">Can be Id, Name or System Name</param>
+    /// <param name="identifier">The id, name or system name.</param>
     /// <returns></returns>
     public abstract TItem? Find(string identifier);
     IEnumerator<TItem> IEnumerable<TItem>.GetEnumerator()

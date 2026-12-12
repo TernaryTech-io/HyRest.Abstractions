@@ -28,7 +28,7 @@ public interface IHylandClientOptions
     /// </summary>
     int RequestTimeOut { get; set; }
     /// <summary>
-    /// Tenant Name, required for the Identity Admin App & Module
+    /// Tenant name, required for the Identity Admin app and module.
     /// </summary>
     string Tenant { get; set; }
 }
