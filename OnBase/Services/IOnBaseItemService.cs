@@ -1,6 +1,6 @@
 ﻿
 using System.Text.Json.Serialization;
-using Ternary.DataConversions.Extensions;
+using Ternary.Data.Conversion.Extensions;
 
 namespace HyRest;
 
