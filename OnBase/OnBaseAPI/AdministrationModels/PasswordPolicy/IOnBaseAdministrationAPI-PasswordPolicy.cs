@@ -30,7 +30,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </exception>
     [Headers("Accept: application/json")]
     [Get("/onbase/administration/api/password-policies")]
-    Task<ApiResponse<PasswordPolicyCollectionModel>> PasswordPoliciesGet([Query(CollectionFormat.Multi)] IEnumerable<string> ids, [Query] int? limit, [Query] string lastValue, [Query] bool? descendingOrder);
+    Task<ApiResponse<PasswordPolicyCollectionModel>> PasswordPoliciesGet([Query(CollectionFormat.Multi)] IEnumerable<string>? ids = null, [Query] int? limit = null, [Query] string? lastValue = null, [Query] bool? descendingOrder = null);
 
     /// <summary>Creates a password policy.</summary>
     /// <remarks>Creates a password policy.</remarks>
@@ -115,7 +115,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </exception>
     [Headers("Accept: application/json")]
     [Get("/onbase/administration/api/password-policies/{passwordPolicyId}")]
-    Task<ApiResponse<PasswordPolicyModel>> PasswordPoliciesGet2(string passwordPolicyId, [Header("X-Custom-Content-Hash")] string x_Custom_Content_Hash);
+    Task<ApiResponse<PasswordPolicyModel>> PasswordPoliciesGet2(string passwordPolicyId, [Header("X-Custom-Content-Hash")] string? x_Custom_Content_Hash = null);
 
     /// <summary>Replace an existing password policy.</summary>
     /// <remarks>Replace an existing password policy.</remarks>
@@ -151,7 +151,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </exception>
     [Headers("Accept: application/json", "Content-Type: application/json")]
     [Put("/onbase/administration/api/password-policies/{passwordPolicyId}")]
-    Task<ApiResponse<PasswordPolicyModel>> PasswordPoliciesPut2(string passwordPolicyId, [Body] PasswordPolicyModel body, [Header("X-Custom-Content-Hash")] string x_Custom_Content_Hash);
+    Task<ApiResponse<PasswordPolicyModel>> PasswordPoliciesPut2(string passwordPolicyId, [Body] PasswordPolicyModel body, [Header("X-Custom-Content-Hash")] string? x_Custom_Content_Hash = null);
 
     /// <summary>Update system password policy</summary>
     /// <remarks>Update system password policy</remarks>

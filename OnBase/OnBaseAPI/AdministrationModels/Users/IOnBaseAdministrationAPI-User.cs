@@ -31,7 +31,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </exception>
     [Headers("Accept: application/json")]
     [Get("/onbase/administration/api/users")]
-    Task<ApiResponse<UserCollectionModel>> UsersGet([Query(CollectionFormat.Multi)] IEnumerable<string>? ids = null, [Query] bool? serviceAccount = null, [Query] int? limit = null, [Query] string? lastValue = null, [Query] bool? descendingOrder = true);
+    Task<ApiResponse<UserCollectionModel>> UsersGet([Query(CollectionFormat.Multi)] IEnumerable<string>? ids = null, [Query] bool? serviceAccount = null, [Query] int? limit = null, [Query] string? lastValue = null, [Query] bool? descendingOrder = null);
 
     /// <summary>Creates a new user.</summary>
     /// <remarks>Creates a new user based on the model that is sent in the request.</remarks>
@@ -131,7 +131,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </exception>
     [Headers("Accept: application/json", "Content-Type: application/json")]
     [Put("/onbase/administration/api/users/{userId}")]
-    Task<ApiResponse<UserModel>> UsersPut(string userId, [Body] UserModel body, [Header("X-Custom-Content-Hash")] string x_Custom_Content_Hash);
+    Task<ApiResponse<UserModel>> UsersPut(string userId, [Body] UserModel body, [Header("X-Custom-Content-Hash")] string? x_Custom_Content_Hash = null);
 
     /// <summary>Replace an existing users password.</summary>
     /// <remarks>Replace the users password with the provided password.</remarks>

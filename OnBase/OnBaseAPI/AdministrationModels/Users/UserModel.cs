@@ -20,14 +20,14 @@ public partial class UserModel : OnBaseItemType
     /// </summary>
     [JsonPropertyName("realName")]
     [System.ComponentModel.DataAnnotations.StringLength(100)]
-    public string RealName { get; set; } = "";
+    public string? RealName { get; set; }
 
     /// <summary>
     /// The email address of the user.
     /// </summary>
     [JsonPropertyName("emailAddress")]
     [System.ComponentModel.DataAnnotations.StringLength(255)]
-    public string EmailAddress { get; set; } = "";
+    public string? EmailAddress { get; set; }
 
     /// <summary>
     /// User password. The password must meet the requirements of the current password policy.
@@ -69,7 +69,7 @@ public partial class UserModel : OnBaseItemType
     /// When accountExpires is true, the account will expire on the date set here.
     /// </summary>
     [JsonPropertyName("accountExpirationDate")]
-    public string AccountExpirationDate { get; set; } = "1964-01-01";
+    public string? AccountExpirationDate { get; set; }
 
     /// <summary>
     /// Indicates user has been deactivated and can no longer be used.
@@ -93,7 +93,7 @@ public partial class UserModel : OnBaseItemType
     /// Sets the QA trust level for this user. Used in Workflow
     /// </summary>
     [JsonPropertyName("qaTrustLevel")]
-    public string QaTrustLevel { get; set; } = "-1";
+    public string? QaTrustLevel { get; set; }
 }
 
 /// <summary>

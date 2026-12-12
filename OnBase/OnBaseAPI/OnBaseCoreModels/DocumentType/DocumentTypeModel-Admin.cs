@@ -139,13 +139,13 @@ public partial class DocumentTypeModel : OnBaseItemType
     /// The default Disk Group utilized by this Document Type.
     /// </summary>
     [JsonPropertyName("defaultDiskGroupId")]
-    public double DefaultDiskGroupId { get; set; }
+    public long DefaultDiskGroupId { get; set; }
 
     /// <summary>
     /// Determines if an unrestricted query warning is shown, and if so, if it cancels the query.
     /// </summary>
     [JsonPropertyName("defaultFileFormatId")]
-    public double DefaultFileFormatId { get; set; }
+    public long DefaultFileFormatId { get; set; }
 
     /// <summary>
     /// Query Restriction Options.

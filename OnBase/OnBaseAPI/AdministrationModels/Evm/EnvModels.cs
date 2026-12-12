@@ -39,7 +39,8 @@ public partial class DestinationValueModel : HylandBase
     /// The Id of the destination value.
     /// </summary>
     [JsonPropertyName("ValueId")]
-    public bool ValueId { get; set; }
+    [JsonConverter(typeof(LenientStringConverter))]
+    public string? ValueId { get; set; }
 
     /// <summary>
     /// Id corresponding to the referenced item.

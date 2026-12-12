@@ -47,7 +47,7 @@ public partial class InsightDiscoverySysteminformationModel : HylandBase
 /// Collection to relate to documents types to be processed by the Insight Discovery.
 /// </summary>
 
-public partial class InsightDiscoveryCollection
+public partial class InsightDiscoveryCollection : HylandBase
 {
 
     /// <summary>
@@ -64,14 +64,6 @@ public partial class InsightDiscoveryCollection
     [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
     public string? Name { get; set; }
 
-    private IDictionary<string, object>? _additionalProperties;
-
-    [JsonExtensionData]
-    public IDictionary<string, object> AdditionalProperties
-    {
-        get { return _additionalProperties ?? (_additionalProperties = new Dictionary<string, object>()); }
-        set { _additionalProperties = value; }
-    }
 
 }
 
@@ -79,22 +71,14 @@ public partial class InsightDiscoveryCollection
 /// An array of Insight Discovery Collection.
 /// </summary>
 
-public partial class InsightDiscoveryCollectionCollection
+public partial class InsightDiscoveryCollectionCollection : HylandBase
 {
     /// <summary>
     /// An array of Insight Discovery collection.
     /// </summary>
     [JsonPropertyName("items")]
-    public ICollection<InsightDiscoveryCollection>? Items { get; set; }
+    public ICollection<InsightDiscoveryCollection> Items { get; set; } = [];
 
-    private IDictionary<string, object>? _additionalProperties;
-
-    [JsonExtensionData]
-    public IDictionary<string, object> AdditionalProperties
-    {
-        get { return _additionalProperties ?? (_additionalProperties = new Dictionary<string, object>()); }
-        set { _additionalProperties = value; }
-    }
 
 }
 
@@ -102,7 +86,7 @@ public partial class InsightDiscoveryCollectionCollection
 /// An assignment of a document type to a insight collection.
 /// </summary>
 
-public partial class InsightCollectionDocumentTypeAssignment
+public partial class InsightCollectionDocumentTypeAssignment : HylandBase
 {
 
     /// <summary>
@@ -125,14 +109,6 @@ public partial class InsightCollectionDocumentTypeAssignment
     [JsonPropertyName("beginDate")]
     public string? BeginDate { get; set; }
 
-    private IDictionary<string, object>? _additionalProperties;
-
-    [JsonExtensionData]
-    public IDictionary<string, object> AdditionalProperties
-    {
-        get { return _additionalProperties ?? (_additionalProperties = new Dictionary<string, object>()); }
-        set { _additionalProperties = value; }
-    }
 
 }
 
@@ -140,23 +116,15 @@ public partial class InsightCollectionDocumentTypeAssignment
 /// An array of insight collection, document type assignments.
 /// </summary>
 
-public partial class InsightCollectionDocumentTypeAssignmentCollection
+public partial class InsightCollectionDocumentTypeAssignmentCollection : HylandBase
 {
 
     /// <summary>
     /// An array of insight collection, document type assignments.
     /// </summary>
     [JsonPropertyName("items")]
-    public ICollection<InsightCollectionDocumentTypeAssignment>? Items { get; set; }
+    public ICollection<InsightCollectionDocumentTypeAssignment> Items { get; set; } = [];
 
-    private IDictionary<string, object>? _additionalProperties;
-
-    [JsonExtensionData]
-    public IDictionary<string, object> AdditionalProperties
-    {
-        get { return _additionalProperties ?? (_additionalProperties = new Dictionary<string, object>()); }
-        set { _additionalProperties = value; }
-    }
 
 }
 
@@ -164,7 +132,7 @@ public partial class InsightCollectionDocumentTypeAssignmentCollection
 /// An assignment of a keyword type to a insight collection.
 /// </summary>
 
-public partial class InsightCollectionKeywordTypeAssignment
+public partial class InsightCollectionKeywordTypeAssignment : HylandBase
 {
 
     /// <summary>
@@ -188,14 +156,6 @@ public partial class InsightCollectionKeywordTypeAssignment
     [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
     public string? KeywordTypeId { get; set; }
 
-    private IDictionary<string, object>? _additionalProperties;
-
-    [JsonExtensionData]
-    public IDictionary<string, object> AdditionalProperties
-    {
-        get { return _additionalProperties ?? (_additionalProperties = new Dictionary<string, object>()); }
-        set { _additionalProperties = value; }
-    }
 
 }
 
@@ -203,23 +163,15 @@ public partial class InsightCollectionKeywordTypeAssignment
 /// An array of insight collection, keyword type assignments.
 /// </summary>
 
-public partial class InsightCollectionKeywordTypeAssignmentCollection
+public partial class InsightCollectionKeywordTypeAssignmentCollection : HylandBase
 {
 
     /// <summary>
     /// An array of insight collection, keyword type assignments.
     /// </summary>
     [JsonPropertyName("items")]
-    public ICollection<InsightCollectionKeywordTypeAssignment>? Items { get; set; }
+    public ICollection<InsightCollectionKeywordTypeAssignment> Items { get; set; } = [];
 
-    private IDictionary<string, object>? _additionalProperties;
-
-    [JsonExtensionData]
-    public IDictionary<string, object> AdditionalProperties
-    {
-        get { return _additionalProperties ?? (_additionalProperties = new Dictionary<string, object>()); }
-        set { _additionalProperties = value; }
-    }
 
 }
 
@@ -227,7 +179,7 @@ public partial class InsightCollectionKeywordTypeAssignmentCollection
 /// An assignment of a file type to a insight collection.
 /// </summary>
 
-public partial class InsightCollectionFileTypesAssignment
+public partial class InsightCollectionFileTypesAssignment : HylandBase
 {
 
     /// <summary>
@@ -251,36 +203,20 @@ public partial class InsightCollectionFileTypesAssignment
     [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
     public string? FileTypeId { get; set; }
 
-    private IDictionary<string, object>? _additionalProperties;
-
-    [JsonExtensionData]
-    public IDictionary<string, object> AdditionalProperties
-    {
-        get { return _additionalProperties ?? (_additionalProperties = new Dictionary<string, object>()); }
-        set { _additionalProperties = value; }
-    }
 
 }
 
 /// <summary>
 /// An array of insight collection, file type assignments.
 /// </summary>
-public partial class InsightCollectionFileTypesAssignmentCollection
+public partial class InsightCollectionFileTypesAssignmentCollection : HylandBase
 {
 
     /// <summary>
     /// An array of insight collection, file type assignments.
     /// </summary>
     [JsonPropertyName("items")]
-    public ICollection<InsightCollectionFileTypesAssignment>? Items { get; set; }
+    public ICollection<InsightCollectionFileTypesAssignment> Items { get; set; } = [];
 
-    private IDictionary<string, object>? _additionalProperties;
-
-    [JsonExtensionData]
-    public IDictionary<string, object> AdditionalProperties
-    {
-        get { return _additionalProperties ?? (_additionalProperties = new Dictionary<string, object>()); }
-        set { _additionalProperties = value; }
-    }
 
 }

@@ -33,6 +33,6 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </exception>
     [Headers("Accept: application/json")]
     [Get("/onbase/administration/api/disk-groups")]
-    Task<ApiResponse<DiskGroupCollectionModel>> DiskGroups([Query(CollectionFormat.Multi)] IEnumerable<string> type, [Query(CollectionFormat.Multi)] IEnumerable<string> ids);
+    Task<ApiResponse<DiskGroupCollectionModel>> DiskGroups([Query(CollectionFormat.Multi)] IEnumerable<string>? type = null, [Query(CollectionFormat.Multi)] IEnumerable<string>? ids = null);
 
 }

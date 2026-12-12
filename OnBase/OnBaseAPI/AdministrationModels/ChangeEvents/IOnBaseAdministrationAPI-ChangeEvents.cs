@@ -38,7 +38,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </exception>
     [Headers("Accept: application/json")]
     [Get("/onbase/administration/api/change-events")]
-    Task<ChangeEventCollection> ChangeEvents([Query] string beforeDateChanged, [Query] string afterDateChanged, [Query] string author, [Query] string itemType, [Query] string itemName, [Query] string itemId, [Query] ChangeType? changeType);
+    Task<ApiResponse<ChangeEventCollection>> ChangeEvents([Query] string? beforeDateChanged = null, [Query] string? afterDateChanged = null, [Query] string? author = null, [Query] string? itemType = null, [Query] string? itemName = null, [Query] string? itemId = null, [Query] ChangeType? changeType = null);
 
     /// <summary>Gets a list of valid values for change type property.</summary>
     /// <remarks>Gets a list of valid values for change type property.</remarks>
@@ -67,7 +67,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </exception>
     [Headers("Accept: application/json")]
     [Get("/onbase/administration/api/change-events/change-type")]
-    Task<PropertyDescription> ChangeType();
+    Task<ApiResponse<PropertyDescription>> ChangeType();
 
     /// <summary>Gets a list of valid values for change source property.</summary>
     /// <remarks>Gets a list of valid values for change source property.</remarks>
@@ -96,7 +96,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </exception>
     [Headers("Accept: application/json")]
     [Get("/onbase/administration/api/change-events/change-source")]
-    Task<PropertyDescription> ChangeSource();
+    Task<ApiResponse<PropertyDescription>> ChangeSource();
 
     /// <summary>Gets a list of valid values for item type property.</summary>
     /// <remarks>Gets a list of valid values for item type property.</remarks>
@@ -125,5 +125,5 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </exception>
     [Headers("Accept: application/json")]
     [Get("/onbase/administration/api/change-events/item-type")]
-    Task<PropertyDescription> ItemType();
+    Task<ApiResponse<PropertyDescription>> ItemType();
 }

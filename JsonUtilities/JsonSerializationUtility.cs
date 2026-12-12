@@ -24,6 +24,8 @@ namespace HyRest.Utilities
             {
                 WriteIndented = writeIndented,
                 PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+                // Some Administration models (file type identifiers, EVM values) use PascalCase names.
+                PropertyNameCaseInsensitive = true,
                 DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
                 ReferenceHandler = ReferenceHandler.IgnoreCycles
             };

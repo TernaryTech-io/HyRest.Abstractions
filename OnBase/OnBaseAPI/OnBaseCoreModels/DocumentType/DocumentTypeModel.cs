@@ -38,6 +38,7 @@ public partial class DocumentTypeModel : OnBaseItemType
     /// The id of the document type group the document type is assigned to.
     /// </summary>
     [JsonPropertyName("documentTypeGroupId")]
+    [JsonConverter(typeof(LenientStringConverter))]
     public string? DocumentTypeGroupId { get; set; }
 
     /// <summary>

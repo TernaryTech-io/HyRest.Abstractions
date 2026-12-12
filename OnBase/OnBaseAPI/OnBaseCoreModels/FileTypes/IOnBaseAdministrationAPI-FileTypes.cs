@@ -63,7 +63,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </exception>
     [Headers("Accept: application/json")]
     [Get("/onbase/administration/api/file-types")]
-    Task<ApiResponse<FileTypeCollectionModel>> FileTypesGet([Query(CollectionFormat.Multi)] IEnumerable<string> ids, [Query] int? limit, [Query] string lastValue, [Query] bool? descendingOrder, [Header("X-Custom-Content-Hash")] string x_Custom_Content_Hash);
+    Task<ApiResponse<FileTypeCollectionModel>> FileTypesGet([Query(CollectionFormat.Multi)] IEnumerable<string>? ids = null, [Query] int? limit = null, [Query] string? lastValue = null, [Query] bool? descendingOrder = null, [Header("X-Custom-Content-Hash")] string? x_Custom_Content_Hash = null);
 
     /// <summary>Get file type metadata.</summary>
     /// <remarks>Get file type metadata for the specified file type id.</remarks>
@@ -94,7 +94,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </exception>
     [Headers("Accept: application/json")]
     [Get("/onbase/administration/api/file-types/{fileTypeId}")]
-    Task<ApiResponse<FileTypeModel>> FileTypesGet2(string fileTypeId, [Header("X-Custom-Content-Hash")] string x_Custom_Content_Hash);
+    Task<ApiResponse<FileTypeModel>> FileTypesGet2(string fileTypeId, [Header("X-Custom-Content-Hash")] string? x_Custom_Content_Hash = null);
 
     /// <summary>Sets all file type values for an existing file type.</summary>
     /// <remarks>Sets all file type values for an existing file type. Existing values will be replaced with the supplied list of file type values.</remarks>
@@ -130,7 +130,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </exception>
     [Headers("Accept: application/json", "Content-Type: application/json")]
     [Put("/onbase/administration/api/file-types/{fileTypeId}")]
-    Task<ApiResponse<FileTypeModel>> FileTypesPut(string fileTypeId, [Body] FileTypeModel body, [Header("X-Custom-Content-Hash")] string x_Custom_Content_Hash);
+    Task<ApiResponse<FileTypeModel>> FileTypesPut(string fileTypeId, [Body] FileTypeModel body, [Header("X-Custom-Content-Hash")] string? x_Custom_Content_Hash = null);
 
     /// <summary>Update an existing file type.</summary>
     /// <remarks>Updates the file type information for a specific keyword type.</remarks>
@@ -165,12 +165,12 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </exception>
     [Headers("Accept: application/json", "Content-Type: application/json-patch+json")]
     [Patch("/onbase/administration/api/file-types/{fileTypeId}")]
-    Task<ApiResponse<FileTypeModel>> FileTypesPatch(string fileTypeId, [Body] IEnumerable<ApiResponse<PatchCommand>> body);
+    Task<ApiResponse<FileTypeModel>> FileTypesPatch(string fileTypeId, [Body] IEnumerable<PatchCommand> body);
 
     /// <summary>delete an existing filetype.</summary>
     /// <remarks>Delete a filetype object from a valid id number</remarks>
     /// <param name="fileTypeId">The unique identifier of a file type.</param>
-    /// <returns>A <see cref="Task"/> that completes when the request is finished.</returns>
+    /// <returns>The response, without content.</returns>
     /// <exception cref="ApiException">
     /// Thrown when the request returns a non-success status code:
     /// <list type="table">
@@ -186,7 +186,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </list>
     /// </exception>
     [Delete("/onbase/administration/api/file-types/{fileTypeId}")]
-    Task FileTypesDelete(string fileTypeId);
+    Task<IApiResponse> FileTypesDelete(string fileTypeId);
 
     /// <summary>Get display type identifiers and values for all display types.</summary>
     /// <remarks>
@@ -197,5 +197,5 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// <exception cref="ApiException">Thrown when the request returns a non-success status code.</exception>
     [Headers("Accept: application/json")]
     [Get("/onbase/administration/api/file-types/display-types")]
-    Task<DisplayTypeWithValuesCollectionModel> DisplayTypes();
+    Task<ApiResponse<DisplayTypeWithValuesCollectionModel>> DisplayTypes();
 }

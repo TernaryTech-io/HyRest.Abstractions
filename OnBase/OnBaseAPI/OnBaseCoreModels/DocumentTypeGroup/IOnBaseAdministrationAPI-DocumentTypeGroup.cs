@@ -1,6 +1,6 @@
 ﻿using Refit;
 
-namespace HyRest.API.Administration;
+namespace HyRest.API;
 public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
 {
     /// <summary>Gets a specific document type group.</summary>
@@ -32,7 +32,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </exception>
     [Headers("Accept: application/json")]
     [Get("/onbase/administration/api/document-type-groups/{documentTypeGroupId}")]
-    Task<ApiResponse<DocumentTypeGroupModel>> DocumentTypeGroupsGet2(string documentTypeGroupId, [Header("X-Custom-Content-Hash")] string x_Custom_Content_Hash);
+    Task<ApiResponse<DocumentTypeGroupModel>> DocumentTypeGroupsGet2(string documentTypeGroupId, [Header("X-Custom-Content-Hash")] string? x_Custom_Content_Hash = null);
 
     /// <summary>Updates a specific document type group.</summary>
     /// <remarks>Updates the document type group information for a specific document type group.</remarks>
@@ -99,7 +99,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </exception>
     [Headers("Accept: application/json", "Content-Type: application/JSON")]
     [Put("/onbase/administration/api/document-type-groups/{documentTypeGroupId}")]
-    Task<ApiResponse<DocumentTypeGroupModel>> DocumentTypeGroupsPut(string documentTypeGroupId, [Body] DocumentTypeGroupModel body, [Header("X-Custom-Content-Hash")] string x_Custom_Content_Hash);
+    Task<ApiResponse<DocumentTypeGroupModel>> DocumentTypeGroupsPut(string documentTypeGroupId, [Body] DocumentTypeGroupModel body, [Header("X-Custom-Content-Hash")] string? x_Custom_Content_Hash = null);
 
 
     /// <summary>Gets a list of document type groups.</summary>
@@ -128,7 +128,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </exception>
     [Headers("Accept: application/json")]
     [Get("/onbase/administration/api/document-type-groups")]
-    Task<ApiResponse<DocumentTypeGroupCollectionModel>> DocumentTypeGroupsGet([Query(CollectionFormat.Multi)] IEnumerable<string> ids, [Query] int? limit, [Query] string lastValue, [Query] bool? descendingOrder);
+    Task<ApiResponse<DocumentTypeGroupCollectionModel>> DocumentTypeGroupsGet([Query(CollectionFormat.Multi)] IEnumerable<string>? ids = null, [Query] int? limit = null, [Query] string? lastValue = null, [Query] bool? descendingOrder = null);
 
     /// <summary>Creates a new document type group.</summary>
     /// <remarks>Creates a new document type group based on the model that is sent in the request.</remarks>
