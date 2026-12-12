@@ -53,7 +53,7 @@ namespace HyRest.API
         /// </exception>
         [Headers("Accept: application/json, application/problem+json")]
         [Get("/onbase/workflow/life-cycles")]
-        Task<LifeCycleCollectionModel> GetLifeCycles([Query(CollectionFormat.Multi)] IEnumerable<string> id, [Query(CollectionFormat.Multi)] IEnumerable<string> systemName, [Header("Accept-Language")] string accept_Language = "en-US");
+        Task<ApiResponse<LifeCycleCollectionModel>> GetLifeCycles([Query(CollectionFormat.Multi)] IEnumerable<string>? id, [Query(CollectionFormat.Multi)] IEnumerable<string>? systemName, [Header("Accept-Language")] string accept_Language = "en-US");
 
         /// <summary>Gets the life cycle with the associated id.</summary>
         /// <param name="lifeCycleId">The unique identifier of a life cycle.</param>
@@ -89,7 +89,7 @@ namespace HyRest.API
         /// </exception>
         [Headers("Accept: application/json, application/problem+json")]
         [Get("/onbase/workflow/life-cycles/{lifeCycleId}")]
-        Task<LifeCycleModel> GetLifeCycleById(string lifeCycleId, [Header("Accept-Language")] string accept_Language = "en-US");
+        Task<ApiResponse<LifeCycleModel>> GetLifeCycleById(string lifeCycleId, [Header("Accept-Language")] string accept_Language = "en-US");
 
         /// <summary>Gets a list of queues.</summary>
         /// <remarks>Gets a list of queues the user has rights to access in a client.</remarks>
@@ -145,7 +145,7 @@ namespace HyRest.API
         /// </exception>
         [Headers("Accept: application/json, application/problem+json")]
         [Get("/onbase/workflow/queues")]
-        Task<QueueCollectionModel> GetQueues([Query(CollectionFormat.Multi)] IEnumerable<string> id, [Query(CollectionFormat.Multi)] IEnumerable<string> systemName, [Query] string lifeCycleId, [Query] string lifeCycleName, [Header("Accept-Language")] string accept_Language = "en-US");
+        Task<ApiResponse<QueueCollectionModel>> GetQueues([Query(CollectionFormat.Multi)] IEnumerable<string>? id, [Query(CollectionFormat.Multi)] IEnumerable<string>? systemName, [Query] string? lifeCycleId, [Query] string? lifeCycleName, [Header("Accept-Language")] string accept_Language = "en-US");
 
         /// <summary>Gets the queue with the associated id.</summary>
         /// <param name="queueId">The unique identifier of a queue.</param>
@@ -181,7 +181,7 @@ namespace HyRest.API
         /// </exception>
         [Headers("Accept: application/json, application/problem+json")]
         [Get("/onbase/workflow/queues/{queueId}")]
-        Task<QueueModel> GetQueueById(string queueId, [Header("Accept-Language")] string accept_Language = "en-US");
+        Task<ApiResponse<QueueModel>> GetQueueById(string queueId, [Header("Accept-Language")] string accept_Language = "en-US");
 
         /// <summary>Gets the list of filters that can be applied to the queue that the user has rights to.</summary>
         /// <param name="queueId">The unique identifier of a queue.</param>
@@ -217,7 +217,7 @@ namespace HyRest.API
         /// </exception>
         [Headers("Accept: application/json, application/problem+json")]
         [Get("/onbase/workflow/queues/{queueId}/filters")]
-        Task<WorkflowFilterCollectionModel> GetInboxFiltersByQueueId(string queueId, [Header("Accept-Language")] string accept_Language = "en-US");
+        Task<ApiResponse<WorkflowFilterCollectionModel>> GetInboxFiltersByQueueId(string queueId, [Header("Accept-Language")] string accept_Language = "en-US");
 
         /// <summary>Gets the list of work items in the queue.</summary>
         /// <param name="queueId">The unique identifier of a queue.</param>
@@ -251,7 +251,7 @@ namespace HyRest.API
         /// </exception>
         [Headers("Accept: application/json, application/problem+json", "Content-Type: application/json")]
         [Post("/onbase/workflow/queues/{queueId}/work-items")]
-        Task<QueueQueryResultModel> GetQueueWorkItems(string queueId, [Body] Body body);
+        Task<ApiResponse<QueueQueryResultModel>> GetQueueWorkItems(string queueId, [Body] QueueWorkItemQueryModel body);
 
         /// <summary>Gets a list of ad-hoc tasks.</summary>
         /// <remarks>Gets a list of ad-hoc tasks the user has rights to in the given queue.</remarks>
@@ -284,7 +284,7 @@ namespace HyRest.API
         /// </exception>
         [Headers("Accept: application/json")]
         [Get("/onbase/workflow/ad-hoc-tasks")]
-        Task<AdHocTaskCollectionModel> GetAdHocTasks([Query] string queueId, [Header("Accept-Language")] string accept_Language = "en-US");
+        Task<ApiResponse<AdHocTaskCollectionModel>> GetAdHocTasks([Query] string queueId, [Header("Accept-Language")] string accept_Language = "en-US");
 
         /// <summary>Gets the information about an ad hoc task.</summary>
         /// <param name="adhocTaskId">The unique identifier of an ad hoc task.</param>
@@ -320,7 +320,7 @@ namespace HyRest.API
         /// </exception>
         [Headers("Accept: application/json, application/problem+json")]
         [Get("/onbase/workflow/ad-hoc-tasks/{adhocTaskId}")]
-        Task<AdHocTaskModel> GetAdHocTaskById(string adhocTaskId, [Header("Accept-Language")] string accept_Language = "en-US");
+        Task<ApiResponse<AdHocTaskModel>> GetAdHocTaskById(string adhocTaskId, [Header("Accept-Language")] string accept_Language = "en-US");
 
         /// <summary>Executes an ad hoc task</summary>
         /// <remarks>
@@ -369,7 +369,7 @@ namespace HyRest.API
         /// </exception>
         [Headers("Accept: application/json, application/problem+json", "Content-Type: application/json")]
         [Post("/onbase/workflow/ad-hoc-tasks/{adhocTaskId}/execute")]
-        Task<ExecuteTaskResultModel> ExecuteAdHocTask(string adhocTaskId, [Query] string queueId, [Body] ExecuteTaskModel body, [Header("Accept-Language")] string accept_Language = "en-US");
+        Task<ApiResponse<ExecuteTaskResultModel>> ExecuteAdHocTask(string adhocTaskId, [Query] string queueId, [Body] ExecuteTaskModel body, [Header("Accept-Language")] string accept_Language = "en-US");
 
         /// <summary>Gets the information about system tasks.</summary>
         /// <param name="id">
@@ -419,7 +419,7 @@ namespace HyRest.API
         /// </exception>
         [Headers("Accept: application/json, application/problem+json")]
         [Get("/onbase/workflow/system-tasks")]
-        Task<SystemTaskCollectionModel> GetSystemTasks([Query(CollectionFormat.Multi)] IEnumerable<string> id, [Query(CollectionFormat.Multi)] IEnumerable<string> systemName, [Query] WorkItemTypeEnum workItemType, [Query] string itemTypeId, [Header("Accept-Language")] string accept_Language = "en-US");
+        Task<ApiResponse<SystemTaskCollectionModel>> GetSystemTasks([Query(CollectionFormat.Multi)] IEnumerable<string>? id, [Query(CollectionFormat.Multi)] IEnumerable<string>? systemName, [Query] WorkItemTypeEnum? workItemType, [Query] string? itemTypeId, [Header("Accept-Language")] string accept_Language = "en-US");
 
         /// <summary>Gets the information about a system task.</summary>
         /// <param name="systemTaskId">The unique identifier of a system task.</param>
@@ -455,7 +455,7 @@ namespace HyRest.API
         /// </exception>
         [Headers("Accept: application/json, application/problem+json")]
         [Get("/onbase/workflow/system-tasks/{systemTaskId}")]
-        Task<SystemTaskModel> GetSystemTaskById(string systemTaskId, [Header("Accept-Language")] string accept_Language = "en-US");
+        Task<ApiResponse<SystemTaskModel>> GetSystemTaskById(string systemTaskId, [Header("Accept-Language")] string accept_Language = "en-US");
 
         /// <summary>Executes a system task</summary>
         /// <remarks>
@@ -503,7 +503,7 @@ namespace HyRest.API
         /// </exception>
         [Headers("Accept: application/json, application/problem+json", "Content-Type: application/json")]
         [Post("/onbase/workflow/system-tasks/{systemTaskId}/execute")]
-        Task<ExecuteTaskResultModel> ExecuteSystemTask(string systemTaskId, [Body] ExecuteTaskModel body, [Header("Accept-Language")] string accept_Language = "en-US");
+        Task<ApiResponse<ExecuteTaskResultModel>> ExecuteSystemTask(string systemTaskId, [Body] ExecuteTaskModel body, [Header("Accept-Language")] string accept_Language = "en-US");
 
         /// <summary>Cancels/aborts task execution</summary>
         /// <remarks>Cancels/aborts a task execution that is waiting for user interaction.</remarks>
@@ -533,7 +533,7 @@ namespace HyRest.API
         /// </exception>
         [Headers("Accept: application/problem+json")]
         [Post("/onbase/workflow/tasks/operations/{operationId}/cancel")]
-        Task CancelTask(string operationId);
+        Task<IApiResponse> CancelTask(string operationId);
 
         /// <summary>Posts the results of a task execution requiring user interaction</summary>
         /// <param name="operationId">The unique identifier representing an ad hoc or system task execution that is waiting for user interaction.</param>
@@ -574,7 +574,7 @@ namespace HyRest.API
         /// </exception>
         [Headers("Accept: application/json, application/problem+json", "Content-Type: application/json")]
         [Post("/onbase/workflow/tasks/operations/{operationId}/ui-interaction")]
-        Task<ExecuteTaskResultModel> ResumeTaskUserInteraction(string operationId, [Body] ExecuteTaskUIResponseBreakpointModel body, [Header("Accept-Language")] string accept_Language = "en-US");
+        Task<ApiResponse<ExecuteTaskResultModel>> ResumeTaskUserInteraction(string operationId, [Body] ExecuteTaskUIResponseBreakpointModel body, [Header("Accept-Language")] string accept_Language = "en-US");
 
         /// <summary>Posts HTML form data for validation</summary>
         /// <param name="accept_Language">
@@ -606,7 +606,7 @@ namespace HyRest.API
         /// </exception>
         [Headers("Accept: application/json", "Content-Type: application/json")]
         [Post("/onbase/workflow/tasks/operations/forms/validate")]
-        Task<PostDataValidationResponseModel> Validate([Body] PostDataValidationRequestModel body, [Header("Accept-Language")] string accept_Language = "en-US");
+        Task<ApiResponse<PostDataValidationResponseModel>> Validate([Body] PostDataValidationRequestModel body, [Header("Accept-Language")] string accept_Language = "en-US");
 
         /// <summary>Gets the locations where a work item is within workflow.</summary>
         /// <param name="workItemType">The type of work item the system task can execute on.</param>
@@ -643,7 +643,7 @@ namespace HyRest.API
         /// </exception>
         [Headers("Accept: application/json, application/problem+json")]
         [Get("/onbase/workflow/work-items/locations")]
-        Task<WorkItemLocationCollectionModel> GetWorkItemLocations([Query] WorkItemTypeEnum workItemType, [Query] string id, [Query] string classId);
+        Task<ApiResponse<WorkItemLocationCollectionModel>> GetWorkItemLocations([Query] WorkItemTypeEnum workItemType, [Query] string id, [Query] string? classId);
 
         /// <summary>Gets the list of ad hoc and system tasks that are available to work items.</summary>
         /// <remarks>
@@ -713,7 +713,7 @@ namespace HyRest.API
         /// </exception>
         [Headers("Accept: application/json, application/problem+json")]
         [Get("/onbase/workflow/work-items/tasks")]
-        Task<AdHocAndSystemTasksModel> GetWorkItemsAdHocAndSystemTasks([Query] string queueId, [Query] string workItems, [Header("Accept-Language")] string accept_Language = "en-US");
+        Task<ApiResponse<AdHocAndSystemTasksModel>> GetWorkItemsAdHocAndSystemTasks([Query] string queueId, [Query] string workItems, [Header("Accept-Language")] string accept_Language = "en-US");
 
         /// <summary>Gets the Workflow history for a work item.</summary>
         /// <remarks>Gets a list of the Workflow history items for the specified work item.</remarks>
@@ -757,7 +757,7 @@ namespace HyRest.API
         /// </exception>
         [Headers("Accept: application/json")]
         [Get("/onbase/workflow/work-items/history")]
-        Task<WorkItemWorkFlowHistoryModel> GetWorkItemWorkflowHistory([Query] WorkItemTypeEnum workItemType, [Query] string id, [Query] string classId, [Query] string lifeCycleId, [Query] string queueId, [Query] System.DateTimeOffset? startDate, [Query] System.DateTimeOffset? endDate);
+        Task<ApiResponse<WorkItemWorkFlowHistoryModel>> GetWorkItemWorkflowHistory([Query] WorkItemTypeEnum workItemType, [Query] string id, [Query] string? classId, [Query] string? lifeCycleId, [Query] string? queueId, [Query] System.DateTimeOffset? startDate, [Query] System.DateTimeOffset? endDate);
 
         /// <summary>Gets a list of actions.</summary>
         /// <param name="id">
@@ -789,7 +789,7 @@ namespace HyRest.API
         /// </exception>
         [Headers("Accept: application/json")]
         [Get("/onbase/workflow/actions")]
-        Task<ActionCollectionModel> GetActions([Query(CollectionFormat.Multi)] IEnumerable<string> id, [Query] int? lifeCycleId);
+        Task<ApiResponse<ActionCollectionModel>> GetActions([Query(CollectionFormat.Multi)] IEnumerable<string>? id, [Query] int? lifeCycleId);
 
         /// <summary>Gets the action with the associated id.</summary>
         /// <param name="actionId">The id of the action to retrieve</param>
@@ -818,7 +818,7 @@ namespace HyRest.API
         /// </exception>
         [Headers("Accept: application/json, application/problem+json")]
         [Get("/onbase/workflow/actions/{actionId}")]
-        Task<ActionModel> GetActionById(string actionId);
+        Task<ApiResponse<ActionModel>> GetActionById(string actionId);
 
         /// <summary>Gets a list of rules.</summary>
         /// <param name="id">
@@ -850,7 +850,7 @@ namespace HyRest.API
         /// </exception>
         [Headers("Accept: application/json")]
         [Get("/onbase/workflow/rules")]
-        Task<RuleCollectionModel> GetRules([Query(CollectionFormat.Multi)] IEnumerable<string> id, [Query] int? lifeCycleId);
+        Task<ApiResponse<RuleCollectionModel>> GetRules([Query(CollectionFormat.Multi)] IEnumerable<string>? id, [Query] int? lifeCycleId);
 
         /// <summary>Gets the rule with the associated id.</summary>
         /// <param name="ruleId">The id of the rule to retrieve</param>
@@ -879,7 +879,7 @@ namespace HyRest.API
         /// </exception>
         [Headers("Accept: application/json, application/problem+json")]
         [Get("/onbase/workflow/rules/{ruleId}")]
-        Task<RuleModel> GetRuleById(string ruleId);
+        Task<ApiResponse<RuleModel>> GetRuleById(string ruleId);
 
         /// <summary>Gets a list of task lists.</summary>
         /// <param name="id">
@@ -911,7 +911,7 @@ namespace HyRest.API
         /// </exception>
         [Headers("Accept: application/json")]
         [Get("/onbase/workflow/tasklists")]
-        Task<TaskListCollectionModel> GetTaskLists([Query(CollectionFormat.Multi)] IEnumerable<string> id, [Query] int? lifeCycleId);
+        Task<ApiResponse<TaskListCollectionModel>> GetTaskLists([Query(CollectionFormat.Multi)] IEnumerable<string>? id, [Query] int? lifeCycleId);
 
         /// <summary>Gets the task list with the associated id.</summary>
         /// <param name="tasklistId">The id of the task list to retrieve</param>
@@ -940,7 +940,7 @@ namespace HyRest.API
         /// </exception>
         [Headers("Accept: application/json, application/problem+json")]
         [Get("/onbase/workflow/tasklists/{tasklistId}")]
-        Task<TaskListModel> GetTaskListById(string tasklistId);
+        Task<ApiResponse<TaskListModel>> GetTaskListById(string tasklistId);
 
         /// <summary>Gets a list of API tasks.</summary>
         /// <remarks>Gets a list of API tasks the user has rights to execute.</remarks>
@@ -979,7 +979,7 @@ namespace HyRest.API
         /// </exception>
         [Headers("Accept: application/json, application/problem+json")]
         [Get("/onbase/workflow/api-tasks")]
-        Task<ApiTaskCollectionModel> GetApiTasks([Query(CollectionFormat.Multi)] IEnumerable<string> id, [Query(CollectionFormat.Multi)] IEnumerable<string> systemName);
+        Task<ApiResponse<ApiTaskCollectionModel>> GetApiTasks([Query(CollectionFormat.Multi)] IEnumerable<string>? id, [Query(CollectionFormat.Multi)] IEnumerable<string>? systemName);
 
         /// <summary>Gets the API task with the associated id.</summary>
         /// <param name="apiTaskId">The unique identifier of an API task.</param>
@@ -1008,7 +1008,7 @@ namespace HyRest.API
         /// </exception>
         [Headers("Accept: application/json, application/problem+json")]
         [Get("/onbase/workflow/api-tasks/{apiTaskId}")]
-        Task<ApiTaskModel> GetApiTaskById(string apiTaskId);
+        Task<ApiResponse<ApiTaskModel>> GetApiTaskById(string apiTaskId);
 
         /// <summary>Executes an API task</summary>
         /// <remarks>
@@ -1056,7 +1056,7 @@ namespace HyRest.API
         /// </exception>
         [Headers("Accept: application/json, application/problem+json", "Content-Type: application/json")]
         [Post("/onbase/workflow/api-tasks/{apiTaskId}/execute")]
-        Task<ExecuteTaskResultModel> ExecuteApiTask(string apiTaskId, [Body] ExecuteApiTaskModel body, [Header("Accept-Language")] string accept_Language = "en-US");
+        Task<ApiResponse<ExecuteTaskResultModel>> ExecuteApiTask(string apiTaskId, [Body] ExecuteApiTaskModel body, [Header("Accept-Language")] string accept_Language = "en-US");
 
         /// <summary>Gets a list of approval roles.</summary>
         /// <param name="id">
@@ -1094,7 +1094,7 @@ namespace HyRest.API
         /// </exception>
         [Headers("Accept: application/json, application/problem+json")]
         [Get("/onbase/workflow/wam/approval-roles")]
-        Task<ApprovalRoleCollectionModel> GetWamApprovalRoles([Query(CollectionFormat.Multi)] IEnumerable<string> id, [Query(CollectionFormat.Multi)] IEnumerable<string> systemName);
+        Task<ApiResponse<ApprovalRoleCollectionModel>> GetWamApprovalRoles([Query(CollectionFormat.Multi)] IEnumerable<string>? id, [Query(CollectionFormat.Multi)] IEnumerable<string>? systemName);
 
         /// <summary>Gets the approval role with the associated id.</summary>
         /// <param name="approvalRoleId">The id of the approval role to retrieve</param>
@@ -1123,7 +1123,7 @@ namespace HyRest.API
         /// </exception>
         [Headers("Accept: application/json, application/problem+json")]
         [Get("/onbase/workflow/wam/approval-roles/{approvalRoleId}")]
-        Task<ApprovalRoleModel> GetWamApprovalRoleById(string approvalRoleId);
+        Task<ApiResponse<ApprovalRoleModel>> GetWamApprovalRoleById(string approvalRoleId);
 
         /// <summary>Performs a healthcheck for the REST APIs</summary>
         /// <remarks>Performs a healthcheck for the REST APIs</remarks>
@@ -1131,7 +1131,7 @@ namespace HyRest.API
         /// <exception cref="ApiException">Thrown when the request returns a non-success status code.</exception>
         [Headers("Accept: application/json")]
         [Get("/onbase/workflow/healthcheck")]
-        Task<Response> Healthcheck();
+        Task<ApiResponse<Response>> Healthcheck();
 
 
     }
@@ -1834,27 +1834,11 @@ public ExecuteTaskUIResponseSelectRoleModelResult Result { get; set; }
     /// Gets the life cycle with the associated id.
     /// </summary>
     
-    public partial class LifeCycleModel
+    public partial class LifeCycleModel : OnBaseItemType
     {
 
-        /// <summary>
-        /// The unique identifier of the life cycle.
-        /// </summary>
-        [JsonPropertyName("id")]
-        public string? Id { get; set; }
 
-        /// <summary>
-        /// The untranslated system name of the life cycle.  Localization is controlled by the Accept-Language header and the 
-        /// <br/>language of the response is represented by the Content-Language header.
-        /// </summary>
-        [JsonPropertyName("systemName")]
-        public string? SystemName { get; set; }
 
-        /// <summary>
-        /// The localized name of the life cycle.
-        /// </summary>
-        [JsonPropertyName("name")]
-        public string? Name { get; set; }
 
         /// <summary>
         /// The document ID in SYS System Icons or SYS System Bitmaps which is the image for the item.
@@ -1868,14 +1852,6 @@ public ExecuteTaskUIResponseSelectRoleModelResult Result { get; set; }
         [JsonPropertyName("helpText")]
         public string? HelpText { get; set; }
 
-        private IDictionary<string, object>? _additionalProperties;
-
-        [JsonExtensionData]
-        public IDictionary<string, object> AdditionalProperties
-        {
-            get { return _additionalProperties ?? (_additionalProperties = new Dictionary<string, object>()); }
-            set { _additionalProperties = value; }
-        }
 
     }
 
@@ -1969,27 +1945,11 @@ public ExecuteTaskUIResponseSelectRoleModelResult Result { get; set; }
     /// Gets the queue with the associated id.
     /// </summary>
     
-    public partial class QueueModel
+    public partial class QueueModel : OnBaseItemType
     {
 
-        /// <summary>
-        /// The unique identifier of the queue.
-        /// </summary>
-        [JsonPropertyName("id")]
-        public string? Id { get; set; }
 
-        /// <summary>
-        /// The untranslated system name of the queue.  Localization is controlled by the Accept-Language header and the 
-        /// <br/>language of the response is represented by the Content-Language header.
-        /// </summary>
-        [JsonPropertyName("systemName")]
-        public string? SystemName { get; set; }
 
-        /// <summary>
-        /// The localized name of the queue.
-        /// </summary>
-        [JsonPropertyName("name")]
-        public string? Name { get; set; }
 
         /// <summary>
         /// The document ID in SYS System Icons or SYS System Bitmaps which is the image for the item.
@@ -2015,14 +1975,6 @@ public ExecuteTaskUIResponseSelectRoleModelResult Result { get; set; }
         [JsonPropertyName("sequence")]
         public int Sequence { get; set; }
 
-        private IDictionary<string, object>? _additionalProperties;
-
-        [JsonExtensionData]
-        public IDictionary<string, object> AdditionalProperties
-        {
-            get { return _additionalProperties ?? (_additionalProperties = new Dictionary<string, object>()); }
-            set { _additionalProperties = value; }
-        }
 
     }
 
@@ -2054,36 +2006,12 @@ public ExecuteTaskUIResponseSelectRoleModelResult Result { get; set; }
     /// A Workflow filter.
     /// </summary>
     
-    public partial class WorkflowFilterModel
+    public partial class WorkflowFilterModel : OnBaseItemType
     {
 
-        /// <summary>
-        /// The unique identifier of the Workflow filter.
-        /// </summary>
-        [JsonPropertyName("id")]
-        public string? Id { get; set; }
 
-        /// <summary>
-        /// The untranslated system name of the Workflow filter.  Localization is controlled by the Accept-Language header and the 
-        /// <br/>language of the response is represented by the Content-Language header.
-        /// </summary>
-        [JsonPropertyName("systemName")]
-        public string? SystemName { get; set; }
 
-        /// <summary>
-        /// The localized name of the Workflow filter.
-        /// </summary>
-        [JsonPropertyName("name")]
-        public string? Name { get; set; }
 
-        private IDictionary<string, object>? _additionalProperties;
-
-        [JsonExtensionData]
-        public IDictionary<string, object> AdditionalProperties
-        {
-            get { return _additionalProperties ?? (_additionalProperties = new Dictionary<string, object>()); }
-            set { _additionalProperties = value; }
-        }
 
     }
 
@@ -2272,27 +2200,11 @@ public QueueQueryWorkItemResultModelWorkItemType WorkItemType { get; set; }
     /// Information relating to an ad-hoc task.
     /// </summary>
     
-    public partial class AdHocTaskModel
+    public partial class AdHocTaskModel : OnBaseItemType
     {
 
-        /// <summary>
-        /// The unique identifier of the ad-hoc task.
-        /// </summary>
-        [JsonPropertyName("id")]
-        public string? Id { get; set; }
 
-        /// <summary>
-        /// The untranslated system name of the ad-hoc task.  Localization is controlled by the Accept-Language header and the
-        /// <br/>language of the response is represented by the Content-Language header.
-        /// </summary>
-        [JsonPropertyName("systemName")]
-        public string? SystemName { get; set; }
 
-        /// <summary>
-        /// The localized name of the ad-hoc task.
-        /// </summary>
-        [JsonPropertyName("name")]
-        public string? Name { get; set; }
 
         /// <summary>
         /// The display name of the ad hoc task.  If a display name was not configured then this contains the localized name.
@@ -2318,14 +2230,6 @@ public QueueQueryWorkItemResultModelWorkItemType WorkItemType { get; set; }
         [JsonPropertyName("largeImageId")]
         public string? LargeImageId { get; set; }
 
-        private IDictionary<string, object>? _additionalProperties;
-
-        [JsonExtensionData]
-        public IDictionary<string, object> AdditionalProperties
-        {
-            get { return _additionalProperties ?? (_additionalProperties = new Dictionary<string, object>()); }
-            set { _additionalProperties = value; }
-        }
 
     }
 
@@ -2789,27 +2693,11 @@ public WorkItemTypeEnum Type { get; set; }
     /// Information relating to a system task.
     /// </summary>
     
-    public partial class SystemTaskModel
+    public partial class SystemTaskModel : OnBaseItemType
     {
 
-        /// <summary>
-        /// The unique identifier of the system task.
-        /// </summary>
-        [JsonPropertyName("id")]
-        public string? Id { get; set; }
 
-        /// <summary>
-        /// The untranslated system name of the system task.  Localization is controlled by the Accept-Language header and the
-        /// <br/>language of the response is represented by the Content-Language header.
-        /// </summary>
-        [JsonPropertyName("systemName")]
-        public string? SystemName { get; set; }
 
-        /// <summary>
-        /// The localized name of the system task.
-        /// </summary>
-        [JsonPropertyName("name")]
-        public string? Name { get; set; }
 
         /// <summary>
         /// The document ID in SYS System Icons or SYS System Bitmaps which is the image for the item.
@@ -2823,14 +2711,6 @@ public WorkItemTypeEnum Type { get; set; }
         [JsonPropertyName("largeImageId")]
         public string? LargeImageId { get; set; }
 
-        private IDictionary<string, object>? _additionalProperties;
-
-        [JsonExtensionData]
-        public IDictionary<string, object> AdditionalProperties
-        {
-            get { return _additionalProperties ?? (_additionalProperties = new Dictionary<string, object>()); }
-            set { _additionalProperties = value; }
-        }
 
     }
 
@@ -3173,20 +3053,10 @@ public WorkItemTypeEnum Type { get; set; }
     /// Information relating to a workflow action.
     /// </summary>
     
-    public partial class ActionModel
+    public partial class ActionModel : OnBaseItemType
     {
 
-        /// <summary>
-        /// The unique identifier of the action.
-        /// </summary>
-        [JsonPropertyName("id")]
-        public string? Id { get; set; }
 
-        /// <summary>
-        /// The name of the action.
-        /// </summary>
-        [JsonPropertyName("systemName")]
-        public string? SystemName { get; set; }
 
         /// <summary>
         /// The life cycle id this action is scoped to
@@ -3200,14 +3070,6 @@ public WorkItemTypeEnum Type { get; set; }
         [JsonPropertyName("type")]
         public TaskTypeModel? Type { get; set; }
 
-        private IDictionary<string, object>? _additionalProperties;
-
-        [JsonExtensionData]
-        public IDictionary<string, object> AdditionalProperties
-        {
-            get { return _additionalProperties ?? (_additionalProperties = new Dictionary<string, object>()); }
-            set { _additionalProperties = value; }
-        }
 
     }
 
@@ -3240,20 +3102,10 @@ public WorkItemTypeEnum Type { get; set; }
     /// Information relating to a workflow rule.
     /// </summary>
     
-    public partial class RuleModel
+    public partial class RuleModel : OnBaseItemType
     {
 
-        /// <summary>
-        /// The unique identifier of the rule.
-        /// </summary>
-        [JsonPropertyName("id")]
-        public string? Id { get; set; }
 
-        /// <summary>
-        /// The name of the rule.
-        /// </summary>
-        [JsonPropertyName("systemName")]
-        public string? SystemName { get; set; }
 
         /// <summary>
         /// The life cycle id this rule is scoped to
@@ -3267,14 +3119,6 @@ public WorkItemTypeEnum Type { get; set; }
         [JsonPropertyName("type")]
         public TaskTypeModel? Type { get; set; }
 
-        private IDictionary<string, object>? _additionalProperties;
-
-        [JsonExtensionData]
-        public IDictionary<string, object> AdditionalProperties
-        {
-            get { return _additionalProperties ?? (_additionalProperties = new Dictionary<string, object>()); }
-            set { _additionalProperties = value; }
-        }
 
     }
 
@@ -3307,20 +3151,10 @@ public WorkItemTypeEnum Type { get; set; }
     /// Information relating to a  workflow task list.
     /// </summary>
     
-    public partial class TaskListModel
+    public partial class TaskListModel : OnBaseItemType
     {
 
-        /// <summary>
-        /// The unique identifier of the task list.
-        /// </summary>
-        [JsonPropertyName("id")]
-        public string? Id { get; set; }
 
-        /// <summary>
-        /// The name of the task list.
-        /// </summary>
-        [JsonPropertyName("systemName")]
-        public string? SystemName { get; set; }
 
         /// <summary>
         /// The life cycle id this task list is scoped to
@@ -3328,14 +3162,6 @@ public WorkItemTypeEnum Type { get; set; }
         [JsonPropertyName("lifeCycleId")]
         public string? LifeCycleId { get; set; }
 
-        private IDictionary<string, object>? _additionalProperties;
-
-        [JsonExtensionData]
-        public IDictionary<string, object> AdditionalProperties
-        {
-            get { return _additionalProperties ?? (_additionalProperties = new Dictionary<string, object>()); }
-            set { _additionalProperties = value; }
-        }
 
     }
 
@@ -3368,29 +3194,11 @@ public WorkItemTypeEnum Type { get; set; }
     /// Gets the API task with the associated id.
     /// </summary>
     
-    public partial class ApiTaskModel
+    public partial class ApiTaskModel : OnBaseItemType
     {
 
-        /// <summary>
-        /// The unique identifier of the API task.
-        /// </summary>
-        [JsonPropertyName("id")]
-        public string? Id { get; set; }
 
-        /// <summary>
-        /// The system name of the API task.
-        /// </summary>
-        [JsonPropertyName("systemName")]
-        public string? SystemName { get; set; }
 
-        private IDictionary<string, object>? _additionalProperties;
-
-        [JsonExtensionData]
-        public IDictionary<string, object> AdditionalProperties
-        {
-            get { return _additionalProperties ?? (_additionalProperties = new Dictionary<string, object>()); }
-            set { _additionalProperties = value; }
-        }
 
     }
 
@@ -3456,29 +3264,11 @@ public WorkItemTypeEnum Type { get; set; }
     /// Information relating to a workflow approvals management approval role
     /// </summary>
     
-    public partial class ApprovalRoleModel
+    public partial class ApprovalRoleModel : OnBaseItemType
     {
 
-        /// <summary>
-        /// The unique identifier of the approval role.
-        /// </summary>
-        [JsonPropertyName("id")]
-        public string? Id { get; set; }
 
-        /// <summary>
-        /// The name of the approval role.
-        /// </summary>
-        [JsonPropertyName("systemName")]
-        public string? SystemName { get; set; }
 
-        private IDictionary<string, object>? _additionalProperties;
-
-        [JsonExtensionData]
-        public IDictionary<string, object> AdditionalProperties
-        {
-            get { return _additionalProperties ?? (_additionalProperties = new Dictionary<string, object>()); }
-            set { _additionalProperties = value; }
-        }
 
     }
 
@@ -3508,7 +3298,7 @@ public WorkItemTypeEnum Type { get; set; }
     }
 
     
-    public partial class Body
+    public partial class QueueWorkItemQueryModel
     {
 
         /// <summary>
@@ -3522,26 +3312,26 @@ public WorkItemTypeEnum Type { get; set; }
         /// </summary>
         [JsonPropertyName("queryType")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        public BodyQueryType QueryType { get; set; }
+        public QueueWorkItemQueryType QueryType { get; set; }
 
         /// <summary>
         /// If true and the queue has a default filter configured then the work items returned will be from the filter.
         /// <br/>Default is true.
         /// </summary>
         [JsonPropertyName("applyDefaultFilter")]
-        public bool ApplyDefaultFilter { get; set; }
+        public bool? ApplyDefaultFilter { get; set; }
 
         /// <summary>
         /// If specified, the list of work items will be filtered. This property cannot be set with 'applyDefaultFilter' property.
         /// </summary>
         [JsonPropertyName("filterId")]
-        public int FilterId { get; set; }
+        public int? FilterId { get; set; }
 
         /// <summary>
         /// Limits the number of results that the execution of a query can create.  Default is 2000 items.
         /// </summary>
         [JsonPropertyName("maxResults")]
-        public int MaxResults { get; set; }
+        public int? MaxResults { get; set; }
 
         private IDictionary<string, object>? _additionalProperties;
 
@@ -4488,7 +4278,7 @@ public UserInteraction16TaskType TaskType { get; set; }
 
     
     [JsonConverter(typeof(JsonStringEnumConverter))]
-    public enum BodyQueryType
+    public enum QueueWorkItemQueryType
     {
 
         [System.Runtime.Serialization.EnumMember(Value = @"CurrentUserWorkItems")]

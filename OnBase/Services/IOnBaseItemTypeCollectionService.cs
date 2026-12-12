@@ -64,6 +64,14 @@ public abstract class OnBaseItemTypeCollectionService<TModule, TItem> : OnBaseCo
         return detailed;
     }
 
+    /// <summary>Fetches the collection if needed, and returns a snapshot of its items.</summary>
+    /// <param name="token">Cancels the fetch.</param>
+    public async Task<IReadOnlyList<TItem>> ToListAsync(CancellationToken token = default)
+    {
+        await EnsureLoadedAsync(token).ConfigureAwait(false);
+        return Snapshot();
+    }
+
     /// <summary>Discards the fetched items, so the next use fetches them again.</summary>
     public void Reset()
     {
