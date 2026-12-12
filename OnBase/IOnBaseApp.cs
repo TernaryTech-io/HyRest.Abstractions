@@ -23,7 +23,8 @@ public abstract class OnBaseAppBase : IOnBaseApp
     public virtual IOnBaseSession Session { get; protected set; }
     public virtual IOnBaseCore Core { get; protected set; }
     public virtual IOnBaseWorkView WorkView { get; protected set; }
-    public virtual IOnBaseAdministration? Administration { get; protected set; }
+    public virtual IOnBaseWorkflow Workflow { get; protected set; }
+    public virtual IOnBaseAdministration Administration { get; protected set; }
     public abstract bool IsConnected { get; }
 }
 
@@ -32,5 +33,6 @@ public interface IOnBaseApp : IHyRestApp
     IOnBaseSession Session { get; }
     IOnBaseCore Core { get; }
     IOnBaseWorkView WorkView { get; }
-    IOnBaseAdministration? Administration { get; }
+    IOnBaseWorkflow Workflow { get; }
+    IOnBaseAdministration Administration { get; }
 }

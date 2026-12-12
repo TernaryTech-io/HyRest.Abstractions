@@ -25,7 +25,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </list>
     /// </exception>
     [Headers("Accept: application/json")]
-    [Get("/api/insight-discovery/system-info")]
+    [Get("/onbase/administration/api/insight-discovery/system-info")]
     Task<InsightDiscoverySysteminformationModel> SystemInfoGet();
 
     /// <summary>Creates the system information for insight discovery.</summary>
@@ -54,7 +54,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </list>
     /// </exception>
     [Headers("Accept: application/json", "Content-Type: application/json")]
-    [Post("/api/insight-discovery/system-info")]
+    [Post("/onbase/administration/api/insight-discovery/system-info")]
     Task<InsightDiscoverySysteminformationModel> SystemInfoPost([Body] InsightDiscoverySysteminformationModel body);
 
     /// <summary>Replaces current system information for insight discovery.</summary>
@@ -89,7 +89,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </list>
     /// </exception>
     [Headers("Accept: application/json", "Content-Type: application/json")]
-    [Put("/api/insight-discovery/system-info")]
+    [Put("/onbase/administration/api/insight-discovery/system-info")]
     Task<InsightDiscoverySysteminformationModel> SystemInfoPut([Body] InsightDiscoverySysteminformationModel body, [Header("X-Custom-Content-Hash")] string x_Custom_Content_Hash);
 
     /// <summary>Gets specifc Insight Discovery collection to relate to documents types by Insight Connector</summary>
@@ -119,7 +119,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </list>
     /// </exception>
     [Headers("Accept: application/json")]
-    [Get("/api/insight-discovery/collections/{insightCollectionId}")]
+    [Get("/onbase/administration/api/insight-discovery/collections/{insightCollectionId}")]
     Task<InsightDiscoveryCollection> CollectionsGet(string insightCollectionId);
 
     /// <summary>Update an specific Insight Discovery Collection.</summary>
@@ -155,7 +155,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </list>
     /// </exception>
     [Headers("Accept: application/json", "Content-Type: application/json")]
-    [Put("/api/insight-discovery/collections/{insightCollectionId}")]
+    [Put("/onbase/administration/api/insight-discovery/collections/{insightCollectionId}")]
     Task<InsightDiscoveryCollection> CollectionsPut(string insightCollectionId, [Body] InsightDiscoveryCollection body, [Header("X-Custom-Content-Hash")] string x_Custom_Content_Hash);
 
     /// <summary>Gets a list of insight discovery collections to relate to documents types by Insight Connector</summary>
@@ -179,7 +179,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </list>
     /// </exception>
     [Headers("Accept: application/json")]
-    [Get("/api/insight-discovery/collections")]
+    [Get("/onbase/administration/api/insight-discovery/collections")]
     Task<InsightDiscoveryCollectionCollection> CollectionsGet2();
 
     /// <summary>Creates an Insight Discovery Collection.</summary>
@@ -213,7 +213,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </list>
     /// </exception>
     [Headers("Accept: application/json", "Content-Type: application/json")]
-    [Post("/api/insight-discovery/collections")]
+    [Post("/onbase/administration/api/insight-discovery/collections")]
     Task<InsightDiscoveryCollection> CollectionsPost([Body] InsightDiscoveryCollection body);
 
     /// <summary>Gets the list of document types, insight collection assignments with document information from provided parameter.</summary>
@@ -244,7 +244,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </list>
     /// </exception>
     [Headers("Accept: application/json")]
-    [Get("/api/insight-discovery/collections/document-types")]
+    [Get("/onbase/administration/api/insight-discovery/collections/document-types")]
     Task<InsightCollectionDocumentTypeAssignmentCollection> DocumentTypesGet3([Query] string insightCollectionId, [Query] string documentTypeId);
 
     /// <summary>Replaces the document types, insight collection assignments on specified object.</summary>
@@ -276,7 +276,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </list>
     /// </exception>
     [Headers("Accept: application/json", "Content-Type: application/JSON")]
-    [Put("/api/insight-discovery/collections/document-types")]
+    [Put("/onbase/administration/api/insight-discovery/collections/document-types")]
     Task<InsightCollectionDocumentTypeAssignmentCollection> DocumentTypesPut2([Query] string insightCollectionId, [Query] string documentTypeId, [Body] IEnumerable<InsightCollectionDocumentTypeAssignment> body);
 
     /// <summary>Gets the list of keyword types, insight collection assignments information from provided parameter.</summary>
@@ -308,7 +308,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </list>
     /// </exception>
     [Headers("Accept: application/json")]
-    [Get("/api/insight-discovery/collections/keyword-types")]
+    [Get("/onbase/administration/api/insight-discovery/collections/keyword-types")]
     Task<InsightCollectionKeywordTypeAssignmentCollection> KeywordTypesGet5([Query] string insightCollectionId, [Query] string documentTypeId, [Query] string keywordTypeId);
 
     /// <summary>Replaces the keyword types, insight collection assignments on specified object.</summary>
@@ -341,7 +341,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </list>
     /// </exception>
     [Headers("Accept: application/json", "Content-Type: application/JSON")]
-    [Put("/api/insight-discovery/collections/keyword-types")]
+    [Put("/onbase/administration/api/insight-discovery/collections/keyword-types")]
     Task<InsightCollectionKeywordTypeAssignmentCollection> KeywordTypesPut3([Query] string insightCollectionId, [Query] string documentTypeId, [Query] string keywordTypeId, [Body] IEnumerable<InsightCollectionKeywordTypeAssignment> body);
 
     /// <summary>Gets the list of file types, insight collection assignments information from provided parameter.</summary>
@@ -373,7 +373,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </list>
     /// </exception>
     [Headers("Accept: application/json")]
-    [Get("/api/insight-discovery/collections/file-types")]
+    [Get("/onbase/administration/api/insight-discovery/collections/file-types")]
     Task<InsightCollectionFileTypesAssignmentCollection> FileTypesGet3([Query] string insightCollectionId, [Query] string documentTypeId, [Query] string fileTypeId);
 
     /// <summary>Replaces the file types, insight collection assignments on specified object.</summary>
@@ -406,7 +406,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </list>
     /// </exception>
     [Headers("Accept: application/json", "Content-Type: application/JSON")]
-    [Put("/api/insight-discovery/collections/file-types")]
+    [Put("/onbase/administration/api/insight-discovery/collections/file-types")]
     Task<InsightCollectionFileTypesAssignmentCollection> FileTypesPut2([Query] string insightCollectionId, [Query] string documentTypeId, [Query] string fileTypeId, [Body] IEnumerable<InsightCollectionFileTypesAssignment> body);
 
 

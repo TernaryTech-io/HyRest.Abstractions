@@ -195,7 +195,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </list>
     /// </exception>
     [Headers("Accept: application/json", "Content-Type: application/JSON")]
-    [Put("/api/document-types/{documentTypeId}/keyword-types")]
+    [Put("/onbase/administration/api/document-types/{documentTypeId}/keyword-types")]
     Task<DocumentTypeKeywordTypeAssignmentCollection> KeywordTypesPut2(string documentTypeId, [Body] IEnumerable<DocumentTypeKeywordTypeAssignment> body);
 
     /// <summary>Gets the list of keyword type document type assignments.</summary>
@@ -226,7 +226,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </list>
     /// </exception>
     [Headers("Accept: application/json")]
-    [Get("/api/document-types/keyword-types")]
+    [Get("/onbase/administration/api/document-types/keyword-types")]
     Task<DocumentTypeKeywordTypeAssignmentCollection> KeywordTypesGet4([Query] string keywordTypeId, [Query] string documentTypeId);
 
     /// <summary>Add or resequence keyword types on an existing keyword type group.</summary>
@@ -261,6 +261,6 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </list>
     /// </exception>
     [Headers("Accept: application:/json", "Content-Type: application/JSON")]
-    [Put("/api/keyword-type-groups/{keywordTypeGroupId}/keyword-types")]
+    [Put("/onbase/administration/api/keyword-type-groups/{keywordTypeGroupId}/keyword-types")]
     Task<KeywordTypeKeywordTypeGroupCollectionAssignment> KeywordTypes(string keywordTypeGroupId, [Body] IEnumerable<KeywordTypeKeywordTypeGroupAssignment> body);
 }

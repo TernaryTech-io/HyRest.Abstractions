@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
@@ -9,6 +9,9 @@
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="Hyland\HylandAPI\IdSAdministration\Models\Providers\CAS-Provider.json" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="HyRest.Tests" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Ternary-teal.ico" />
@@ -32,6 +35,7 @@
     <Using Include="HyRest.OnBase.Core" />
     <Using Include="HyRest.OnBase.Session" />
     <Using Include="HyRest.OnBase.WorkView" />
+    <Using Include="HyRest.OnBase.Workflow" />
     <Using Include="HyRest.OnBase.Administration" />
     <Using Include="Ternary.Data.Conversion" />
     <Using Include="HyRest.API" />

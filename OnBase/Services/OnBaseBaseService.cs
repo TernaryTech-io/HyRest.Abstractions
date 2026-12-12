@@ -20,8 +20,6 @@ public abstract class OnBaseBaseService<TModule, TGeneric> : OnBaseRestService, 
     }
     internal new protected TModule Module => (TModule)base.Module;
     internal protected TGeneric Item => _item;
-    [JsonIgnore]
-    public virtual IDictionary<string, object> AdditionalProperties { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
     protected void ReplaceModel(TGeneric? model)
     {
         if (model != null)

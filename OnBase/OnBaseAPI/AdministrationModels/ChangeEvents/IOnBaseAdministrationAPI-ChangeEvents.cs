@@ -37,7 +37,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </list>
     /// </exception>
     [Headers("Accept: application/json")]
-    [Get("/api/change-events")]
+    [Get("/onbase/administration/api/change-events")]
     Task<ChangeEventCollection> ChangeEvents([Query] string beforeDateChanged, [Query] string afterDateChanged, [Query] string author, [Query] string itemType, [Query] string itemName, [Query] string itemId, [Query] ChangeType? changeType);
 
     /// <summary>Gets a list of valid values for change type property.</summary>
@@ -66,7 +66,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </list>
     /// </exception>
     [Headers("Accept: application/json")]
-    [Get("/api/change-events/change-type")]
+    [Get("/onbase/administration/api/change-events/change-type")]
     Task<PropertyDescription> ChangeType();
 
     /// <summary>Gets a list of valid values for change source property.</summary>
@@ -95,7 +95,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </list>
     /// </exception>
     [Headers("Accept: application/json")]
-    [Get("/api/change-events/change-source")]
+    [Get("/onbase/administration/api/change-events/change-source")]
     Task<PropertyDescription> ChangeSource();
 
     /// <summary>Gets a list of valid values for item type property.</summary>
@@ -124,6 +124,6 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </list>
     /// </exception>
     [Headers("Accept: application/json")]
-    [Get("/api/change-events/item-type")]
+    [Get("/onbase/administration/api/change-events/item-type")]
     Task<PropertyDescription> ItemType();
 }

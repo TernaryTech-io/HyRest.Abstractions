@@ -31,7 +31,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </list>
     /// </exception>
     [Headers("Accept: application/json")]
-    [Get("onbase/administration/api/document-type-groups/{documentTypeGroupId}")]
+    [Get("/onbase/administration/api/document-type-groups/{documentTypeGroupId}")]
     Task<ApiResponse<DocumentTypeGroupModel>> DocumentTypeGroupsGet2(string documentTypeGroupId, [Header("X-Custom-Content-Hash")] string x_Custom_Content_Hash);
 
     /// <summary>Updates a specific document type group.</summary>
@@ -98,7 +98,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </list>
     /// </exception>
     [Headers("Accept: application/json", "Content-Type: application/JSON")]
-    [Put("onbase/administration/api/document-type-groups/{documentTypeGroupId}")]
+    [Put("/onbase/administration/api/document-type-groups/{documentTypeGroupId}")]
     Task<ApiResponse<DocumentTypeGroupModel>> DocumentTypeGroupsPut(string documentTypeGroupId, [Body] DocumentTypeGroupModel body, [Header("X-Custom-Content-Hash")] string x_Custom_Content_Hash);
 
 

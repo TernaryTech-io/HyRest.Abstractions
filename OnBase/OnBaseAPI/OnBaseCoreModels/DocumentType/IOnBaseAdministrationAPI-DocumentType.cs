@@ -88,7 +88,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </list>
     /// </exception>
     [Headers("Accept: application/json")]
-    [Get("/api/document-types/{documentTypeId}")]
+    [Get("/onbase/administration/api/document-types/{documentTypeId}")]
     Task<ApiResponse<DocumentTypeModel>> DocumentTypesGet2(string documentTypeId, [Header("X-Custom-Content-Hash")] string x_Custom_Content_Hash);
 
     /// <summary>Updates a specific document type.</summary>
@@ -123,7 +123,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </list>
     /// </exception>
     [Headers("Accept: application/json", "Content-Type: application/json-patch+json")]
-    [Patch("/api/document-types/{documentTypeId}")]
+    [Patch("/onbase/administration/api/document-types/{documentTypeId}")]
     Task<ApiResponse<DocumentTypeModel>> DocumentTypesPatch(string documentTypeId, [Body] IEnumerable<PatchCommand> body);
 
     /// <summary>Replace an existing document type.</summary>
@@ -155,6 +155,6 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </list>
     /// </exception>
     [Headers("Accept: application/json", "Content-Type: application/JSON")]
-    [Put("/api/document-types/{documentTypeId}")]
+    [Put("/onbase/administration/api/document-types/{documentTypeId}")]
     Task<ApiResponse<DocumentTypeModel>> DocumentTypesPut(string documentTypeId, [Body] DocumentTypeModel body, [Header("X-Custom-Content-Hash")] string x_Custom_Content_Hash);
 }

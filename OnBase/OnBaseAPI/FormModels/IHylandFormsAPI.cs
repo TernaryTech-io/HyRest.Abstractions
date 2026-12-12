@@ -37,7 +37,7 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json")]
-        [Get("/e-form-templates")]
+        [Get("/onbase/forms/e-form-templates")]
         Task<EFormTemplateCollection> GetEFormTemplateCollection([Query] bool? creatable, [Header("Accept-Language")] string accept_Language = "en-US");
 
         /// <summary>Gets the latest or a given revision E-Form.</summary>
@@ -82,7 +82,7 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json")]
-        [Get("/e-forms/{documentId}")]
+        [Get("/onbase/forms/e-forms/{documentId}")]
         Task<EForm> GetEForm(string documentId, [Query] string revisionId, [Header("Accept-Language")] string accept_Language = "en-US");
 
         /// <summary>
@@ -117,7 +117,7 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json")]
-        [Get("/unity-form-templates")]
+        [Get("/onbase/forms/unity-form-templates")]
         Task<UnityFormTemplateCollection> GetUnityFormTemplateCollection([Query] bool? creatable, [Query] bool? includeFieldSecurityProperties, [Header("Accept-Language")] string accept_Language = "en-US");
 
         /// <summary>Gets Unity Form template metadata</summary>
@@ -155,7 +155,7 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json")]
-        [Get("/unity-form-templates/{unityFormTemplateId}")]
+        [Get("/onbase/forms/unity-form-templates/{unityFormTemplateId}")]
         Task<UnityFormTemplate> GetUnityFormTemplateById(string unityFormTemplateId, [Query] bool? includeFieldSecurityProperties, [Header("Accept-Language")] string accept_Language = "en-US");
 
         /// <summary>Gets the latest or a given revision Unity Form.</summary>
@@ -193,7 +193,7 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json")]
-        [Get("/unity-forms/{documentId}")]
+        [Get("/onbase/forms/unity-forms/{documentId}")]
         Task<UnityForm> GetUnityForm(string documentId, [Query] string revisionId, [Header("Accept-Language")] string accept_Language = "en-US");
 
 

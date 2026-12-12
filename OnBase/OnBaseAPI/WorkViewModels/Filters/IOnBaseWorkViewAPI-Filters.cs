@@ -70,7 +70,7 @@ public partial interface IOnBaseWorkViewAPI : IHylandRestAPI
     /// </list>
     /// </exception>
     [Headers("Accept: application/json", "Content-Type: application/json")]
-    [Post("/v2/object-queries")]
+    [Post("/onbase/workview/v2/object-queries")]
     Task<ApiResponse<PostQueryResponseModel>> ObjectQueriesPost2([Body] DynamicFilterModelV2 body, [Header("Accept-Language")] string accept_Language, [Header("Hyland-Include-Item-Count")] bool? hyland_Include_Item_Count);
 
     /// <summary>Gets the results for the query specified.</summary>
@@ -103,7 +103,7 @@ public partial interface IOnBaseWorkViewAPI : IHylandRestAPI
     /// </list>
     /// </exception>
     [Headers("Accept: application/json")]
-    [Get("/v2/object-queries/{queryId}")]
+    [Get("/onbase/workview/v2/object-queries/{queryId}")]
     Task<ApiResponse<FilterResultCollectionModel>> ObjectQueriesGet2(string queryId, [Header("Accept-Language")] string accept_Language, [Header("Hyland-Include-Item-Count")] bool? hyland_Include_Item_Count);
 
 }

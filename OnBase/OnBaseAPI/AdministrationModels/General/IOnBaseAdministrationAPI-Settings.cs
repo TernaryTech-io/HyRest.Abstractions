@@ -25,7 +25,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </list>
     /// </exception>
     [Headers("Accept: application/json")]
-    [Get("/api/system-settings")]
+    [Get("/onbase/administration/api/system-settings")]
     Task<SystemSettingCollectionModel> SystemSettingsGet();
 
     /// <summary>Updates an existing system setting.</summary>
@@ -59,7 +59,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </list>
     /// </exception>
     [Headers("Accept: application/json", "Content-Type: application/json-patch+json")]
-    [Patch("/api/system-settings")]
+    [Patch("/onbase/administration/api/system-settings")]
     Task<SystemSettingModel> SystemSettingsPatch([Body] IEnumerable<PatchCommand> body);
 
     /// <summary>Gets information about the system</summary>
@@ -83,6 +83,6 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </list>
     /// </exception>
     [Headers("Accept: application/json")]
-    [Get("/api/system-information")]
+    [Get("/onbase/administration/api/system-information")]
     Task<SystemInformationModel> SystemInformation();
 }

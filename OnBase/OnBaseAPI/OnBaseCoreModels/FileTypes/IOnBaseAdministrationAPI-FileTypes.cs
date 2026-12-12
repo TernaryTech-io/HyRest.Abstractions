@@ -196,6 +196,6 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// <returns>OK</returns>
     /// <exception cref="ApiException">Thrown when the request returns a non-success status code.</exception>
     [Headers("Accept: application/json")]
-    [Get("/api/file-types/display-types")]
+    [Get("/onbase/administration/api/file-types/display-types")]
     Task<DisplayTypeWithValuesCollectionModel> DisplayTypes();
 }

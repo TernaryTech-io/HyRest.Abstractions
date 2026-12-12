@@ -28,8 +28,6 @@ public abstract class OnBaseItemService<TModule,TItem> : OnBaseRestService, IOnB
     [JsonPropertyName("systemName")]
     public virtual string? SystemName { get; }
     public virtual string? TypeId { get; }
-    [JsonIgnore]
-    public virtual IDictionary<string, object> AdditionalProperties { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
     protected void ReplaceModel(TItem? model)
     {
         if(model != null)

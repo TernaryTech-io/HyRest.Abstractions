@@ -1,75 +1,145 @@
-﻿
-using System.Collections;
-using System.Collections.Concurrent;
-using System.Security.AccessControl;
-using static System.Net.Mime.MediaTypeNames;
-
-namespace HyRest;
+﻿namespace HyRest;
 
 /// <summary>
-/// Represents the base abstract class for retrieving collections of items.
+/// A collection of OnBase configuration items (document types, keyword types, WorkView classes and so on)
+/// that is fetched from OnBase on first use and can be looked up by id, name or system name.
 /// </summary>
-/// <typeparam name="IHylandRestAPI"></typeparam>
-/// <typeparam name="IOnBaseItemTypeService"></typeparam>
+/// <typeparam name="TModule">The module the collection belongs to.</typeparam>
+/// <typeparam name="TItem">The item type.</typeparam>
 public abstract class OnBaseItemTypeCollectionService<TModule, TItem> : OnBaseCollectionService<TModule,TItem>, IOnBaseItemTypeCollectionService
     where TModule : class, IOnBaseModule
     where TItem : class, IOnBaseItemTypeService
 {
-    private bool _retrieved { get; set; }
-    private object _lock = new object();
-    public OnBaseItemTypeCollectionService(TModule module) : base(module)
+    private readonly SemaphoreSlim _loadGate = new(1, 1);
+    private readonly HashSet<long> _detailed = [];
+    private volatile bool _loaded;
+
+    /// <summary>Creates the collection; nothing is fetched until it is first used.</summary>
+    protected OnBaseItemTypeCollectionService(TModule module) : base(module)
     {
-        //GetCollection();
     }
+
+    /// <summary>The module the collection belongs to.</summary>
     internal protected new TModule Module => (TModule)base.Module;
+
+    /// <summary>Looks up an item by id; see <see cref="Find(string)"/>.</summary>
     public TItem? this[long id] => Find(id);
+
+    /// <summary>Looks up an item by id, name or system name; see <see cref="Find(string)"/>.</summary>
     public TItem? this[string identifier] => Find(identifier);
-    /// <summary>
-    /// Search the collection for the item type.
-    /// </summary>
-    /// <param name="id">Id of the them item type.</param>
-    /// <returns></returns>
+
+    /// <summary>Looks up an item by id; see <see cref="Find(string)"/>.</summary>
     public TItem? Find(long id) => Find(id.ToString());
+
     /// <summary>
-    /// Search the collection for the item type. 
+    /// Looks up an item by id, name or system name, and returns it with its full details.
     /// </summary>
-    /// <param name="Identifier">Can be Id, Name or System Name</param>
-    /// <returns></returns>
-    public TItem? Find(string identifier)
+    /// <param name="identifier">The id, name or system name.</param>
+    /// <returns>The item, or <see langword="null"/> if OnBase has no such item or the user cannot see it.</returns>
+    public TItem? Find(string identifier) => Sync(ct => FindAsync(identifier, ct));
+
+    /// <summary>
+    /// Looks up an item by id, name or system name, and returns it with its full details.
+    /// </summary>
+    /// <param name="identifier">The id, name or system name.</param>
+    /// <param name="token">Cancels the lookup.</param>
+    /// <returns>The item, or <see langword="null"/> if OnBase has no such item or the user cannot see it.</returns>
+    public async Task<TItem?> FindAsync(string identifier, CancellationToken token = default)
     {
-        TItem? item = null;
-        if (!_retrieved)
+        await EnsureLoadedAsync(token).ConfigureAwait(false);
+        var item = Match(identifier);
+        if (item is null)
+            return null;
+        lock (_detailed)
         {
-            GetCollection().Wait(Module.App.RequestTimeOut);
-            _retrieved = true;            
+            if (_detailed.Contains(item.Id))
+                return item;
         }
-        item = FirstOrDefault(i => i.Id.ToString() == identifier || i.Name == identifier || i.SystemName == identifier);
-        if (item != null)
-            GetDetailedObject(item).Wait(Module.App.RequestTimeOut);
-        return item;
+        var detailed = await GetOne(item.Id.ToString(), token).ConfigureAwait(false);
+        if (detailed is null)
+            return item;
+        Replace(detailed);
+        lock (_detailed)
+            _detailed.Add(detailed.Id);
+        return detailed;
     }
-    protected void AddOrUpdate(TItem item)
+
+    /// <summary>Discards the fetched items, so the next use fetches them again.</summary>
+    public void Reset()
     {
-        if (Any(i => i.Id == item.Id))
+        lock (SyncRoot)
         {
-            lock (_lock)
+            _items.Clear();
+            _loaded = false;
+        }
+        lock (_detailed)
+            _detailed.Clear();
+    }
+
+    /// <inheritdoc />
+    protected override void EnsureLoaded()
+    {
+        if (!_loaded)
+            Sync(EnsureLoadedAsync);
+    }
+
+    /// <summary>Fetches the collection unless it has been fetched already.</summary>
+    protected async Task EnsureLoadedAsync(CancellationToken token)
+    {
+        if (_loaded)
+            return;
+        await _loadGate.WaitAsync(token).ConfigureAwait(false);
+        try
+        {
+            if (!_loaded)
             {
-                _items.RemoveAll(i => i.Id == item.Id);
+                await GetCollection(token).ConfigureAwait(false);
+                _loaded = true;
             }
         }
-               
-        Add(item);
+        finally
+        {
+            _loadGate.Release();
+        }
     }
-    private async Task GetDetailedObject(TItem item)
+
+    /// <summary>Adds <paramref name="item"/>, replacing any item with the same id.</summary>
+    protected void AddOrUpdate(TItem item) => Replace(item);
+
+    private void Replace(TItem item)
     {
-        var detailed = await GetOne(item.Id.ToString());
-        if(detailed != null)
-            AddOrUpdate(detailed);
+        lock (SyncRoot)
+        {
+            int index = _items.FindIndex(i => i.Id == item.Id);
+            if (index >= 0)
+                _items[index] = item;
+            else
+                _items.Add(item);
+        }
     }
+
+    // Matches on the underlying model, so lazily populated properties are never triggered by a lookup.
+    private TItem? Match(string identifier)
+    {
+        TItem[] items;
+        lock (SyncRoot)
+            items = _items.ToArray();
+        return items.FirstOrDefault(i => i.Id.ToString() == identifier)
+            ?? items.FirstOrDefault(i => RawName(i) == identifier || RawSystemName(i) == identifier);
+    }
+
+    private static string? RawName(TItem item) => item is IModelIdentity m ? m.ModelName : item.Name;
+    private static string? RawSystemName(TItem item) => item is IModelIdentity m ? m.ModelSystemName : item.SystemName;
+
+    /// <summary>Fetches every item and adds it with <see cref="OnBaseCollectionService{TModule,TItem}.Add"/>.</summary>
+    /// <remarks>Must not query this collection; see <see cref="OnBaseCollectionService{TModule,TItem}.EnsureLoaded"/>.</remarks>
     protected abstract Task GetCollection(CancellationToken token = default);
+
+    /// <summary>Fetches one item with its full details.</summary>
     protected abstract Task<TItem?> GetOne(string id, CancellationToken token = default);
+
     IOnBaseItemTypeService? IOnBaseItemTypeCollectionService.Find(string identifier)
-     => Find(identifier);
+        => Find(identifier);
 }
 
 /// <summary>
@@ -77,5 +147,13 @@ public abstract class OnBaseItemTypeCollectionService<TModule, TItem> : OnBaseCo
 /// </summary>
 public interface IOnBaseItemTypeCollectionService : IOnBaseRestService
 {
+    /// <summary>Looks up an item by id, name or system name.</summary>
     IOnBaseItemTypeService? Find(string identifier);
+}
+
+/// <summary>The name and system name as OnBase returned them, without triggering any lazy loading.</summary>
+internal interface IModelIdentity
+{
+    string? ModelName { get; }
+    string? ModelSystemName { get; }
 }

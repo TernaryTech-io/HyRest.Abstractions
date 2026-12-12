@@ -52,7 +52,7 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json, application/problem+json")]
-        [Get("/life-cycles")]
+        [Get("/onbase/workflow/life-cycles")]
         Task<LifeCycleCollectionModel> GetLifeCycles([Query(CollectionFormat.Multi)] IEnumerable<string> id, [Query(CollectionFormat.Multi)] IEnumerable<string> systemName, [Header("Accept-Language")] string accept_Language = "en-US");
 
         /// <summary>Gets the life cycle with the associated id.</summary>
@@ -88,7 +88,7 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json, application/problem+json")]
-        [Get("/life-cycles/{lifeCycleId}")]
+        [Get("/onbase/workflow/life-cycles/{lifeCycleId}")]
         Task<LifeCycleModel> GetLifeCycleById(string lifeCycleId, [Header("Accept-Language")] string accept_Language = "en-US");
 
         /// <summary>Gets a list of queues.</summary>
@@ -144,7 +144,7 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json, application/problem+json")]
-        [Get("/queues")]
+        [Get("/onbase/workflow/queues")]
         Task<QueueCollectionModel> GetQueues([Query(CollectionFormat.Multi)] IEnumerable<string> id, [Query(CollectionFormat.Multi)] IEnumerable<string> systemName, [Query] string lifeCycleId, [Query] string lifeCycleName, [Header("Accept-Language")] string accept_Language = "en-US");
 
         /// <summary>Gets the queue with the associated id.</summary>
@@ -180,7 +180,7 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json, application/problem+json")]
-        [Get("/queues/{queueId}")]
+        [Get("/onbase/workflow/queues/{queueId}")]
         Task<QueueModel> GetQueueById(string queueId, [Header("Accept-Language")] string accept_Language = "en-US");
 
         /// <summary>Gets the list of filters that can be applied to the queue that the user has rights to.</summary>
@@ -216,7 +216,7 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json, application/problem+json")]
-        [Get("/queues/{queueId}/filters")]
+        [Get("/onbase/workflow/queues/{queueId}/filters")]
         Task<WorkflowFilterCollectionModel> GetInboxFiltersByQueueId(string queueId, [Header("Accept-Language")] string accept_Language = "en-US");
 
         /// <summary>Gets the list of work items in the queue.</summary>
@@ -250,7 +250,7 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json, application/problem+json", "Content-Type: application/json")]
-        [Post("/queues/{queueId}/work-items")]
+        [Post("/onbase/workflow/queues/{queueId}/work-items")]
         Task<QueueQueryResultModel> GetQueueWorkItems(string queueId, [Body] Body body);
 
         /// <summary>Gets a list of ad-hoc tasks.</summary>
@@ -283,7 +283,7 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json")]
-        [Get("/ad-hoc-tasks")]
+        [Get("/onbase/workflow/ad-hoc-tasks")]
         Task<AdHocTaskCollectionModel> GetAdHocTasks([Query] string queueId, [Header("Accept-Language")] string accept_Language = "en-US");
 
         /// <summary>Gets the information about an ad hoc task.</summary>
@@ -319,7 +319,7 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json, application/problem+json")]
-        [Get("/ad-hoc-tasks/{adhocTaskId}")]
+        [Get("/onbase/workflow/ad-hoc-tasks/{adhocTaskId}")]
         Task<AdHocTaskModel> GetAdHocTaskById(string adhocTaskId, [Header("Accept-Language")] string accept_Language = "en-US");
 
         /// <summary>Executes an ad hoc task</summary>
@@ -368,7 +368,7 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json, application/problem+json", "Content-Type: application/json")]
-        [Post("/ad-hoc-tasks/{adhocTaskId}/execute")]
+        [Post("/onbase/workflow/ad-hoc-tasks/{adhocTaskId}/execute")]
         Task<ExecuteTaskResultModel> ExecuteAdHocTask(string adhocTaskId, [Query] string queueId, [Body] ExecuteTaskModel body, [Header("Accept-Language")] string accept_Language = "en-US");
 
         /// <summary>Gets the information about system tasks.</summary>
@@ -418,7 +418,7 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json, application/problem+json")]
-        [Get("/system-tasks")]
+        [Get("/onbase/workflow/system-tasks")]
         Task<SystemTaskCollectionModel> GetSystemTasks([Query(CollectionFormat.Multi)] IEnumerable<string> id, [Query(CollectionFormat.Multi)] IEnumerable<string> systemName, [Query] WorkItemTypeEnum workItemType, [Query] string itemTypeId, [Header("Accept-Language")] string accept_Language = "en-US");
 
         /// <summary>Gets the information about a system task.</summary>
@@ -454,7 +454,7 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json, application/problem+json")]
-        [Get("/system-tasks/{systemTaskId}")]
+        [Get("/onbase/workflow/system-tasks/{systemTaskId}")]
         Task<SystemTaskModel> GetSystemTaskById(string systemTaskId, [Header("Accept-Language")] string accept_Language = "en-US");
 
         /// <summary>Executes a system task</summary>
@@ -502,7 +502,7 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json, application/problem+json", "Content-Type: application/json")]
-        [Post("/system-tasks/{systemTaskId}/execute")]
+        [Post("/onbase/workflow/system-tasks/{systemTaskId}/execute")]
         Task<ExecuteTaskResultModel> ExecuteSystemTask(string systemTaskId, [Body] ExecuteTaskModel body, [Header("Accept-Language")] string accept_Language = "en-US");
 
         /// <summary>Cancels/aborts task execution</summary>
@@ -532,7 +532,7 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/problem+json")]
-        [Post("/tasks/operations/{operationId}/cancel")]
+        [Post("/onbase/workflow/tasks/operations/{operationId}/cancel")]
         Task CancelTask(string operationId);
 
         /// <summary>Posts the results of a task execution requiring user interaction</summary>
@@ -573,7 +573,7 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json, application/problem+json", "Content-Type: application/json")]
-        [Post("/tasks/operations/{operationId}/ui-interaction")]
+        [Post("/onbase/workflow/tasks/operations/{operationId}/ui-interaction")]
         Task<ExecuteTaskResultModel> ResumeTaskUserInteraction(string operationId, [Body] ExecuteTaskUIResponseBreakpointModel body, [Header("Accept-Language")] string accept_Language = "en-US");
 
         /// <summary>Posts HTML form data for validation</summary>
@@ -605,7 +605,7 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json", "Content-Type: application/json")]
-        [Post("/tasks/operations/forms/validate")]
+        [Post("/onbase/workflow/tasks/operations/forms/validate")]
         Task<PostDataValidationResponseModel> Validate([Body] PostDataValidationRequestModel body, [Header("Accept-Language")] string accept_Language = "en-US");
 
         /// <summary>Gets the locations where a work item is within workflow.</summary>
@@ -642,7 +642,7 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json, application/problem+json")]
-        [Get("/work-items/locations")]
+        [Get("/onbase/workflow/work-items/locations")]
         Task<WorkItemLocationCollectionModel> GetWorkItemLocations([Query] WorkItemTypeEnum workItemType, [Query] string id, [Query] string classId);
 
         /// <summary>Gets the list of ad hoc and system tasks that are available to work items.</summary>
@@ -712,7 +712,7 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json, application/problem+json")]
-        [Get("/work-items/tasks")]
+        [Get("/onbase/workflow/work-items/tasks")]
         Task<AdHocAndSystemTasksModel> GetWorkItemsAdHocAndSystemTasks([Query] string queueId, [Query] string workItems, [Header("Accept-Language")] string accept_Language = "en-US");
 
         /// <summary>Gets the Workflow history for a work item.</summary>
@@ -756,7 +756,7 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json")]
-        [Get("/work-items/history")]
+        [Get("/onbase/workflow/work-items/history")]
         Task<WorkItemWorkFlowHistoryModel> GetWorkItemWorkflowHistory([Query] WorkItemTypeEnum workItemType, [Query] string id, [Query] string classId, [Query] string lifeCycleId, [Query] string queueId, [Query] System.DateTimeOffset? startDate, [Query] System.DateTimeOffset? endDate);
 
         /// <summary>Gets a list of actions.</summary>
@@ -788,7 +788,7 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json")]
-        [Get("/actions")]
+        [Get("/onbase/workflow/actions")]
         Task<ActionCollectionModel> GetActions([Query(CollectionFormat.Multi)] IEnumerable<string> id, [Query] int? lifeCycleId);
 
         /// <summary>Gets the action with the associated id.</summary>
@@ -817,7 +817,7 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json, application/problem+json")]
-        [Get("/actions/{actionId}")]
+        [Get("/onbase/workflow/actions/{actionId}")]
         Task<ActionModel> GetActionById(string actionId);
 
         /// <summary>Gets a list of rules.</summary>
@@ -849,7 +849,7 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json")]
-        [Get("/rules")]
+        [Get("/onbase/workflow/rules")]
         Task<RuleCollectionModel> GetRules([Query(CollectionFormat.Multi)] IEnumerable<string> id, [Query] int? lifeCycleId);
 
         /// <summary>Gets the rule with the associated id.</summary>
@@ -878,7 +878,7 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json, application/problem+json")]
-        [Get("/rules/{ruleId}")]
+        [Get("/onbase/workflow/rules/{ruleId}")]
         Task<RuleModel> GetRuleById(string ruleId);
 
         /// <summary>Gets a list of task lists.</summary>
@@ -910,7 +910,7 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json")]
-        [Get("/tasklists")]
+        [Get("/onbase/workflow/tasklists")]
         Task<TaskListCollectionModel> GetTaskLists([Query(CollectionFormat.Multi)] IEnumerable<string> id, [Query] int? lifeCycleId);
 
         /// <summary>Gets the task list with the associated id.</summary>
@@ -939,7 +939,7 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json, application/problem+json")]
-        [Get("/tasklists/{tasklistId}")]
+        [Get("/onbase/workflow/tasklists/{tasklistId}")]
         Task<TaskListModel> GetTaskListById(string tasklistId);
 
         /// <summary>Gets a list of API tasks.</summary>
@@ -978,7 +978,7 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json, application/problem+json")]
-        [Get("/api-tasks")]
+        [Get("/onbase/workflow/api-tasks")]
         Task<ApiTaskCollectionModel> GetApiTasks([Query(CollectionFormat.Multi)] IEnumerable<string> id, [Query(CollectionFormat.Multi)] IEnumerable<string> systemName);
 
         /// <summary>Gets the API task with the associated id.</summary>
@@ -1007,7 +1007,7 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json, application/problem+json")]
-        [Get("/api-tasks/{apiTaskId}")]
+        [Get("/onbase/workflow/api-tasks/{apiTaskId}")]
         Task<ApiTaskModel> GetApiTaskById(string apiTaskId);
 
         /// <summary>Executes an API task</summary>
@@ -1055,7 +1055,7 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json, application/problem+json", "Content-Type: application/json")]
-        [Post("/api-tasks/{apiTaskId}/execute")]
+        [Post("/onbase/workflow/api-tasks/{apiTaskId}/execute")]
         Task<ExecuteTaskResultModel> ExecuteApiTask(string apiTaskId, [Body] ExecuteApiTaskModel body, [Header("Accept-Language")] string accept_Language = "en-US");
 
         /// <summary>Gets a list of approval roles.</summary>
@@ -1093,7 +1093,7 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json, application/problem+json")]
-        [Get("/wam/approval-roles")]
+        [Get("/onbase/workflow/wam/approval-roles")]
         Task<ApprovalRoleCollectionModel> GetWamApprovalRoles([Query(CollectionFormat.Multi)] IEnumerable<string> id, [Query(CollectionFormat.Multi)] IEnumerable<string> systemName);
 
         /// <summary>Gets the approval role with the associated id.</summary>
@@ -1122,7 +1122,7 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json, application/problem+json")]
-        [Get("/wam/approval-roles/{approvalRoleId}")]
+        [Get("/onbase/workflow/wam/approval-roles/{approvalRoleId}")]
         Task<ApprovalRoleModel> GetWamApprovalRoleById(string approvalRoleId);
 
         /// <summary>Performs a healthcheck for the REST APIs</summary>
@@ -1130,7 +1130,7 @@ namespace HyRest.API
         /// <returns>OK</returns>
         /// <exception cref="ApiException">Thrown when the request returns a non-success status code.</exception>
         [Headers("Accept: application/json")]
-        [Get("/healthcheck")]
+        [Get("/onbase/workflow/healthcheck")]
         Task<Response> Healthcheck();
 
 
