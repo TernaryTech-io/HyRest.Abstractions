@@ -37,8 +37,8 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </list>
     /// </exception>
     [Headers("Accept: application/json")]
-    [Get("/api/change-events")]
-    Task<ChangeEventCollection> ChangeEvents([Query] string beforeDateChanged, [Query] string afterDateChanged, [Query] string author, [Query] string itemType, [Query] string itemName, [Query] string itemId, [Query] ChangeType? changeType);
+    [Get("/onbase/administration/api/change-events")]
+    Task<ApiResponse<ChangeEventCollection>> ChangeEvents([Query] string? beforeDateChanged = null, [Query] string? afterDateChanged = null, [Query] string? author = null, [Query] string? itemType = null, [Query] string? itemName = null, [Query] string? itemId = null, [Query] ChangeType? changeType = null);
 
     /// <summary>Gets a list of valid values for change type property.</summary>
     /// <remarks>Gets a list of valid values for change type property.</remarks>
@@ -66,8 +66,8 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </list>
     /// </exception>
     [Headers("Accept: application/json")]
-    [Get("/api/change-events/change-type")]
-    Task<PropertyDescription> ChangeType();
+    [Get("/onbase/administration/api/change-events/change-type")]
+    Task<ApiResponse<PropertyDescription>> ChangeType();
 
     /// <summary>Gets a list of valid values for change source property.</summary>
     /// <remarks>Gets a list of valid values for change source property.</remarks>
@@ -95,8 +95,8 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </list>
     /// </exception>
     [Headers("Accept: application/json")]
-    [Get("/api/change-events/change-source")]
-    Task<PropertyDescription> ChangeSource();
+    [Get("/onbase/administration/api/change-events/change-source")]
+    Task<ApiResponse<PropertyDescription>> ChangeSource();
 
     /// <summary>Gets a list of valid values for item type property.</summary>
     /// <remarks>Gets a list of valid values for item type property.</remarks>
@@ -124,6 +124,6 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </list>
     /// </exception>
     [Headers("Accept: application/json")]
-    [Get("/api/change-events/item-type")]
-    Task<PropertyDescription> ItemType();
+    [Get("/onbase/administration/api/change-events/item-type")]
+    Task<ApiResponse<PropertyDescription>> ItemType();
 }

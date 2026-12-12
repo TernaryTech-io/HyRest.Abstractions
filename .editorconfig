@@ -1,0 +1,15 @@
+root = true
+
+[*.cs]
+# Missing XML comments are shown in the IDE but do not fail or clutter the build.
+# Document new public members; existing gaps are listed as suggestions.
+dotnet_diagnostic.CS1591.severity = suggestion
+
+# Schema models and generated clients mirror the Hyland REST API's OpenAPI documents.
+# Their members are named after the JSON they carry; where the API documents a member, the summary is kept.
+[{OnBase/OnBaseAPI/*Models/**.cs,OnBase/OnBaseAPI/OnBaseCoreModels/**.cs,Hyland/HylandAPI/IdSAdministration/Models/**.cs,Hyland/HylandAPI/Authentication/**.cs,**/IOnBaseWorkflowAPI.cs,**/IHylandFormsAPI.cs}]
+dotnet_diagnostic.CS1591.severity = none
+
+# Hand-written service contracts that live beside the models are documented like the rest of the library.
+[OnBase/OnBaseAPI/**/IOnBase*Service.cs]
+dotnet_diagnostic.CS1591.severity = suggestion

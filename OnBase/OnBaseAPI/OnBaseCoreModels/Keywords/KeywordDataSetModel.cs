@@ -16,11 +16,11 @@ public partial class KeywordDatasetValueModel : OnBaseBase
     /// Dataset sequence number
     /// </summary>
     [JsonPropertyName("keywordSeqNum")]
-    public string KeywordSeqNum { get; set; }
+    public string? KeywordSeqNum { get; set; }
 
     /// <summary>
     /// Dataset value
     /// </summary>
     [JsonPropertyName("keywordValue")]
-    public string KeywordValue { get; set; }
+    public string? KeywordValue { get; set; }
 }

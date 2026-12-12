@@ -1,4 +1,5 @@
-﻿using Refit;
+﻿using System.Text.Json.Nodes;
+using Refit;
 
 namespace HyRest.API;
 
@@ -26,7 +27,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </exception>
     [Headers("Accept: application/json")]
     [Get("/onbase/administration/api/evm/source-values")]
-    Task<ApiResponse<object>> SourceValues([Query] string configitemtypeid);
+    Task<ApiResponse<JsonNode>> SourceValues([Query] string configitemtypeid);
 
     /// <summary>Retrieve all environment value configuration types.</summary>
     /// <returns>Successful retrieval of an array of all evconfigtype objects</returns>
@@ -49,7 +50,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </exception>
     [Headers("Accept: application/json")]
     [Get("/onbase/administration/api/evm/ev-config-types")]
-    Task<ApiResponse<object>> EvConfigTypes();
+    Task<ApiResponse<JsonNode>> EvConfigTypes();
 
     /// <summary>Retrieve all value sets in the database.</summary>
     /// <returns>Successful operation returning an array of all value set objects</returns>
@@ -72,7 +73,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </exception>
     [Headers("Accept: application/json")]
     [Get("/onbase/administration/api/evm/value-sets")]
-    Task<ApiResponse<object>> ValueSetsGet();
+    Task<ApiResponse<ValueSetCollectionModel>> ValueSetsGet();
 
     /// <summary>Create a new value set.</summary>
     /// <param name="body">The name of the new value set</param>
@@ -170,7 +171,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </exception>
     [Headers("Accept: application/json")]
     [Get("/onbase/administration/api/evm/value-sets/{valueSetId}/destination-values")]
-    Task<ApiResponse<object>> DestinationValuesGet(string valueSetId);
+    Task<ApiResponse<DestinationValueCollectionModel>> DestinationValuesGet(string valueSetId);
 
     /// <summary>Create a new destination value.</summary>
     /// <param name="body">The new destination value to create.</param>

@@ -178,9 +178,11 @@ public enum ConstraintModelLeftParenthesisCount
 {
 
     [System.Runtime.Serialization.EnumMember(Value = @"0")]
+    [JsonStringEnumMemberName("0")]
     _0 = 0,
 
     [System.Runtime.Serialization.EnumMember(Value = @"1")]
+    [JsonStringEnumMemberName("1")]
     _1 = 1,
 
 }
@@ -191,9 +193,11 @@ public enum ConstraintModelRightParenthesisCount
 {
 
     [System.Runtime.Serialization.EnumMember(Value = @"0")]
+    [JsonStringEnumMemberName("0")]
     _0 = 0,
 
     [System.Runtime.Serialization.EnumMember(Value = @"1")]
+    [JsonStringEnumMemberName("1")]
     _1 = 1,
 
 }
@@ -203,12 +207,15 @@ public enum FilterUserOverrideModelHorizontalAlignment
 {
 
     [System.Runtime.Serialization.EnumMember(Value = @"left")]
+    [JsonStringEnumMemberName("left")]
     Left = 0,
 
     [System.Runtime.Serialization.EnumMember(Value = @"right")]
+    [JsonStringEnumMemberName("right")]
     Right = 1,
 
     [System.Runtime.Serialization.EnumMember(Value = @"center")]
+    [JsonStringEnumMemberName("center")]
     Center = 2,
 
 }
@@ -219,9 +226,11 @@ public enum FilterUserOverrideModelSortDirection
 {
 
     [System.Runtime.Serialization.EnumMember(Value = @"ascending")]
+    [JsonStringEnumMemberName("ascending")]
     Ascending = 0,
 
     [System.Runtime.Serialization.EnumMember(Value = @"descending")]
+    [JsonStringEnumMemberName("descending")]
     Descending = 1,
 
 }

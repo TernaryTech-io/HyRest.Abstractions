@@ -64,7 +64,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </exception>
     [Headers("Accept: application/json")]
     [Get("/onbase/administration/api/document-type-groups/user-groups")]
-    Task<ApiResponse<UserGroupDocumentTypeGroupAssignmentCollection>> UserGroupsGet([Query] string userGroupId, [Query] string documentTypeGroupId);
+    Task<ApiResponse<UserGroupDocumentTypeGroupAssignmentCollection>> UserGroupsGet([Query] string? userGroupId = null, [Query] string? documentTypeGroupId = null);
 
     /// <summary>Gets a list of user groups.</summary>
     /// <remarks>Gets the identifier information for all user groups available to the user.</remarks>
@@ -92,7 +92,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </exception>
     [Headers("Accept: application/json")]
     [Get("/onbase/administration/api/user-groups")]
-    Task<ApiResponse<UserGroupCollectionModel>> UserGroupsGet2([Query(CollectionFormat.Multi)] IEnumerable<string> ids, [Query] int? limit, [Query] string lastValue, [Query] bool? descendingOrder);
+    Task<ApiResponse<UserGroupCollectionModel>> UserGroupsGet2([Query(CollectionFormat.Multi)] IEnumerable<string>? ids = null, [Query] int? limit = null, [Query] string? lastValue = null, [Query] bool? descendingOrder = null);
 
     /// <summary>Creates a new user group.</summary>
     /// <remarks>Creates a new user group based on the model that is sent in the request.</remarks>
@@ -161,7 +161,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </exception>
     [Headers("Accept: application/json", "Content-Type: application/JSON")]
     [Put("/onbase/administration/api/users/user-groups")]
-    Task<ApiResponse<UserGroupUserAssignmentCollectionModel>> UserGroupsPut2([Query] string userGroupId, [Query] string userId, [Body] IEnumerable<UserGroupUserAssignmentModel> body);
+    Task<ApiResponse<UserGroupUserAssignmentCollectionModel>> UserGroupsPut2([Body] IEnumerable<UserGroupUserAssignmentModel> body, [Query] string? userGroupId = null, [Query] string? userId = null);
 
     /// <summary>Replace the document types, user groups assignments on specified object.</summary>
     /// <remarks>Replace the document types, user groups assignments on specified object.</remarks>
@@ -197,7 +197,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </exception>
     [Headers("Accept: application/json", "Content-Type: application/JSON")]
     [Put("/onbase/administration/api/document-types/user-groups")]
-    Task<ApiResponse<UserGroupDocumentTypeAssignmentCollection>> UserGroupsPut3([Query] string userGroupId, [Query] string documentTypeId, [Body] IEnumerable<UserGroupDocumentTypeAssignment> body);
+    Task<ApiResponse<UserGroupDocumentTypeAssignmentCollection>> UserGroupsPut3([Body] IEnumerable<UserGroupDocumentTypeAssignment> body, [Query] string? userGroupId = null, [Query] string? documentTypeId = null);
 
 
     /// <summary>Gets the list of users, user groups assignment information from provided parameter.</summary>
@@ -229,7 +229,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </exception>
     [Headers("Accept: application/json")]
     [Get("/onbase/administration/api/users/user-groups")]
-    Task<ApiResponse<UserGroupUserAssignmentCollectionModel>> UserGroupsGet4([Query] string userGroupId, [Query] string userId);
+    Task<ApiResponse<UserGroupUserAssignmentCollectionModel>> UserGroupsGet4([Query] string? userGroupId = null, [Query] string? userId = null);
 
     /// <summary>Gets the list of document types, user groups assignment information from provided parameter.</summary>
     /// <remarks>Gets the list of document types, user groups assignment information from provided parameter.</remarks>
@@ -260,7 +260,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </exception>
     [Headers("Accept: application/json")]
     [Get("/onbase/administration/api/document-types/user-groups")]
-    Task<ApiResponse<UserGroupDocumentTypeAssignmentCollection>> UserGroupsGet5([Query] string userGroupId, [Query] string documentTypeId);
+    Task<ApiResponse<UserGroupDocumentTypeAssignmentCollection>> UserGroupsGet5([Query] string? userGroupId = null, [Query] string? documentTypeId = null);
 
     /// <summary>Gets a specific user group.</summary>
     /// <remarks>Gets the user group information for a specific user group.</remarks>
@@ -291,7 +291,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </exception>
     [Headers("Accept: application/json")]
     [Get("/onbase/administration/api/user-groups/{userGroupId}")]
-    Task<ApiResponse<UserGroupModel>> UserGroupsGet3(string userGroupId, [Header("X-Custom-Content-Hash")] string x_Custom_Content_Hash);
+    Task<ApiResponse<UserGroupModel>> UserGroupsGet3(string userGroupId, [Header("X-Custom-Content-Hash")] string? x_Custom_Content_Hash = null);
 
     /// <summary>Replace an existing user group.</summary>
     /// <remarks>Replace the user group with the provided user group.</remarks>
@@ -327,7 +327,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </exception>
     [Headers("Accept: application/json", "Content-Type: application/json")]
     [Put("/onbase/administration/api/user-groups/{userGroupId}")]
-    Task<ApiResponse<UserGroupModel>> UserGroupsPut(string userGroupId, [Body] UserGroupModel body, [Header("X-Custom-Content-Hash")] string x_Custom_Content_Hash);
+    Task<ApiResponse<UserGroupModel>> UserGroupsPut(string userGroupId, [Body] UserGroupModel body, [Header("X-Custom-Content-Hash")] string? x_Custom_Content_Hash = null);
 
     /// <summary>Gets general privileges for a user group.</summary>
     /// <remarks>Gets general privileges for a user group.</remarks>
@@ -358,7 +358,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </exception>
     [Headers("Accept: application/json")]
     [Get("/onbase/administration/api/user-groups/{userGroupId}/permissions/privileges")]
-    Task<ApiResponse<UserGroupPrivilegesModel>> PrivilegesGet(string userGroupId, [Header("X-Custom-Content-Hash")] string x_Custom_Content_Hash);
+    Task<ApiResponse<UserGroupPrivilegesModel>> PrivilegesGet(string userGroupId, [Header("X-Custom-Content-Hash")] string? x_Custom_Content_Hash = null);
 
     /// <summary>Update privileges for a user group</summary>
     /// <remarks>Update privileges for a user group</remarks>
@@ -394,7 +394,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </exception>
     [Headers("Accept: application/json", "Content-Type: application/json")]
     [Put("/onbase/administration/api/user-groups/{userGroupId}/permissions/privileges")]
-    Task<ApiResponse<UserGroupPrivilegesModel>> PrivilegesPut(string userGroupId, [Body] UserGroupPrivilegesModel body, [Header("X-Custom-Content-Hash")] string x_Custom_Content_Hash);
+    Task<ApiResponse<UserGroupPrivilegesModel>> PrivilegesPut(string userGroupId, [Body] UserGroupPrivilegesModel body, [Header("X-Custom-Content-Hash")] string? x_Custom_Content_Hash = null);
 
     /// <summary>Gets configuration rights for a user group.</summary>
     /// <remarks>Gets configuration rights for a user group.</remarks>
@@ -425,7 +425,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </exception>
     [Headers("Accept: application/json")]
     [Get("/onbase/administration/api/user-groups/{userGroupId}/permissions/configuration-rights")]
-    Task<ApiResponse<UserGroupConfigurationRightsModel>> ConfigurationRightsGet(string userGroupId, [Header("X-Custom-Content-Hash")] string x_Custom_Content_Hash);
+    Task<ApiResponse<UserGroupConfigurationRightsModel>> ConfigurationRightsGet(string userGroupId, [Header("X-Custom-Content-Hash")] string? x_Custom_Content_Hash = null);
 
     /// <summary>Update configuration rights for a user group</summary>
     /// <remarks>Update configuration rights for a user group</remarks>
@@ -461,7 +461,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </exception>
     [Headers("Accept: application/json", "Content-Type: application/json")]
     [Put("/onbase/administration/api/user-groups/{userGroupId}/permissions/configuration-rights")]
-    Task<ApiResponse<UserGroupConfigurationRightsModel>> ConfigurationRightsPut(string userGroupId, [Body] UserGroupConfigurationRightsModel body, [Header("X-Custom-Content-Hash")] string x_Custom_Content_Hash);
+    Task<ApiResponse<UserGroupConfigurationRightsModel>> ConfigurationRightsPut(string userGroupId, [Body] UserGroupConfigurationRightsModel body, [Header("X-Custom-Content-Hash")] string? x_Custom_Content_Hash = null);
 
     /// <summary>Gets product rights for a user group.</summary>
     /// <remarks>Gets product rights for a user group.</remarks>
@@ -492,7 +492,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </exception>
     [Headers("Accept: application/json")]
     [Get("/onbase/administration/api/user-groups/{userGroupId}/permissions/product-rights")]
-    Task<ApiResponse<UserGroupProductRightsModel>> ProductRightsGet(string userGroupId, [Header("X-Custom-Content-Hash")] string x_Custom_Content_Hash);
+    Task<ApiResponse<UserGroupProductRightsModel>> ProductRightsGet(string userGroupId, [Header("X-Custom-Content-Hash")] string? x_Custom_Content_Hash = null);
 
     /// <summary>Update product rights for a user group</summary>
     /// <remarks>Update product rights for a user group</remarks>
@@ -528,7 +528,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </exception>
     [Headers("Accept: application/json", "Content-Type: application/json")]
     [Put("/onbase/administration/api/user-groups/{userGroupId}/permissions/product-rights")]
-    Task<ApiResponse<UserGroupProductRightsModel>> ProductRightsPut(string userGroupId, [Body] UserGroupProductRightsModel body, [Header("X-Custom-Content-Hash")] string x_Custom_Content_Hash);
+    Task<ApiResponse<UserGroupProductRightsModel>> ProductRightsPut(string userGroupId, [Body] UserGroupProductRightsModel body, [Header("X-Custom-Content-Hash")] string? x_Custom_Content_Hash = null);
 
     /// <summary>Gets security keywords for a user group</summary>
     /// <remarks>Gets the security keywords for specific user group</remarks>

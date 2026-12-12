@@ -7,14 +7,14 @@ public partial class IdNamePair
 {
     /// <summary>Id of the object</summary>
     [JsonPropertyName("Id")]
-    public string Id { get; set; }
+    public string? Id { get; set; }
 
     /// <summary>Name of the object</summary>
     [JsonPropertyName("Name")]
-    public string Name { get; set; }
+    public string? Name { get; set; }
 
     /// <summary>Type of the object</summary>
     [JsonPropertyName("Type")]
-    public string Type { get; set; }
+    public string? Type { get; set; }
 }
 

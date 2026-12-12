@@ -32,6 +32,14 @@ public partial class KeywordTypeGroupModel : OnBaseItemType
 
 public partial class KeywordTypeGroupPOST : KeywordTypeGroupModel
 {
+    /// <summary>Not sent: on a new group, <see cref="KeywordTypeAssignments"/> carries the <c>keywordTypes</c> property.</summary>
+    [JsonIgnore]
+    public new ICollection<KeywordTypeModel> KeywordTypes
+    {
+        get => base.KeywordTypes;
+        set => base.KeywordTypes = value;
+    }
+
     /// <summary>
     /// An array of keyword types and squence numbers on keyword type groups.
     /// </summary>

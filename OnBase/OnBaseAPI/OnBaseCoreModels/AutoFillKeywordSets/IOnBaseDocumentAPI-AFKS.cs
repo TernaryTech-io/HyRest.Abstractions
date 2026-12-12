@@ -4,7 +4,10 @@ namespace HyRest.API;
 
 /// <summary>OnBase Document API</summary>
 public partial interface IOnBaseDocumentAPI : IHylandRestAPI
-{    
+{
+    /// <summary>Gets autofill keyword sets, optionally filtered by id or system name.</summary>
+    [Headers("Accept: application/json")]
+    [Get("/onbase/core/autofill-keyword-sets")]
     Task<ApiResponse<AutoFillKeywordSetCollectionModel>> GetAutofillKeywordSetCollection([Query(CollectionFormat.Multi)] IEnumerable<string> id, [Query(CollectionFormat.Multi)] IEnumerable<string> systemName, [Header("Accept-Language")] string accept_Language = "en-US");
 
     /// <summary>Get autofill keyword set metadata.</summary>

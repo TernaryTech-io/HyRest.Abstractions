@@ -136,7 +136,7 @@ public partial class QueryKeywordModel : OnBaseItem
     /// The keyword type Id for the keyword.
     /// </summary>
     [JsonPropertyName("typeId")]
-    public override string Id { get; set; }
+    public override string Id { get; set; } = null!;
     [JsonIgnore]
     public override string? Name { get => string.Empty; set => base.Name = string.Empty; }
     [JsonIgnore]
@@ -228,12 +228,12 @@ public partial class DisplayColumnConfiguration : OnBaseItem
     /// The Header value for the Display Column.
     /// </summary>
     [JsonPropertyName("heading")]
-    public string? Name { get; set; }
+    public override string? Name { get; set; }
 
     /// <summary>
     /// The Keyword Type associated with the Display Column.
     /// <br/>Only necessary if the Display Column Type is "Keyword".
     /// </summary>
     [JsonPropertyName("keywordTypeId")]
-    public override string? Id { get; set; }
+    public override string Id { get; set; } = null!;
 }

@@ -12,7 +12,7 @@ public partial class ValueSetModel : OnBaseItem
     /// </summary>
     [JsonPropertyName("name")]
     [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-    public string? Name { get; set; }
+    public override string? Name { get; set; }
 
     /// <summary>
     /// The value of the system setting.
@@ -39,7 +39,8 @@ public partial class DestinationValueModel : HylandBase
     /// The Id of the destination value.
     /// </summary>
     [JsonPropertyName("ValueId")]
-    public bool ValueId { get; set; }
+    [JsonConverter(typeof(LenientStringConverter))]
+    public string? ValueId { get; set; }
 
     /// <summary>
     /// Id corresponding to the referenced item.

@@ -38,6 +38,7 @@ public partial class DocumentTypeModel : OnBaseItemType
     /// The id of the document type group the document type is assigned to.
     /// </summary>
     [JsonPropertyName("documentTypeGroupId")]
+    [JsonConverter(typeof(LenientStringConverter))]
     public string? DocumentTypeGroupId { get; set; }
 
     /// <summary>
@@ -68,7 +69,7 @@ public partial class RevisionRenditionProperties : HylandBase
     /// Comment settings on the document type
     /// </summary>
     [JsonPropertyName("commentSettings")]
-    public DocumentTypeCommentSettings CommentSettings { get; set; }
+    public DocumentTypeCommentSettings? CommentSettings { get; set; }
 }
 
 /// <summary>

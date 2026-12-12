@@ -20,7 +20,7 @@ public partial class FilterBarModel : OnBaseItemType
     /// Used in tooltips to describe the Filter Bar
     /// </summary>
     [JsonPropertyName("description")]
-    public string Description { get; set; }
+    public string? Description { get; set; }
 
     /// <summary>
     /// Specifies whether the Filter Bar is used for User-Defined Filters.
@@ -46,13 +46,13 @@ public partial class FilterBarItemModel : OnBaseItemType
     /// Used in tooltips to describe the Filter Bar Item.
     /// </summary>
     [JsonPropertyName("description")]
-    public string Description { get; set; }
+    public string? Description { get; set; }
 
     /// <summary>
     /// Id of the Filter that this Filter Bar Item uses.
     /// </summary>
     [JsonPropertyName("filterId")]
-    public string FilterId { get; set; }
+    public string? FilterId { get; set; }
 }
 
 
@@ -66,19 +66,19 @@ public partial class FilterDataSetModel : HylandBase
     /// Identifier for an object.
     /// </summary>
     [JsonPropertyName("key")]
-    public string Key { get; set; }
+    public string? Key { get; set; }
 
     [JsonPropertyName("constraints")]
     public ICollection<ConstraintModel> Constraints { get; set; } = [];
 
     [JsonPropertyName("searchTerm")]
-    public string SearchTerm { get; set; }
+    public string? SearchTerm { get; set; }
 
     /// <summary>
     /// The maximum results to be returned by this query.
     /// </summary>
     [JsonPropertyName("maxResults")]
-    public string MaxResults { get; set; }
+    public string? MaxResults { get; set; }
 }
 
 /// <summary>
@@ -88,7 +88,7 @@ public partial class FilterUserOverrideCollectionModel : HylandBase
 {
 
     [JsonPropertyName("items")]
-    public ICollection<FilterUserOverrideModel> Items { get; set; }
+    public ICollection<FilterUserOverrideModel>? Items { get; set; }
 }
 
 /// <summary>
@@ -98,25 +98,25 @@ public partial class FilterUserOverrideModel : HylandBase
 {
 
     [JsonPropertyName("columnWidth")]
-    public string ColumnWidth { get; set; }
+    public string? ColumnWidth { get; set; }
 
     [JsonPropertyName("filterViewAttributeId")]
-    public string FilterViewAttributeId { get; set; }
+    public string? FilterViewAttributeId { get; set; }
 
     [JsonPropertyName("horizontalAlignment")]
     public FilterUserOverrideModelHorizontalAlignment HorizontalAlignment { get; set; }
 
     [JsonPropertyName("groupNum")]
-    public string GroupNum { get; set; }
+    public string? GroupNum { get; set; }
 
     [JsonPropertyName("sequenceNum")]
-    public string SequenceNum { get; set; }
+    public string? SequenceNum { get; set; }
 
     [JsonPropertyName("sortDirection")]
     public FilterUserOverrideModelSortDirection SortDirection { get; set; }
 
     [JsonPropertyName("sortOrder")]
-    public string SortOrder { get; set; }
+    public string? SortOrder { get; set; }
 
     [JsonPropertyName("visible")]
     public bool Visible { get; set; }

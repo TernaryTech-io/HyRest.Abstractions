@@ -49,8 +49,9 @@ public partial interface IHylandIdentityServiceAdministrationAPI : IHylandRestAP
     Task<ApiResponse<ApiResource>> ApiresourcesPost(string tenantId, string version, [Body] CreateModifyApiResource body);
 
     /// <summary>Get an ApiResource from the configurations</summary>
+    [Headers("Accept: text/plain, application/json, text/json")]
     [Get("/api/v{version}/tenants/{tenantId}/apiresources/{apiResourceId}")]
-    Task<IApiResponse> ApiresourcesGet2(string tenantId, string apiResourceId, string version);
+    Task<ApiResponse<ApiResource>> ApiresourcesGet2(string tenantId, string apiResourceId, string version);
 
     /// <summary>Modify an ApiResource</summary>
     [Headers("Accept: text/plain, application/json, text/json", "Content-Type: application/json")]
@@ -72,8 +73,9 @@ public partial interface IHylandIdentityServiceAdministrationAPI : IHylandRestAP
     Task<ApiResponse<Client>> ClientsPost(string tenantId, string version, [Body] CreateModifyClient body);
 
     /// <summary>Get a client from the configuration</summary>
+    [Headers("Accept: text/plain, application/json, text/json")]
     [Get("/api/v{version}/tenants/{tenantId}/clients/{clientId}")]
-    Task<IApiResponse> ClientsGet2(string tenantId, string clientId, string version);
+    Task<ApiResponse<Client>> ClientsGet2(string tenantId, string clientId, string version);
 
     /// <summary>Modify a client</summary>
     [Headers("Accept: text/plain, application/json, text/json", "Content-Type: application/json")]
@@ -160,7 +162,7 @@ public partial interface IHylandIdentityServiceAdministrationAPI : IHylandRestAP
     /// <summary>Upload manually managed SCIM groups CSV file</summary>
     [Multipart]
     [Post("/api/v{version}/tenants/{tenantId}/mmgroups/import")]
-    Task<IApiResponse> Import(string tenantId, string version, [AliasAs("ContentType")] string contentType, [AliasAs("ContentDisposition")] string contentDisposition, [AliasAs("Headers")] IDictionary<string, IEnumerable<string>> headers, [AliasAs("Length")] long? length, [AliasAs("Name")] string name, [AliasAs("FileName")] string fileName);
+    Task<IApiResponse> Import(string tenantId, string version, [AliasAs("file")] StreamPart file);
 
     /// <summary>Get all manually managed SCIM groups</summary>
     [Get("/api/v{version}/tenants/{tenantId}/mmgroups")]

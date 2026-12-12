@@ -1,6 +1,6 @@
 ﻿using Refit;
 
-namespace HyRest.API.Administration;
+namespace HyRest.API;
 
 public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
 {
@@ -30,7 +30,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </exception>
     [Headers("Accept: application/json")]
     [Get("/onbase/administration/api/keyword-types")]
-    Task<ApiResponse<KeywordTypeCollectionModel>> KeywordTypesGet([Query(CollectionFormat.Multi)] IEnumerable<string> ids, [Query] int? limit, [Query] string lastValue, [Query] bool? descendingOrder);
+    Task<ApiResponse<KeywordTypeCollectionModel>> KeywordTypesGet([Query(CollectionFormat.Multi)] IEnumerable<string>? ids = null, [Query] int? limit = null, [Query] string? lastValue = null, [Query] bool? descendingOrder = null);
 
     /// <summary>Creates a new keyword type.</summary>
     /// <remarks>Creates a new keyword type based on the model that is sent in the request.</remarks>
@@ -90,7 +90,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </exception>
     [Headers("Accept: application/json")]
     [Get("/onbase/administration/api/keyword-types/{keywordTypeId}")]
-    Task<ApiResponse<KeywordTypeModel>> KeywordTypesGet2(string keywordTypeId, [Header("X-Custom-Content-Hash")] string x_Custom_Content_Hash);
+    Task<ApiResponse<KeywordTypeModel>> KeywordTypesGet2(string keywordTypeId, [Header("X-Custom-Content-Hash")] string? x_Custom_Content_Hash = null);
 
     /// <summary>Replace an existing keyword type.</summary>
     /// <remarks>Replace the keyword type with the provided keyword type.</remarks>
@@ -126,7 +126,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </exception>
     [Headers("Accept: application/json", "Content-Type: application/json")]
     [Put("/onbase/administration/api/keyword-types/{keywordTypeId}")]
-    Task<ApiResponse<KeywordTypeModel>> KeywordTypesPut(string keywordTypeId, [Body] KeywordTypeModel body, [Header("X-Custom-Content-Hash")] string x_Custom_Content_Hash);
+    Task<ApiResponse<KeywordTypeModel>> KeywordTypesPut(string keywordTypeId, [Body] KeywordTypeModel body, [Header("X-Custom-Content-Hash")] string? x_Custom_Content_Hash = null);
 
     /// <summary>Updates an existing keyword type.</summary>
     /// <remarks>Updates the keyword type information for a specific keyword type.</remarks>
@@ -195,8 +195,15 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </list>
     /// </exception>
     [Headers("Accept: application/json", "Content-Type: application/JSON")]
-    [Put("/api/document-types/{documentTypeId}/keyword-types")]
-    Task<DocumentTypeKeywordTypeAssignmentCollection> KeywordTypesPut2(string documentTypeId, [Body] IEnumerable<DocumentTypeKeywordTypeAssignment> body);
+    [Put("/onbase/administration/api/document-types/{documentTypeId}/keyword-types")]
+    Task<ApiResponse<DocumentTypeKeywordTypeAssignmentCollection>> KeywordTypesPut2(string documentTypeId, [Body] IEnumerable<DocumentTypeKeywordTypeAssignment> body);
+
+    /// <summary>Gets the keyword types and keyword type groups assigned to a document type.</summary>
+    /// <param name="documentTypeId">The unique identifier of a document type.</param>
+    /// <returns>The document type's keyword type assignments.</returns>
+    [Headers("Accept: application/json")]
+    [Get("/onbase/administration/api/document-types/{documentTypeId}/keyword-types")]
+    Task<ApiResponse<DocumentTypeKeywordTypeAssignmentCollection>> DocumentTypeKeywordTypesGet(string documentTypeId);
 
     /// <summary>Gets the list of keyword type document type assignments.</summary>
     /// <remarks>Gets the keyword type assignment information for the given document type or keyword type.</remarks>
@@ -226,8 +233,8 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </list>
     /// </exception>
     [Headers("Accept: application/json")]
-    [Get("/api/document-types/keyword-types")]
-    Task<DocumentTypeKeywordTypeAssignmentCollection> KeywordTypesGet4([Query] string keywordTypeId, [Query] string documentTypeId);
+    [Get("/onbase/administration/api/document-types/keyword-types")]
+    Task<ApiResponse<DocumentTypeKeywordTypeAssignmentCollection>> KeywordTypesGet4([Query] string? keywordTypeId = null, [Query] string? documentTypeId = null);
 
     /// <summary>Add or resequence keyword types on an existing keyword type group.</summary>
     /// <remarks>Add or resequence keyword types on an existing keyword type group.</remarks>
@@ -260,7 +267,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </item>
     /// </list>
     /// </exception>
-    [Headers("Accept: application:/json", "Content-Type: application/JSON")]
-    [Put("/api/keyword-type-groups/{keywordTypeGroupId}/keyword-types")]
-    Task<KeywordTypeKeywordTypeGroupCollectionAssignment> KeywordTypes(string keywordTypeGroupId, [Body] IEnumerable<KeywordTypeKeywordTypeGroupAssignment> body);
+    [Headers("Accept: application/json", "Content-Type: application/JSON")]
+    [Put("/onbase/administration/api/keyword-type-groups/{keywordTypeGroupId}/keyword-types")]
+    Task<ApiResponse<KeywordTypeKeywordTypeGroupCollectionAssignment>> KeywordTypes(string keywordTypeGroupId, [Body] IEnumerable<KeywordTypeKeywordTypeGroupAssignment> body);
 }

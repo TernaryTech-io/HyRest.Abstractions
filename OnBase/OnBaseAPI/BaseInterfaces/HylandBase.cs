@@ -5,9 +5,12 @@ namespace HyRest.OnBase;
 
 public interface IOnBaseCacheable : IHylandBase
 {
-    string? Id { get; set; }
-    string? Name { get; set; }
-    string? SystemName { get; set; }
+    /// <summary>The id the cache keys the item by.</summary>
+    string? Id { get; }
+    /// <summary>The name the cache also keys the item by, if any.</summary>
+    string? Name { get; }
+    /// <summary>The system name, if any.</summary>
+    string? SystemName { get; }
 }
 
 /// <summary>

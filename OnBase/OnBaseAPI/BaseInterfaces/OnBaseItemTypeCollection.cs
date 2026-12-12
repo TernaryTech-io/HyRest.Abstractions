@@ -5,7 +5,7 @@ namespace HyRest;
 /// <summary>
 /// Base abstract class for all model type colletions, for Document Types, Keyword Types, etc.
 /// </summary>
-/// <typeparam name="IOnBaseItemType"></typeparam>
+/// <typeparam name="T">The item type model.</typeparam>
 public abstract class OnBaseItemTypeCollection<T> : OnBaseItemTypeCollection
     where T : IOnBaseItemType
 {
@@ -30,7 +30,6 @@ public abstract class OnBaseItemTypeCollection : HylandBase, IOnBaseItemTypeColl
 /// <summary>
 /// Base interface for all model type colletions, for Document Types, Keyword Types, etc.
 /// </summary>
-/// <typeparam name="IHylandItemType"></typeparam>
 public interface IOnBaseItemTypeCollection
 {
     ICollection<IOnBaseItemType> Items { get; set; }

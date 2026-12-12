@@ -12,6 +12,7 @@ public partial interface IOnBaseDocumentAPI : IHylandRestAPI
     /// </remarks>
     /// <param name="documentTypeId">The unique identifier of a document type.</param>
     /// <returns>OK</returns>
+    /// <param name="accept_Language">The language for localized names.</param>
     /// <exception cref="ApiException">
     /// Thrown when the request returns a non-success status code:
     /// <list type="table">

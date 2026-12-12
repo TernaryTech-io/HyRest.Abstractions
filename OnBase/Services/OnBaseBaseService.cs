@@ -4,11 +4,10 @@ using System.Text.Json.Serialization;
 namespace HyRest;
 
 /// <summary>
-/// Represents the base abstract class for retrieving collections of items.
+/// Base class for HyRest objects that wrap a model with no id or name of its own.
 /// </summary>
-/// <typeparam name="IHylandRestAPI"></typeparam>
-/// <typeparam name="IOnBaseModule"></typeparam>
-/// <typeparam name="IOnBaseGenericService"></typeparam>
+/// <typeparam name="TModule">The module the items belong to.</typeparam>
+/// <typeparam name="TGeneric">The model type wrapped.</typeparam>
 public abstract class OnBaseBaseService<TModule, TGeneric> : OnBaseRestService, IOnBaseBaseService
     where TModule : class, IOnBaseModule
     where TGeneric : class, IOnBaseBase
@@ -20,8 +19,6 @@ public abstract class OnBaseBaseService<TModule, TGeneric> : OnBaseRestService, 
     }
     internal new protected TModule Module => (TModule)base.Module;
     internal protected TGeneric Item => _item;
-    [JsonIgnore]
-    public virtual IDictionary<string, object> AdditionalProperties { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
     protected void ReplaceModel(TGeneric? model)
     {
         if (model != null)

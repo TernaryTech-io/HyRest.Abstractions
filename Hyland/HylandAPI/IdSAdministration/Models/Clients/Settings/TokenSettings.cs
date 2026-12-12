@@ -40,7 +40,7 @@ public partial class TokenSettings
     public bool IncludeJwtId { get; set; } = false;
 
     [JsonPropertyName("PairWiseSubjectSalt")]
-    public string PairWiseSubjectSalt { get; set; }
+    public string? PairWiseSubjectSalt { get; set; }
 
     [JsonPropertyName("AlwaysIncludeUserClaimsInIdToken")]
     public bool AlwaysIncludeUserClaimsInIdToken { get; set; } = false;

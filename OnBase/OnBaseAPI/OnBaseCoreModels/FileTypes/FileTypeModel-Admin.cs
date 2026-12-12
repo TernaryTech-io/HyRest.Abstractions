@@ -27,7 +27,7 @@ public partial class FileTypeModel : OnBaseItemType
     /// </summary>
     [JsonPropertyName("displayType")]
     [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-    public string DisplayType { get; set; }
+    public string? DisplayType { get; set; }
 
     /// <summary>
     /// The media type for the file type, if one exists.

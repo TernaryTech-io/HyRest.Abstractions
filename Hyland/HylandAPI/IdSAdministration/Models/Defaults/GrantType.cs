@@ -10,9 +10,10 @@ public struct GrantType : IBaseStruct
 {
     public GrantType(string value)
     {
-        var gt = GrantType.MapByValue(value);
-        Name = gt.Value.Name;
-        Value = gt.Value.Value;
+        var gt = GrantType.MapByValue(value)
+            ?? throw new ArgumentException($"'{value}' is not a known grant type.", nameof(value));
+        Name = gt.Name;
+        Value = gt.Value;
     }
     public override string ToString()
     {

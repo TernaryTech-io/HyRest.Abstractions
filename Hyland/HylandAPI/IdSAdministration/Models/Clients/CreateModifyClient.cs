@@ -12,11 +12,11 @@ public partial class CreateModifyClient
     [System.ComponentModel.DataAnnotations.Required]
     [System.ComponentModel.DataAnnotations.StringLength(256, MinimumLength = 1)]
     [System.ComponentModel.DataAnnotations.RegularExpression(@"^[A-Za-z0-9_ -]+$")]
-    public string ClientName { get; set; }
+    public string? ClientName { get; set; }
 
     [JsonPropertyName("Description")]
     [System.ComponentModel.DataAnnotations.StringLength(256)]
-    public string Description { get; set; }
+    public string? Description { get; set; }
 
     [JsonPropertyName("ProtocolType")]
     public string ProtocolType { get; set; } = "oidc";
@@ -68,12 +68,12 @@ public partial class CreateModifyClient
         c.IncludeXFrameOptions = model.IncludeXFrameOptions;
         c.RedirectUris = model.RedirectUris;
         c.AllowedFrameAncestors = model.AllowedFrameAncestors;
-		c.TokenSettings = model.TokenSettings;
-		c.LogoutSettings = model.LogoutSettings;
-		c.PkceSettings = model.PkceSettings;
-        c.DeviceFlowSettings = model.DeviceFlowSettings;
-		c.SecretSettings = model.SecretSettings;
-        c.SecuritySettings = model.SecuritySettings;
+		c.TokenSettings = model.TokenSettings ?? c.TokenSettings;
+		c.LogoutSettings = model.LogoutSettings ?? c.LogoutSettings;
+		c.PkceSettings = model.PkceSettings ?? c.PkceSettings;
+        c.DeviceFlowSettings = model.DeviceFlowSettings ?? c.DeviceFlowSettings;
+		c.SecretSettings = model.SecretSettings ?? c.SecretSettings;
+        c.SecuritySettings = model.SecuritySettings ?? c.SecuritySettings;
         return c;        
     }
  }

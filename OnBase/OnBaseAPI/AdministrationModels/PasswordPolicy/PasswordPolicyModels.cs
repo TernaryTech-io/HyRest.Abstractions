@@ -22,7 +22,7 @@ public partial class PasswordPolicyModel : OnBaseItemType
     /// </summary>
     [JsonPropertyName("description")]
     [System.ComponentModel.DataAnnotations.StringLength(200)]
-    public string Description { get; set; }
+    public string? Description { get; set; }
 
     /// <summary>
     /// The type of the password policy.
@@ -46,7 +46,7 @@ public partial class PasswordPolicyModel : OnBaseItemType
     /// An array of password policy rules.
     /// </summary>
     [JsonPropertyName("policyRules")]
-    public ICollection<PasswordPolicyRule> PolicyRules { get; set; }
+    public ICollection<PasswordPolicyRule>? PolicyRules { get; set; }
 
     /// <summary>
     /// The indicator if the password policy is system default.
@@ -70,5 +70,5 @@ public partial class PasswordPolicyRule : HylandBase
     /// The value pairs with the password policy rule.
     /// </summary>
     [JsonPropertyName("ruleValue")]
-    public string RuleValue { get; set; }
+    public string? RuleValue { get; set; }
 }

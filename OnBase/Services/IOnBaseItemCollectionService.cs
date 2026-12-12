@@ -6,8 +6,8 @@ namespace HyRest;
 /// <summary>
 /// Base Rest Service abstract for Item Type Collections, like DocumentTypes, Keyword Types, etc
 /// </summary>
-/// <typeparam name="IHylandRestAPI"></typeparam>
-/// <typeparam name="IOnBaseItemService"></typeparam>
+/// <typeparam name="TModule">The module the items belong to.</typeparam>
+/// <typeparam name="TItem">The item type.</typeparam>
 public abstract class OnBaseItemCollectionService<TModule, TItem> : OnBaseCollectionService<TModule, TItem>, IOnBaseItemCollectionService
     where TModule : class, IOnBaseModule
     where TItem : class, IOnBaseItemService
@@ -28,7 +28,7 @@ public abstract class OnBaseItemCollectionService<TModule, TItem> : OnBaseCollec
     /// <summary>
     /// Search the collection for the item. 
     /// </summary>
-    /// <param name="Identifier">Can be Id, Name or System Name</param>
+    /// <param name="identifier">The id, name or system name.</param>
     /// <returns></returns>
     public TItem? Find(string identifier)
         => FirstOrDefault(i => i.Id.ToString() == identifier || i.Name == identifier || i.SystemName == identifier);

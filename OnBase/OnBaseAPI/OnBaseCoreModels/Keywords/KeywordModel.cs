@@ -9,7 +9,7 @@ public class KeywordModel : OnBaseItem
     /// The unique identifier of the keyword type for this keyword value.
     /// </summary>
     [JsonPropertyName("typeId")]
-    public override string Id { get; set; }
+    public override string Id { get; set; } = null!;
     /// <summary>
     /// A List of keyword values that contain various formats of the keyword
     /// <br/>value.

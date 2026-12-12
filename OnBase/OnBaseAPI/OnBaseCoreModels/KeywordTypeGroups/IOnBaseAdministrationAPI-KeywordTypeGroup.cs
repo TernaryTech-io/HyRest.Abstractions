@@ -1,6 +1,6 @@
 ﻿using Refit;
 
-namespace HyRest.API.Administration;
+namespace HyRest.API;
 
 public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
 {
@@ -35,7 +35,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </exception>
     [Headers("Accept: application/json")]
     [Get("/onbase/administration/api/keyword-type-groups")]
-    Task<ApiResponse<KeywordTypeGroupCollectionModel>> KeywordTypeGroupsGet([Query(CollectionFormat.Multi)] IEnumerable<string> ids, [Query] int? limit, [Query] string lastValue, [Query] bool? descendingOrder);
+    Task<ApiResponse<KeywordTypeGroupCollectionModel>> KeywordTypeGroupsGet([Query(CollectionFormat.Multi)] IEnumerable<string>? ids = null, [Query] int? limit = null, [Query] string? lastValue = null, [Query] bool? descendingOrder = null);
 
     /// <summary>Creates a new keyword type group.</summary>
     /// <remarks>Creates a new keyword type group based on the model that is sent in the request.</remarks>
@@ -95,7 +95,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </exception>
     [Headers("Accept: application/json")]
     [Get("/onbase/administration/api/keyword-type-groups/{keywordTypeGroupId}")]
-    Task<ApiResponse<KeywordTypeGroupModel>> KeywordTypeGroupsGet2(string keywordTypeGroupId, [Header("X-Custom-Content-Hash")] string x_Custom_Content_Hash);
+    Task<ApiResponse<KeywordTypeGroupModel>> KeywordTypeGroupsGet2(string keywordTypeGroupId, [Header("X-Custom-Content-Hash")] string? x_Custom_Content_Hash = null);
 
     /// <summary>Replace keyword type group values for an existing keyword type group.</summary>
     /// <remarks>Replace keyword type group values for an existing keyword type group.</remarks>
@@ -131,7 +131,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </exception>
     [Headers("Accept: application/json", "Content-Type: application/json")]
     [Put("/onbase/administration/api/keyword-type-groups/{keywordTypeGroupId}")]
-    Task<ApiResponse<KeywordTypeGroupModel>> KeywordTypeGroupsPut(string keywordTypeGroupId, [Body] KeywordTypeGroupModel body, [Header("X-Custom-Content-Hash")] string x_Custom_Content_Hash);
+    Task<ApiResponse<KeywordTypeGroupModel>> KeywordTypeGroupsPut(string keywordTypeGroupId, [Body] KeywordTypeGroupModel body, [Header("X-Custom-Content-Hash")] string? x_Custom_Content_Hash = null);
 
     /// <summary>Gets the list of keyword types on a specific keyword type group.</summary>
     /// <remarks>Gets the keyword type assignment information for a specific keyword type group.</remarks>
@@ -162,7 +162,7 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </exception>
     [Headers("Accept: application/json")]
     [Get("/onbase/administration/api/keyword-types/keyword-type-groups")]
-    Task<ApiResponse<KeywordTypeKeywordTypeGroupsCollectionRetrieval>> KeywordTypeGroupsGet3([Query] string keywordTypeGroupId, [Query] string keywordTypeId);
+    Task<ApiResponse<KeywordTypeKeywordTypeGroupsCollectionRetrieval>> KeywordTypeGroupsGet3([Query] string? keywordTypeGroupId = null, [Query] string? keywordTypeId = null);
 
     /// <summary>Gets the list of document types, keyword type groups assignment information from provided parameter.</summary>
     /// <remarks>Gets the list of document types, keyword type groups assignment information from provided parameter.</remarks>
@@ -193,5 +193,5 @@ public partial interface IOnBaseAdministrationAPI : IHylandRestAPI
     /// </exception>
     [Headers("Accept: application/json")]
     [Get("/onbase/administration/api/document-types/keyword-type-groups")]
-    Task<ApiResponse<DocumentTypeKeywordTypeGroupAssignmentCollection>> KeywordTypeGroupsGet4([Query] string keywordTypeGroupId, [Query] string documentTypeId);
+    Task<ApiResponse<DocumentTypeKeywordTypeGroupAssignmentCollection>> KeywordTypeGroupsGet4([Query] string? keywordTypeGroupId = null, [Query] string? documentTypeId = null);
 }

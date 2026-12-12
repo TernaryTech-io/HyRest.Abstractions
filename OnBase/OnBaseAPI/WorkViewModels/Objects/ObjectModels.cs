@@ -20,7 +20,7 @@ public partial class AbbreviatedObjectModel : ObjectModel
 {  
 
     [JsonPropertyName("modifiedValues")]
-    public override AttributeValuesModel Values { get; set; } 
+    public override AttributeValuesModel Values { get; set; } = new();
 }
 
 /// <summary>
@@ -59,10 +59,10 @@ public partial class ObjectModel : ObjectBaseModel
     /// Identifier for an Object.
     /// </summary>
     [JsonPropertyName("key")]
-    public string Key { get; set; }
+    public string? Key { get; set; }
 
     [JsonPropertyName("values")]
-    public override  AttributeValuesModel Values { get; set; }
+    public override AttributeValuesModel Values { get; set; } = new();
 }
 
 /// <summary>
@@ -78,4 +78,16 @@ public abstract class ObjectBaseModel : HylandBase, IObjectBaseModel
 public interface IObjectBaseModel
 {
     AttributeValuesModel Values { get; set; }
+}
+
+/// <summary>
+/// Identifies an Object by its key: returned when an Object is created, and sent as the context of a query.
+/// </summary>
+public partial class ObjectResultKeyModel : HylandBase
+{
+    /// <summary>
+    /// Identifier for an Object.
+    /// </summary>
+    [JsonPropertyName("key")]
+    public string? Key { get; set; }
 }

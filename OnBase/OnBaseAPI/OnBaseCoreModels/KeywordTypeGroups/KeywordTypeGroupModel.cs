@@ -68,14 +68,14 @@ public partial class KeywordTypeGroupDocumentTypeAssignment : OnBaseBase
     /// </summary>
     [JsonPropertyName("keywordTypeGroupId")]
     [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-    public string KeywordTypeGroupId { get; set; }
+    public string? KeywordTypeGroupId { get; set; }
 
     /// <summary>
     /// Id of the document type.
     /// </summary>
     [JsonPropertyName("documentTypeId")]
     [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-    public string DocumentTypeId { get; set; }
+    public string? DocumentTypeId { get; set; }
 }
 
 /// <summary>
@@ -104,19 +104,19 @@ public partial class KeywordTypeKeywordTypeGroupRetrieval : OnBaseBase
     /// The unique identifier for the keyword type.
     /// </summary>
     [JsonPropertyName("keywordTypeId")]
-    public string KeywordTypeId { get; set; }
+    public string? KeywordTypeId { get; set; }
 
     /// <summary>
     /// The unique identifier for the keyword type group.
     /// </summary>
     [JsonPropertyName("keywordTypeGroupId")]
-    public string KeywordTypeGroupId { get; set; }
+    public string? KeywordTypeGroupId { get; set; }
 
     /// <summary>
     /// The sequence number of this keyword type on a keyword type group
     /// </summary>
     [JsonPropertyName("sequenceNum")]
-    public string SequenceNum { get; set; }
+    public string? SequenceNum { get; set; }
 }
 
 /// <summary>
@@ -130,19 +130,19 @@ public partial class KeywordTypeKeywordTypeGroupAssignment : OnBaseBase
     /// </summary>
     [JsonPropertyName("keywordTypeGroupId")]
     [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-    public string KeywordTypeGroupId { get; set; }
+    public string? KeywordTypeGroupId { get; set; }
 
     /// <summary>
     /// The unique identifier for the keyword type.
     /// </summary>
     [JsonPropertyName("keywordTypeId")]
     [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-    public string KeywordTypeId { get; set; }
+    public string? KeywordTypeId { get; set; }
 
     /// <summary>
     /// The sequence number of this keyword type on a keyword type group
     /// </summary>
     [JsonPropertyName("sequenceNum")]
     [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-    public string SequenceNum { get; set; }
+    public string? SequenceNum { get; set; }
 }

@@ -22,10 +22,10 @@ public partial class FilterModel : OnBaseItemType
     public string? ClassId { get; set; }
 
     /// <summary>
-    /// The result columns that will be returned from query execution.
+    /// The columns the filter displays.
     /// </summary>
     [JsonPropertyName("columnAttributes")]
-    public ICollection<ColumnModel> ColumnAttributes { get; set; } = [];
+    public ICollection<ViewAttributeModel> ColumnAttributes { get; set; } = [];
 
     [JsonPropertyName("entryAttributes")]
     public ICollection<EntryConstraintModel> EntryConstraints { get; set; } = [];
@@ -44,18 +44,12 @@ public partial class FilterModel : OnBaseItemType
 /// Denotes a column address that should be returned by a query.
 /// </summary>
 public partial class ColumnModel : HylandBase
-{    
-    [JsonPropertyName("heading")]
-    public string? Heading { get; set; }
-    [JsonPropertyName("dataType")]
-    public AttributeTypeDataType DataType { get; set; }
-    [JsonPropertyName("width")]
-    public string? Width { get; set; }
+{
     /// <summary>
     /// Path to the Attribute representing the desired column.
     /// </summary>
     [JsonPropertyName("dataAddress")]
-    public string DataAddress { get; set; }
+    public string? DataAddress { get; set; }
 }
 
 public partial class EntryConstraintModel : HylandBase
@@ -137,7 +131,7 @@ public partial class SortModel : HylandBase
     /// Path to the Attribute used in the sort.
     /// </summary>
     [JsonPropertyName("dataAddress")]
-    public string DataAddress { get; set; }
+    public string? DataAddress { get; set; }
 
     [JsonPropertyName("sortOrder")]
     [JsonConverter(typeof(JsonStringEnumConverter))]

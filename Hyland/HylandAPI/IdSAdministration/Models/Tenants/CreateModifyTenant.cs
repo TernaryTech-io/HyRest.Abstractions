@@ -6,31 +6,31 @@ namespace HyRest.Hyland.IdentityAdministration;
 public partial class CreateModifyTenant
 {
     [JsonPropertyName("Name")]
-    public string Name { get; set; }
+    public string? Name { get; set; }
 
     [JsonPropertyName("AdministrativeUsers")]
-    public ICollection<string> AdministrativeUsers { get; set; }
+    public ICollection<string>? AdministrativeUsers { get; set; }
 
     [JsonPropertyName("AdministrativeGroups")]
-    public ICollection<string> AdministrativeGroups { get; set; }
+    public ICollection<string>? AdministrativeGroups { get; set; }
 
     [JsonPropertyName("ManuallyManagedGroups")]
-    public ICollection<string> ManuallyManagedGroups { get; set; }
+    public ICollection<string>? ManuallyManagedGroups { get; set; }
 
     [JsonPropertyName("Connection")]
-    public ConnectionSettings Connection { get; set; }
+    public ConnectionSettings? Connection { get; set; }
 
     [JsonPropertyName("Clients")]
-    public ICollection<Client> Clients { get; set; }
+    public ICollection<Client>? Clients { get; set; }
 
     [JsonPropertyName("Providers")]
-    public object Providers { get; set; }
+    public object? Providers { get; set; }
 
     [JsonPropertyName("ApiResources")]
-    public ICollection<ApiResource> ApiResources { get; set; }
+    public ICollection<ApiResource>? ApiResources { get; set; }
 
     [JsonPropertyName("ScimEndpoint")]
-    public string ScimEndpoint { get; set; }
+    public string? ScimEndpoint { get; set; }
 
     [JsonPropertyName("EnableLocalLogin")]
     public bool EnableLocalLogin { get; set; }

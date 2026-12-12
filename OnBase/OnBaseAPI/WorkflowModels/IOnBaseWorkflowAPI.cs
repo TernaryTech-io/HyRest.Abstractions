@@ -52,8 +52,8 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json, application/problem+json")]
-        [Get("/life-cycles")]
-        Task<LifeCycleCollectionModel> GetLifeCycles([Query(CollectionFormat.Multi)] IEnumerable<string> id, [Query(CollectionFormat.Multi)] IEnumerable<string> systemName, [Header("Accept-Language")] string accept_Language = "en-US");
+        [Get("/onbase/workflow/life-cycles")]
+        Task<ApiResponse<LifeCycleCollectionModel>> GetLifeCycles([Query(CollectionFormat.Multi)] IEnumerable<string>? id, [Query(CollectionFormat.Multi)] IEnumerable<string>? systemName, [Header("Accept-Language")] string accept_Language = "en-US");
 
         /// <summary>Gets the life cycle with the associated id.</summary>
         /// <param name="lifeCycleId">The unique identifier of a life cycle.</param>
@@ -88,8 +88,8 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json, application/problem+json")]
-        [Get("/life-cycles/{lifeCycleId}")]
-        Task<LifeCycleModel> GetLifeCycleById(string lifeCycleId, [Header("Accept-Language")] string accept_Language = "en-US");
+        [Get("/onbase/workflow/life-cycles/{lifeCycleId}")]
+        Task<ApiResponse<LifeCycleModel>> GetLifeCycleById(string lifeCycleId, [Header("Accept-Language")] string accept_Language = "en-US");
 
         /// <summary>Gets a list of queues.</summary>
         /// <remarks>Gets a list of queues the user has rights to access in a client.</remarks>
@@ -144,8 +144,8 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json, application/problem+json")]
-        [Get("/queues")]
-        Task<QueueCollectionModel> GetQueues([Query(CollectionFormat.Multi)] IEnumerable<string> id, [Query(CollectionFormat.Multi)] IEnumerable<string> systemName, [Query] string lifeCycleId, [Query] string lifeCycleName, [Header("Accept-Language")] string accept_Language = "en-US");
+        [Get("/onbase/workflow/queues")]
+        Task<ApiResponse<QueueCollectionModel>> GetQueues([Query(CollectionFormat.Multi)] IEnumerable<string>? id, [Query(CollectionFormat.Multi)] IEnumerable<string>? systemName, [Query] string? lifeCycleId, [Query] string? lifeCycleName, [Header("Accept-Language")] string accept_Language = "en-US");
 
         /// <summary>Gets the queue with the associated id.</summary>
         /// <param name="queueId">The unique identifier of a queue.</param>
@@ -180,8 +180,8 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json, application/problem+json")]
-        [Get("/queues/{queueId}")]
-        Task<QueueModel> GetQueueById(string queueId, [Header("Accept-Language")] string accept_Language = "en-US");
+        [Get("/onbase/workflow/queues/{queueId}")]
+        Task<ApiResponse<QueueModel>> GetQueueById(string queueId, [Header("Accept-Language")] string accept_Language = "en-US");
 
         /// <summary>Gets the list of filters that can be applied to the queue that the user has rights to.</summary>
         /// <param name="queueId">The unique identifier of a queue.</param>
@@ -216,8 +216,8 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json, application/problem+json")]
-        [Get("/queues/{queueId}/filters")]
-        Task<WorkflowFilterCollectionModel> GetInboxFiltersByQueueId(string queueId, [Header("Accept-Language")] string accept_Language = "en-US");
+        [Get("/onbase/workflow/queues/{queueId}/filters")]
+        Task<ApiResponse<WorkflowFilterCollectionModel>> GetInboxFiltersByQueueId(string queueId, [Header("Accept-Language")] string accept_Language = "en-US");
 
         /// <summary>Gets the list of work items in the queue.</summary>
         /// <param name="queueId">The unique identifier of a queue.</param>
@@ -250,8 +250,8 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json, application/problem+json", "Content-Type: application/json")]
-        [Post("/queues/{queueId}/work-items")]
-        Task<QueueQueryResultModel> GetQueueWorkItems(string queueId, [Body] Body body);
+        [Post("/onbase/workflow/queues/{queueId}/work-items")]
+        Task<ApiResponse<QueueQueryResultModel>> GetQueueWorkItems(string queueId, [Body] QueueWorkItemQueryModel body);
 
         /// <summary>Gets a list of ad-hoc tasks.</summary>
         /// <remarks>Gets a list of ad-hoc tasks the user has rights to in the given queue.</remarks>
@@ -283,8 +283,8 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json")]
-        [Get("/ad-hoc-tasks")]
-        Task<AdHocTaskCollectionModel> GetAdHocTasks([Query] string queueId, [Header("Accept-Language")] string accept_Language = "en-US");
+        [Get("/onbase/workflow/ad-hoc-tasks")]
+        Task<ApiResponse<AdHocTaskCollectionModel>> GetAdHocTasks([Query] string queueId, [Header("Accept-Language")] string accept_Language = "en-US");
 
         /// <summary>Gets the information about an ad hoc task.</summary>
         /// <param name="adhocTaskId">The unique identifier of an ad hoc task.</param>
@@ -319,8 +319,8 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json, application/problem+json")]
-        [Get("/ad-hoc-tasks/{adhocTaskId}")]
-        Task<AdHocTaskModel> GetAdHocTaskById(string adhocTaskId, [Header("Accept-Language")] string accept_Language = "en-US");
+        [Get("/onbase/workflow/ad-hoc-tasks/{adhocTaskId}")]
+        Task<ApiResponse<AdHocTaskModel>> GetAdHocTaskById(string adhocTaskId, [Header("Accept-Language")] string accept_Language = "en-US");
 
         /// <summary>Executes an ad hoc task</summary>
         /// <remarks>
@@ -368,8 +368,8 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json, application/problem+json", "Content-Type: application/json")]
-        [Post("/ad-hoc-tasks/{adhocTaskId}/execute")]
-        Task<ExecuteTaskResultModel> ExecuteAdHocTask(string adhocTaskId, [Query] string queueId, [Body] ExecuteTaskModel body, [Header("Accept-Language")] string accept_Language = "en-US");
+        [Post("/onbase/workflow/ad-hoc-tasks/{adhocTaskId}/execute")]
+        Task<ApiResponse<ExecuteTaskResultModel>> ExecuteAdHocTask(string adhocTaskId, [Query] string queueId, [Body] ExecuteTaskModel body, [Header("Accept-Language")] string accept_Language = "en-US");
 
         /// <summary>Gets the information about system tasks.</summary>
         /// <param name="id">
@@ -418,8 +418,8 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json, application/problem+json")]
-        [Get("/system-tasks")]
-        Task<SystemTaskCollectionModel> GetSystemTasks([Query(CollectionFormat.Multi)] IEnumerable<string> id, [Query(CollectionFormat.Multi)] IEnumerable<string> systemName, [Query] WorkItemTypeEnum workItemType, [Query] string itemTypeId, [Header("Accept-Language")] string accept_Language = "en-US");
+        [Get("/onbase/workflow/system-tasks")]
+        Task<ApiResponse<SystemTaskCollectionModel>> GetSystemTasks([Query(CollectionFormat.Multi)] IEnumerable<string>? id, [Query(CollectionFormat.Multi)] IEnumerable<string>? systemName, [Query] WorkItemTypeEnum? workItemType, [Query] string? itemTypeId, [Header("Accept-Language")] string accept_Language = "en-US");
 
         /// <summary>Gets the information about a system task.</summary>
         /// <param name="systemTaskId">The unique identifier of a system task.</param>
@@ -454,8 +454,8 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json, application/problem+json")]
-        [Get("/system-tasks/{systemTaskId}")]
-        Task<SystemTaskModel> GetSystemTaskById(string systemTaskId, [Header("Accept-Language")] string accept_Language = "en-US");
+        [Get("/onbase/workflow/system-tasks/{systemTaskId}")]
+        Task<ApiResponse<SystemTaskModel>> GetSystemTaskById(string systemTaskId, [Header("Accept-Language")] string accept_Language = "en-US");
 
         /// <summary>Executes a system task</summary>
         /// <remarks>
@@ -502,8 +502,8 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json, application/problem+json", "Content-Type: application/json")]
-        [Post("/system-tasks/{systemTaskId}/execute")]
-        Task<ExecuteTaskResultModel> ExecuteSystemTask(string systemTaskId, [Body] ExecuteTaskModel body, [Header("Accept-Language")] string accept_Language = "en-US");
+        [Post("/onbase/workflow/system-tasks/{systemTaskId}/execute")]
+        Task<ApiResponse<ExecuteTaskResultModel>> ExecuteSystemTask(string systemTaskId, [Body] ExecuteTaskModel body, [Header("Accept-Language")] string accept_Language = "en-US");
 
         /// <summary>Cancels/aborts task execution</summary>
         /// <remarks>Cancels/aborts a task execution that is waiting for user interaction.</remarks>
@@ -532,8 +532,8 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/problem+json")]
-        [Post("/tasks/operations/{operationId}/cancel")]
-        Task CancelTask(string operationId);
+        [Post("/onbase/workflow/tasks/operations/{operationId}/cancel")]
+        Task<IApiResponse> CancelTask(string operationId);
 
         /// <summary>Posts the results of a task execution requiring user interaction</summary>
         /// <param name="operationId">The unique identifier representing an ad hoc or system task execution that is waiting for user interaction.</param>
@@ -573,8 +573,8 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json, application/problem+json", "Content-Type: application/json")]
-        [Post("/tasks/operations/{operationId}/ui-interaction")]
-        Task<ExecuteTaskResultModel> ResumeTaskUserInteraction(string operationId, [Body] ExecuteTaskUIResponseBreakpointModel body, [Header("Accept-Language")] string accept_Language = "en-US");
+        [Post("/onbase/workflow/tasks/operations/{operationId}/ui-interaction")]
+        Task<ApiResponse<ExecuteTaskResultModel>> ResumeTaskUserInteraction(string operationId, [Body] ExecuteTaskUIResponseBreakpointModel body, [Header("Accept-Language")] string accept_Language = "en-US");
 
         /// <summary>Posts HTML form data for validation</summary>
         /// <param name="accept_Language">
@@ -605,8 +605,8 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json", "Content-Type: application/json")]
-        [Post("/tasks/operations/forms/validate")]
-        Task<PostDataValidationResponseModel> Validate([Body] PostDataValidationRequestModel body, [Header("Accept-Language")] string accept_Language = "en-US");
+        [Post("/onbase/workflow/tasks/operations/forms/validate")]
+        Task<ApiResponse<PostDataValidationResponseModel>> Validate([Body] PostDataValidationRequestModel body, [Header("Accept-Language")] string accept_Language = "en-US");
 
         /// <summary>Gets the locations where a work item is within workflow.</summary>
         /// <param name="workItemType">The type of work item the system task can execute on.</param>
@@ -642,8 +642,8 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json, application/problem+json")]
-        [Get("/work-items/locations")]
-        Task<WorkItemLocationCollectionModel> GetWorkItemLocations([Query] WorkItemTypeEnum workItemType, [Query] string id, [Query] string classId);
+        [Get("/onbase/workflow/work-items/locations")]
+        Task<ApiResponse<WorkItemLocationCollectionModel>> GetWorkItemLocations([Query] WorkItemTypeEnum workItemType, [Query] string id, [Query] string? classId);
 
         /// <summary>Gets the list of ad hoc and system tasks that are available to work items.</summary>
         /// <remarks>
@@ -712,8 +712,8 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json, application/problem+json")]
-        [Get("/work-items/tasks")]
-        Task<AdHocAndSystemTasksModel> GetWorkItemsAdHocAndSystemTasks([Query] string queueId, [Query] string workItems, [Header("Accept-Language")] string accept_Language = "en-US");
+        [Get("/onbase/workflow/work-items/tasks")]
+        Task<ApiResponse<AdHocAndSystemTasksModel>> GetWorkItemsAdHocAndSystemTasks([Query] string queueId, [Query] string workItems, [Header("Accept-Language")] string accept_Language = "en-US");
 
         /// <summary>Gets the Workflow history for a work item.</summary>
         /// <remarks>Gets a list of the Workflow history items for the specified work item.</remarks>
@@ -756,8 +756,8 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json")]
-        [Get("/work-items/history")]
-        Task<WorkItemWorkFlowHistoryModel> GetWorkItemWorkflowHistory([Query] WorkItemTypeEnum workItemType, [Query] string id, [Query] string classId, [Query] string lifeCycleId, [Query] string queueId, [Query] System.DateTimeOffset? startDate, [Query] System.DateTimeOffset? endDate);
+        [Get("/onbase/workflow/work-items/history")]
+        Task<ApiResponse<WorkItemWorkFlowHistoryModel>> GetWorkItemWorkflowHistory([Query] WorkItemTypeEnum workItemType, [Query] string id, [Query] string? classId, [Query] string? lifeCycleId, [Query] string? queueId, [Query] System.DateTimeOffset? startDate, [Query] System.DateTimeOffset? endDate);
 
         /// <summary>Gets a list of actions.</summary>
         /// <param name="id">
@@ -788,8 +788,8 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json")]
-        [Get("/actions")]
-        Task<ActionCollectionModel> GetActions([Query(CollectionFormat.Multi)] IEnumerable<string> id, [Query] int? lifeCycleId);
+        [Get("/onbase/workflow/actions")]
+        Task<ApiResponse<ActionCollectionModel>> GetActions([Query(CollectionFormat.Multi)] IEnumerable<string>? id, [Query] int? lifeCycleId);
 
         /// <summary>Gets the action with the associated id.</summary>
         /// <param name="actionId">The id of the action to retrieve</param>
@@ -817,8 +817,8 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json, application/problem+json")]
-        [Get("/actions/{actionId}")]
-        Task<ActionModel> GetActionById(string actionId);
+        [Get("/onbase/workflow/actions/{actionId}")]
+        Task<ApiResponse<ActionModel>> GetActionById(string actionId);
 
         /// <summary>Gets a list of rules.</summary>
         /// <param name="id">
@@ -849,8 +849,8 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json")]
-        [Get("/rules")]
-        Task<RuleCollectionModel> GetRules([Query(CollectionFormat.Multi)] IEnumerable<string> id, [Query] int? lifeCycleId);
+        [Get("/onbase/workflow/rules")]
+        Task<ApiResponse<RuleCollectionModel>> GetRules([Query(CollectionFormat.Multi)] IEnumerable<string>? id, [Query] int? lifeCycleId);
 
         /// <summary>Gets the rule with the associated id.</summary>
         /// <param name="ruleId">The id of the rule to retrieve</param>
@@ -878,8 +878,8 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json, application/problem+json")]
-        [Get("/rules/{ruleId}")]
-        Task<RuleModel> GetRuleById(string ruleId);
+        [Get("/onbase/workflow/rules/{ruleId}")]
+        Task<ApiResponse<RuleModel>> GetRuleById(string ruleId);
 
         /// <summary>Gets a list of task lists.</summary>
         /// <param name="id">
@@ -910,8 +910,8 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json")]
-        [Get("/tasklists")]
-        Task<TaskListCollectionModel> GetTaskLists([Query(CollectionFormat.Multi)] IEnumerable<string> id, [Query] int? lifeCycleId);
+        [Get("/onbase/workflow/tasklists")]
+        Task<ApiResponse<TaskListCollectionModel>> GetTaskLists([Query(CollectionFormat.Multi)] IEnumerable<string>? id, [Query] int? lifeCycleId);
 
         /// <summary>Gets the task list with the associated id.</summary>
         /// <param name="tasklistId">The id of the task list to retrieve</param>
@@ -939,8 +939,8 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json, application/problem+json")]
-        [Get("/tasklists/{tasklistId}")]
-        Task<TaskListModel> GetTaskListById(string tasklistId);
+        [Get("/onbase/workflow/tasklists/{tasklistId}")]
+        Task<ApiResponse<TaskListModel>> GetTaskListById(string tasklistId);
 
         /// <summary>Gets a list of API tasks.</summary>
         /// <remarks>Gets a list of API tasks the user has rights to execute.</remarks>
@@ -978,8 +978,8 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json, application/problem+json")]
-        [Get("/api-tasks")]
-        Task<ApiTaskCollectionModel> GetApiTasks([Query(CollectionFormat.Multi)] IEnumerable<string> id, [Query(CollectionFormat.Multi)] IEnumerable<string> systemName);
+        [Get("/onbase/workflow/api-tasks")]
+        Task<ApiResponse<ApiTaskCollectionModel>> GetApiTasks([Query(CollectionFormat.Multi)] IEnumerable<string>? id, [Query(CollectionFormat.Multi)] IEnumerable<string>? systemName);
 
         /// <summary>Gets the API task with the associated id.</summary>
         /// <param name="apiTaskId">The unique identifier of an API task.</param>
@@ -1007,8 +1007,8 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json, application/problem+json")]
-        [Get("/api-tasks/{apiTaskId}")]
-        Task<ApiTaskModel> GetApiTaskById(string apiTaskId);
+        [Get("/onbase/workflow/api-tasks/{apiTaskId}")]
+        Task<ApiResponse<ApiTaskModel>> GetApiTaskById(string apiTaskId);
 
         /// <summary>Executes an API task</summary>
         /// <remarks>
@@ -1055,8 +1055,8 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json, application/problem+json", "Content-Type: application/json")]
-        [Post("/api-tasks/{apiTaskId}/execute")]
-        Task<ExecuteTaskResultModel> ExecuteApiTask(string apiTaskId, [Body] ExecuteApiTaskModel body, [Header("Accept-Language")] string accept_Language = "en-US");
+        [Post("/onbase/workflow/api-tasks/{apiTaskId}/execute")]
+        Task<ApiResponse<ExecuteTaskResultModel>> ExecuteApiTask(string apiTaskId, [Body] ExecuteApiTaskModel body, [Header("Accept-Language")] string accept_Language = "en-US");
 
         /// <summary>Gets a list of approval roles.</summary>
         /// <param name="id">
@@ -1093,8 +1093,8 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json, application/problem+json")]
-        [Get("/wam/approval-roles")]
-        Task<ApprovalRoleCollectionModel> GetWamApprovalRoles([Query(CollectionFormat.Multi)] IEnumerable<string> id, [Query(CollectionFormat.Multi)] IEnumerable<string> systemName);
+        [Get("/onbase/workflow/wam/approval-roles")]
+        Task<ApiResponse<ApprovalRoleCollectionModel>> GetWamApprovalRoles([Query(CollectionFormat.Multi)] IEnumerable<string>? id, [Query(CollectionFormat.Multi)] IEnumerable<string>? systemName);
 
         /// <summary>Gets the approval role with the associated id.</summary>
         /// <param name="approvalRoleId">The id of the approval role to retrieve</param>
@@ -1122,16 +1122,16 @@ namespace HyRest.API
         /// </list>
         /// </exception>
         [Headers("Accept: application/json, application/problem+json")]
-        [Get("/wam/approval-roles/{approvalRoleId}")]
-        Task<ApprovalRoleModel> GetWamApprovalRoleById(string approvalRoleId);
+        [Get("/onbase/workflow/wam/approval-roles/{approvalRoleId}")]
+        Task<ApiResponse<ApprovalRoleModel>> GetWamApprovalRoleById(string approvalRoleId);
 
         /// <summary>Performs a healthcheck for the REST APIs</summary>
         /// <remarks>Performs a healthcheck for the REST APIs</remarks>
         /// <returns>OK</returns>
         /// <exception cref="ApiException">Thrown when the request returns a non-success status code.</exception>
         [Headers("Accept: application/json")]
-        [Get("/healthcheck")]
-        Task<Response> Healthcheck();
+        [Get("/onbase/workflow/healthcheck")]
+        Task<ApiResponse<Response>> Healthcheck();
 
 
     }
@@ -1156,13 +1156,13 @@ namespace HyRest.API
         /// List of work items that were not executed on due to them being locked by another user, not in the queue etc...
         /// </summary>
         [JsonPropertyName("items")]
-        public ICollection<Items> Items { get; set; }
+        public ICollection<Items>? Items { get; set; }
 
         /// <summary>
         /// Only present if this is related to the execution of an API task
         /// </summary>
         [JsonPropertyName("apiTask")]
-        public ApiTask ApiTask { get; set; }
+        public ApiTask? ApiTask { get; set; }
 
     }
 
@@ -1174,7 +1174,7 @@ namespace HyRest.API
     {
 
         [JsonPropertyName("details")]
-        public ProblemModel Details { get; set; }
+        public ProblemModel? Details { get; set; }
 
     }
 
@@ -1188,7 +1188,7 @@ namespace HyRest.API
     {
 
         [JsonPropertyName("userInteraction")]
-        public UserInteraction UserInteraction { get; set; }
+        public UserInteraction? UserInteraction { get; set; }
 
     }
 
@@ -1218,7 +1218,7 @@ namespace HyRest.API
     public partial class ExecuteTaskUIResponseBreakpointModel
     {
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -1238,7 +1238,7 @@ namespace HyRest.API
     {
 
         [JsonPropertyName("userInteraction")]
-        public UserInteraction2 UserInteraction { get; set; }
+        public UserInteraction2? UserInteraction { get; set; }
 
     }
 
@@ -1268,7 +1268,7 @@ public ExecuteTaskUIResponseCreateAgendaItemModelResult Result { get; set; }
     {
 
         [JsonPropertyName("userInteraction")]
-        public UserInteraction3 UserInteraction { get; set; }
+        public UserInteraction3? UserInteraction { get; set; }
 
     }
 
@@ -1298,7 +1298,7 @@ public ExecuteTaskUIResponseCreateAgendaItemModelResult Result { get; set; }
     {
 
         [JsonPropertyName("userInteraction")]
-        public UserInteraction4 UserInteraction { get; set; }
+        public UserInteraction4? UserInteraction { get; set; }
 
     }
 
@@ -1328,7 +1328,7 @@ public ExecuteTaskUIResponseCreateNoteModelResult Result { get; set; }
         /// Contents of the note text
         /// </summary>
         [JsonPropertyName("noteText")]
-        public string NoteText { get; set; }
+        public string? NoteText { get; set; }
 
         /// <summary>
         /// Determines what page the note should be placed on.  If promptForPage was false then this should be set to
@@ -1347,7 +1347,7 @@ public ExecuteTaskUIResponseCreateNoteModelPageOption PageOption { get; set; }
     {
 
         [JsonPropertyName("userInteraction")]
-        public UserInteraction5 UserInteraction { get; set; }
+        public UserInteraction5? UserInteraction { get; set; }
 
     }
 
@@ -1376,7 +1376,7 @@ public ExecuteTaskUIResponseDisplayElectronicFormModelResult Result { get; set; 
     {
 
         [JsonPropertyName("userInteraction")]
-        public UserInteraction6 UserInteraction { get; set; }
+        public UserInteraction6? UserInteraction { get; set; }
 
     }
 
@@ -1393,7 +1393,7 @@ public ExecuteTaskUIResponseDisplayElectronicFormModelResult Result { get; set; 
         /// <br/>being submitted by the user.
         /// </summary>
         [JsonPropertyName("fields")]
-        public ICollection<PostDataItemModel> Fields { get; set; }
+        public ICollection<PostDataItemModel>? Fields { get; set; }
 
     }
 
@@ -1405,7 +1405,7 @@ public ExecuteTaskUIResponseDisplayElectronicFormModelResult Result { get; set; 
     {
 
         [JsonPropertyName("userInteraction")]
-        public UserInteraction7 UserInteraction { get; set; }
+        public UserInteraction7? UserInteraction { get; set; }
 
     }
 
@@ -1422,7 +1422,7 @@ public ExecuteTaskUIResponseDisplayElectronicFormModelResult Result { get; set; 
         /// <br/>being submitted by the user.
         /// </summary>
         [JsonPropertyName("fields")]
-        public ICollection<PostDataItemModel> Fields { get; set; }
+        public ICollection<PostDataItemModel>? Fields { get; set; }
 
     }
 
@@ -1434,7 +1434,7 @@ public ExecuteTaskUIResponseDisplayElectronicFormModelResult Result { get; set; 
     {
 
         [JsonPropertyName("userInteraction")]
-        public UserInteraction8 UserInteraction { get; set; }
+        public UserInteraction8? UserInteraction { get; set; }
 
     }
 
@@ -1451,7 +1451,7 @@ public ExecuteTaskUIResponseDisplayElectronicFormModelResult Result { get; set; 
         /// <br/>being submitted by the user.
         /// </summary>
         [JsonPropertyName("fields")]
-        public ICollection<PostDataItemModel> Fields { get; set; }
+        public ICollection<PostDataItemModel>? Fields { get; set; }
 
     }
 
@@ -1463,7 +1463,7 @@ public ExecuteTaskUIResponseDisplayElectronicFormModelResult Result { get; set; 
     {
 
         [JsonPropertyName("userInteraction")]
-        public UserInteraction9 UserInteraction { get; set; }
+        public UserInteraction9? UserInteraction { get; set; }
 
     }
 
@@ -1486,7 +1486,7 @@ public ExecuteTaskUIResponseDisplayUnityFormModelResult Result { get; set; }
         /// A piece of XML content containing Unity form field changes
         /// </summary>
         [JsonPropertyName("submittedData")]
-        public string SubmittedData { get; set; }
+        public string? SubmittedData { get; set; }
 
     }
 
@@ -1498,7 +1498,7 @@ public ExecuteTaskUIResponseDisplayUnityFormModelResult Result { get; set; }
     {
 
         [JsonPropertyName("userInteraction")]
-        public UserInteraction10 UserInteraction { get; set; }
+        public UserInteraction10? UserInteraction { get; set; }
 
     }
 
@@ -1515,7 +1515,7 @@ public ExecuteTaskUIResponseDisplayUnityFormModelResult Result { get; set; }
         /// <br/>being submitted by the user.
         /// </summary>
         [JsonPropertyName("fields")]
-        public ICollection<PostDataItemModel> Fields { get; set; }
+        public ICollection<PostDataItemModel>? Fields { get; set; }
 
     }
 
@@ -1527,7 +1527,7 @@ public ExecuteTaskUIResponseDisplayUnityFormModelResult Result { get; set; }
     {
 
         [JsonPropertyName("userInteraction")]
-        public UserInteraction11 UserInteraction { get; set; }
+        public UserInteraction11? UserInteraction { get; set; }
 
     }
 
@@ -1543,7 +1543,7 @@ public ExecuteTaskUIResponseDisplayUnityFormModelResult Result { get; set; }
         /// List of work items selected by the user
         /// </summary>
         [JsonPropertyName("workItems")]
-        public ICollection<WorkItemIDModel> WorkItems { get; set; }
+        public ICollection<WorkItemIDModel>? WorkItems { get; set; }
 
     }
 
@@ -1555,7 +1555,7 @@ public ExecuteTaskUIResponseDisplayUnityFormModelResult Result { get; set; }
     {
 
         [JsonPropertyName("userInteraction")]
-        public UserInteraction12 UserInteraction { get; set; }
+        public UserInteraction12? UserInteraction { get; set; }
 
     }
 
@@ -1567,7 +1567,7 @@ public ExecuteTaskUIResponseDisplayUnityFormModelResult Result { get; set; }
     {
 
         [JsonPropertyName("userInteraction")]
-        public UserInteraction13 UserInteraction { get; set; }
+        public UserInteraction13? UserInteraction { get; set; }
 
     }
 
@@ -1596,7 +1596,7 @@ public ExecuteTaskUIResponseQuestionBoxModelResult Result { get; set; }
     {
 
         [JsonPropertyName("userInteraction")]
-        public UserInteraction14 UserInteraction { get; set; }
+        public UserInteraction14? UserInteraction { get; set; }
 
     }
 
@@ -1629,7 +1629,7 @@ public ExecuteTaskUIResponseSignDocumentModelResult Result { get; set; }
         /// The thumb print of the user selected certificate.  **Required** when result is CertificateSelected.
         /// </summary>
         [JsonPropertyName("thumbPrint")]
-        public string ThumbPrint { get; set; }
+        public string? ThumbPrint { get; set; }
 
     }
 
@@ -1641,7 +1641,7 @@ public ExecuteTaskUIResponseSignDocumentModelResult Result { get; set; }
     {
 
         [JsonPropertyName("userInteraction")]
-        public UserInteraction15 UserInteraction { get; set; }
+        public UserInteraction15? UserInteraction { get; set; }
 
     }
 
@@ -1674,7 +1674,7 @@ public ExecuteTaskUIResponseStampVersionModelResult Result { get; set; }
         /// The name of the stamped version
         /// </summary>
         [JsonPropertyName("versionName")]
-        public string VersionName { get; set; }
+        public string? VersionName { get; set; }
 
     }
 
@@ -1686,7 +1686,7 @@ public ExecuteTaskUIResponseStampVersionModelResult Result { get; set; }
     {
 
         [JsonPropertyName("userInteraction")]
-        public UserInteraction16 UserInteraction { get; set; }
+        public UserInteraction16? UserInteraction { get; set; }
 
     }
 
@@ -1698,7 +1698,7 @@ public ExecuteTaskUIResponseStampVersionModelResult Result { get; set; }
     {
 
         [JsonPropertyName("userInteraction")]
-        public UserInteraction17 UserInteraction { get; set; }
+        public UserInteraction17? UserInteraction { get; set; }
 
     }
 
@@ -1714,7 +1714,7 @@ public ExecuteTaskUIResponseStampVersionModelResult Result { get; set; }
         /// List of auto fill keyword set instance ids selected by the user
         /// </summary>
         [JsonPropertyName("selectedInstanceIds")]
-        public ICollection<string> SelectedInstanceIds { get; set; }
+        public ICollection<string>? SelectedInstanceIds { get; set; }
 
         /// <summary>
         /// The action the user has taken.
@@ -1733,7 +1733,7 @@ public ExecuteTaskUIResponseSelectAutoFillKeywordSetModelResult Result { get; se
     {
 
         [JsonPropertyName("userInteraction")]
-        public UserInteraction18 UserInteraction { get; set; }
+        public UserInteraction18? UserInteraction { get; set; }
 
     }
 
@@ -1749,7 +1749,7 @@ public ExecuteTaskUIResponseSelectAutoFillKeywordSetModelResult Result { get; se
         /// Selected OnBase user account id
         /// </summary>
         [JsonPropertyName("selectedUserId")]
-        public string SelectedUserId { get; set; }
+        public string? SelectedUserId { get; set; }
 
         /// <summary>
         /// The action that user has taken.
@@ -1768,7 +1768,7 @@ public ExecuteTaskUIResponseSelectUserModelResult Result { get; set; }
     {
 
         [JsonPropertyName("userInteraction")]
-        public UserInteraction19 UserInteraction { get; set; }
+        public UserInteraction19? UserInteraction { get; set; }
 
     }
 
@@ -1784,7 +1784,7 @@ public ExecuteTaskUIResponseSelectUserModelResult Result { get; set; }
         /// Selected OnBase user group id
         /// </summary>
         [JsonPropertyName("selectedUserGroupId")]
-        public string SelectedUserGroupId { get; set; }
+        public string? SelectedUserGroupId { get; set; }
 
         /// <summary>
         /// The action that user has taken.
@@ -1803,7 +1803,7 @@ public ExecuteTaskUIResponseSelectUserGroupModelResult Result { get; set; }
     {
 
         [JsonPropertyName("userInteraction")]
-        public UserInteraction20 UserInteraction { get; set; }
+        public UserInteraction20? UserInteraction { get; set; }
 
     }
 
@@ -1819,7 +1819,7 @@ public ExecuteTaskUIResponseSelectUserGroupModelResult Result { get; set; }
         /// Selected OnBase role id
         /// </summary>
         [JsonPropertyName("selectedRoleId")]
-        public string SelectedRoleId { get; set; }
+        public string? SelectedRoleId { get; set; }
 
         /// <summary>
         /// The action that user has taken.
@@ -1834,48 +1834,24 @@ public ExecuteTaskUIResponseSelectRoleModelResult Result { get; set; }
     /// Gets the life cycle with the associated id.
     /// </summary>
     
-    public partial class LifeCycleModel
+    public partial class LifeCycleModel : OnBaseItemType
     {
 
-        /// <summary>
-        /// The unique identifier of the life cycle.
-        /// </summary>
-        [JsonPropertyName("id")]
-        public string Id { get; set; }
 
-        /// <summary>
-        /// The untranslated system name of the life cycle.  Localization is controlled by the Accept-Language header and the 
-        /// <br/>language of the response is represented by the Content-Language header.
-        /// </summary>
-        [JsonPropertyName("systemName")]
-        public string SystemName { get; set; }
 
-        /// <summary>
-        /// The localized name of the life cycle.
-        /// </summary>
-        [JsonPropertyName("name")]
-        public string Name { get; set; }
 
         /// <summary>
         /// The document ID in SYS System Icons or SYS System Bitmaps which is the image for the item.
         /// </summary>
         [JsonPropertyName("smallImageID")]
-        public string SmallImageID { get; set; }
+        public string? SmallImageID { get; set; }
 
         /// <summary>
         /// The life cycle help text.
         /// </summary>
         [JsonPropertyName("helpText")]
-        public string HelpText { get; set; }
+        public string? HelpText { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
-
-        [JsonExtensionData]
-        public IDictionary<string, object> AdditionalProperties
-        {
-            get { return _additionalProperties ?? (_additionalProperties = new Dictionary<string, object>()); }
-            set { _additionalProperties = value; }
-        }
 
     }
 
@@ -1890,9 +1866,9 @@ public ExecuteTaskUIResponseSelectRoleModelResult Result { get; set; }
         /// List of life cycles.
         /// </summary>
         [JsonPropertyName("items")]
-        public ICollection<LifeCycleModel> Items { get; set; }
+        public ICollection<LifeCycleModel>? Items { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -1922,14 +1898,14 @@ public ExecuteTaskUIResponseSelectRoleModelResult Result { get; set; }
         /// <br/>for the problem type (e.g., using HTML).
         /// </summary>
         [JsonPropertyName("type")]
-        public string Type { get; set; }
+        public string? Type { get; set; }
 
         /// <summary>
         /// A short, human-readable summary of the problem type. It should
         /// <br/>not change from occurrence to occurrence of the problem.
         /// </summary>
         [JsonPropertyName("title")]
-        public string Title { get; set; }
+        public string? Title { get; set; }
 
         /// <summary>
         /// The HTTP status code generated by the origin server for this
@@ -1944,7 +1920,7 @@ public ExecuteTaskUIResponseSelectRoleModelResult Result { get; set; }
         /// <br/>problem.
         /// </summary>
         [JsonPropertyName("detail")]
-        public string Detail { get; set; }
+        public string? Detail { get; set; }
 
         /// <summary>
         /// A URI reference that identifies the specific occurrence of
@@ -1952,9 +1928,9 @@ public ExecuteTaskUIResponseSelectRoleModelResult Result { get; set; }
         /// <br/>if dereferenced.
         /// </summary>
         [JsonPropertyName("instance")]
-        public string Instance { get; set; }
+        public string? Instance { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -1969,45 +1945,29 @@ public ExecuteTaskUIResponseSelectRoleModelResult Result { get; set; }
     /// Gets the queue with the associated id.
     /// </summary>
     
-    public partial class QueueModel
+    public partial class QueueModel : OnBaseItemType
     {
 
-        /// <summary>
-        /// The unique identifier of the queue.
-        /// </summary>
-        [JsonPropertyName("id")]
-        public string Id { get; set; }
 
-        /// <summary>
-        /// The untranslated system name of the queue.  Localization is controlled by the Accept-Language header and the 
-        /// <br/>language of the response is represented by the Content-Language header.
-        /// </summary>
-        [JsonPropertyName("systemName")]
-        public string SystemName { get; set; }
 
-        /// <summary>
-        /// The localized name of the queue.
-        /// </summary>
-        [JsonPropertyName("name")]
-        public string Name { get; set; }
 
         /// <summary>
         /// The document ID in SYS System Icons or SYS System Bitmaps which is the image for the item.
         /// </summary>
         [JsonPropertyName("smallImageID")]
-        public string SmallImageID { get; set; }
+        public string? SmallImageID { get; set; }
 
         /// <summary>
         /// The document ID in SYS System Icons or SYS System Bitmaps which is the image for the item.
         /// </summary>
         [JsonPropertyName("largeImageID")]
-        public string LargeImageID { get; set; }
+        public string? LargeImageID { get; set; }
 
         /// <summary>
         /// The unique identifier of the life cycle containing this queue.
         /// </summary>
         [JsonPropertyName("lifeCycleId")]
-        public string LifeCycleId { get; set; }
+        public string? LifeCycleId { get; set; }
 
         /// <summary>
         /// The order of this queue relative to other queues in the same life cycle.
@@ -2015,14 +1975,6 @@ public ExecuteTaskUIResponseSelectRoleModelResult Result { get; set; }
         [JsonPropertyName("sequence")]
         public int Sequence { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
-
-        [JsonExtensionData]
-        public IDictionary<string, object> AdditionalProperties
-        {
-            get { return _additionalProperties ?? (_additionalProperties = new Dictionary<string, object>()); }
-            set { _additionalProperties = value; }
-        }
 
     }
 
@@ -2037,9 +1989,9 @@ public ExecuteTaskUIResponseSelectRoleModelResult Result { get; set; }
         /// List of queues.
         /// </summary>
         [JsonPropertyName("items")]
-        public ICollection<QueueModel> Items { get; set; }
+        public ICollection<QueueModel>? Items { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -2054,36 +2006,12 @@ public ExecuteTaskUIResponseSelectRoleModelResult Result { get; set; }
     /// A Workflow filter.
     /// </summary>
     
-    public partial class WorkflowFilterModel
+    public partial class WorkflowFilterModel : OnBaseItemType
     {
 
-        /// <summary>
-        /// The unique identifier of the Workflow filter.
-        /// </summary>
-        [JsonPropertyName("id")]
-        public string Id { get; set; }
 
-        /// <summary>
-        /// The untranslated system name of the Workflow filter.  Localization is controlled by the Accept-Language header and the 
-        /// <br/>language of the response is represented by the Content-Language header.
-        /// </summary>
-        [JsonPropertyName("systemName")]
-        public string SystemName { get; set; }
 
-        /// <summary>
-        /// The localized name of the Workflow filter.
-        /// </summary>
-        [JsonPropertyName("name")]
-        public string Name { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
-
-        [JsonExtensionData]
-        public IDictionary<string, object> AdditionalProperties
-        {
-            get { return _additionalProperties ?? (_additionalProperties = new Dictionary<string, object>()); }
-            set { _additionalProperties = value; }
-        }
 
     }
 
@@ -2098,9 +2026,9 @@ public ExecuteTaskUIResponseSelectRoleModelResult Result { get; set; }
         /// List of Workflow filters.
         /// </summary>
         [JsonPropertyName("items")]
-        public ICollection<WorkflowFilterModel> Items { get; set; }
+        public ICollection<WorkflowFilterModel>? Items { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -2134,13 +2062,13 @@ public DisplayColumnConfigurationModelType Type { get; set; }
         /// The header value for the display column.
         /// </summary>
         [JsonPropertyName("heading")]
-        public string Heading { get; set; }
+        public string? Heading { get; set; }
 
         /// <summary>
         /// The keyword type associated with the display column.  Only necessary if the display column type is "Keyword".
         /// </summary>
         [JsonPropertyName("keywordTypeId")]
-        public string KeywordTypeId { get; set; }
+        public string? KeywordTypeId { get; set; }
 
         /// <summary>
         /// The data type of the value of the display column.  This is only necessary if the display column type is not "Keyword".
@@ -2149,7 +2077,7 @@ public DisplayColumnConfigurationModelType Type { get; set; }
         [JsonPropertyName("dataType")]
 public DisplayColumnConfigurationModelDataType DataType { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -2177,9 +2105,9 @@ public DisplayColumnConfigurationModelDataType DataType { get; set; }
         /// Display column value.
         /// </summary>
         [JsonPropertyName("value")]
-        public string Value { get; set; }
+        public string? Value { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -2201,13 +2129,13 @@ public DisplayColumnConfigurationModelDataType DataType { get; set; }
         /// ID of the work item.
         /// </summary>
         [JsonPropertyName("id")]
-        public string Id { get; set; }
+        public string? Id { get; set; }
 
         /// <summary>
         /// Class ID of the work item.
         /// </summary>
         [JsonPropertyName("classId")]
-        public string ClassId { get; set; }
+        public string? ClassId { get; set; }
 
         /// <summary>
         /// Type of work item.
@@ -2219,9 +2147,9 @@ public QueueQueryWorkItemResultModelWorkItemType WorkItemType { get; set; }
         /// List of display columns returned from executing the query
         /// </summary>
         [JsonPropertyName("displayColumns")]
-        public ICollection<DisplayColumnModel> DisplayColumns { get; set; }
+        public ICollection<DisplayColumnModel>? DisplayColumns { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -2243,21 +2171,21 @@ public QueueQueryWorkItemResultModelWorkItemType WorkItemType { get; set; }
         /// List of display columns returned from executing a query
         /// </summary>
         [JsonPropertyName("displayColumns")]
-        public ICollection<DisplayColumnConfigurationModel> DisplayColumns { get; set; }
+        public ICollection<DisplayColumnConfigurationModel>? DisplayColumns { get; set; }
 
         /// <summary>
         /// List of work items returned from executing a query.
         /// </summary>
         [JsonPropertyName("items")]
-        public ICollection<QueueQueryWorkItemResultModel> Items { get; set; }
+        public ICollection<QueueQueryWorkItemResultModel>? Items { get; set; }
 
         /// <summary>
         /// ID of the filter that was applied to the items, or zero if no filter was applied
         /// </summary>
         [JsonPropertyName("filterId")]
-        public string FilterId { get; set; }
+        public string? FilterId { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -2272,60 +2200,36 @@ public QueueQueryWorkItemResultModelWorkItemType WorkItemType { get; set; }
     /// Information relating to an ad-hoc task.
     /// </summary>
     
-    public partial class AdHocTaskModel
+    public partial class AdHocTaskModel : OnBaseItemType
     {
 
-        /// <summary>
-        /// The unique identifier of the ad-hoc task.
-        /// </summary>
-        [JsonPropertyName("id")]
-        public string Id { get; set; }
 
-        /// <summary>
-        /// The untranslated system name of the ad-hoc task.  Localization is controlled by the Accept-Language header and the
-        /// <br/>language of the response is represented by the Content-Language header.
-        /// </summary>
-        [JsonPropertyName("systemName")]
-        public string SystemName { get; set; }
 
-        /// <summary>
-        /// The localized name of the ad-hoc task.
-        /// </summary>
-        [JsonPropertyName("name")]
-        public string Name { get; set; }
 
         /// <summary>
         /// The display name of the ad hoc task.  If a display name was not configured then this contains the localized name.
         /// </summary>
         [JsonPropertyName("displayName")]
-        public string DisplayName { get; set; }
+        public string? DisplayName { get; set; }
 
         /// <summary>
         /// The life cycle id this ad hoc task is in
         /// </summary>
         [JsonPropertyName("lifeCycleId")]
-        public object LifeCycleId { get; set; }
+        public object? LifeCycleId { get; set; }
 
         /// <summary>
         /// The document ID in SYS System Icons or SYS System Bitmaps which is the image for the item.
         /// </summary>
         [JsonPropertyName("smallImageId")]
-        public string SmallImageId { get; set; }
+        public string? SmallImageId { get; set; }
 
         /// <summary>
         /// The document ID in SYS System Icons or SYS System Bitmaps which is the image for the item.
         /// </summary>
         [JsonPropertyName("largeImageId")]
-        public string LargeImageId { get; set; }
+        public string? LargeImageId { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
-
-        [JsonExtensionData]
-        public IDictionary<string, object> AdditionalProperties
-        {
-            get { return _additionalProperties ?? (_additionalProperties = new Dictionary<string, object>()); }
-            set { _additionalProperties = value; }
-        }
 
     }
 
@@ -2343,7 +2247,7 @@ public QueueQueryWorkItemResultModelWorkItemType WorkItemType { get; set; }
         [System.ComponentModel.DataAnnotations.Required]
         public ICollection<AdHocTaskModel> Items { get; set; } = new System.Collections.ObjectModel.Collection<AdHocTaskModel>();
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -2461,19 +2365,19 @@ public QueueQueryWorkItemResultModelWorkItemType WorkItemType { get; set; }
         /// </summary>
         [JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        public string Id { get; set; }
+        public string? Id { get; set; }
 
         /// <summary>
         /// Class ID of work item if required.
         /// </summary>
         [JsonPropertyName("classId")]
-        public string ClassId { get; set; }
+        public string? ClassId { get; set; }
 
         [JsonPropertyName("type")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
 public WorkItemTypeEnum Type { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -2498,7 +2402,7 @@ public WorkItemTypeEnum Type { get; set; }
         /// </summary>
         [JsonPropertyName("allowedInteractions")]
         // TODO(system.text.json): Add ItemConverterType with enum converter when supported
-        public ICollection<TaskInteractionTypeEnum> AllowedInteractions { get; set; }
+        public ICollection<TaskInteractionTypeEnum>? AllowedInteractions { get; set; }
 
         /// <summary>
         /// List of work items to execute the task on.
@@ -2507,7 +2411,7 @@ public WorkItemTypeEnum Type { get; set; }
         [System.ComponentModel.DataAnnotations.Required]
         public ICollection<WorkItemIDModel> WorkItems { get; set; } = new System.Collections.ObjectModel.Collection<WorkItemIDModel>();
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -2528,7 +2432,7 @@ public WorkItemTypeEnum Type { get; set; }
     public partial class ExecuteTaskResultModel
     {
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -2585,12 +2489,12 @@ public WorkItemTypeEnum Type { get; set; }
         /// <br/>This will be located at /tasks/operations/{operationId}/ui-interaction
         /// </summary>
         [JsonPropertyName("operationId")]
-        public string OperationId { get; set; }
+        public string? OperationId { get; set; }
 
         [JsonPropertyName("workItem")]
-        public WorkItemIDModel WorkItem { get; set; }
+        public WorkItemIDModel? WorkItem { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -2612,7 +2516,7 @@ public WorkItemTypeEnum Type { get; set; }
         /// Id of the keyword type the values are for
         /// </summary>
         [JsonPropertyName("keywordTypeId")]
-        public string KeywordTypeId { get; set; }
+        public string? KeywordTypeId { get; set; }
 
         /// <summary>
         /// Depending on the underlying keyword type datatype, the specific
@@ -2662,9 +2566,9 @@ public WorkItemTypeEnum Type { get; set; }
         /// <br/> ;/table&gt;
         /// </summary>
         [JsonPropertyName("value")]
-        public string Value { get; set; }
+        public string? Value { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -2686,15 +2590,15 @@ public WorkItemTypeEnum Type { get; set; }
         /// The unique identifier of the instance
         /// </summary>
         [JsonPropertyName("id")]
-        public string Id { get; set; }
+        public string? Id { get; set; }
 
         /// <summary>
         /// The list of keywords in the instance
         /// </summary>
         [JsonPropertyName("keywords")]
-        public ICollection<AutoFillKeywordSetKeywordModel> Keywords { get; set; }
+        public ICollection<AutoFillKeywordSetKeywordModel>? Keywords { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -2716,15 +2620,15 @@ public WorkItemTypeEnum Type { get; set; }
         /// The unique identifier of an OnBase object.
         /// </summary>
         [JsonPropertyName("id")]
-        public string Id { get; set; }
+        public string? Id { get; set; }
 
         /// <summary>
         /// The name of an OnBase object.
         /// </summary>
         [JsonPropertyName("name")]
-        public string Name { get; set; }
+        public string? Name { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -2746,35 +2650,35 @@ public WorkItemTypeEnum Type { get; set; }
         /// Certificate thumb print
         /// </summary>
         [JsonPropertyName("thumbPrint")]
-        public string ThumbPrint { get; set; }
+        public string? ThumbPrint { get; set; }
 
         /// <summary>
         /// Certificate name
         /// </summary>
         [JsonPropertyName("name")]
-        public string Name { get; set; }
+        public string? Name { get; set; }
 
         /// <summary>
         /// Certificate subject name
         /// </summary>
         [JsonPropertyName("subjectName")]
-        public string SubjectName { get; set; }
+        public string? SubjectName { get; set; }
 
         /// <summary>
         /// Date/time the certificate is valid from.
         /// <br/> ;a href="https://en.wikipedia.org/wiki/ISO_8601"&gt;ISO-8601 Date and time without time zone. ;/a&gt;
         /// </summary>
         [JsonPropertyName("validFrom")]
-        public string ValidFrom { get; set; }
+        public string? ValidFrom { get; set; }
 
         /// <summary>
         /// Date/time the certificate is valid to.
         /// <br/> ;a href="https://en.wikipedia.org/wiki/ISO_8601"&gt;ISO-8601 Date and time without time zone. ;/a&gt;
         /// </summary>
         [JsonPropertyName("validTo")]
-        public string ValidTo { get; set; }
+        public string? ValidTo { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -2789,48 +2693,24 @@ public WorkItemTypeEnum Type { get; set; }
     /// Information relating to a system task.
     /// </summary>
     
-    public partial class SystemTaskModel
+    public partial class SystemTaskModel : OnBaseItemType
     {
 
-        /// <summary>
-        /// The unique identifier of the system task.
-        /// </summary>
-        [JsonPropertyName("id")]
-        public string Id { get; set; }
 
-        /// <summary>
-        /// The untranslated system name of the system task.  Localization is controlled by the Accept-Language header and the
-        /// <br/>language of the response is represented by the Content-Language header.
-        /// </summary>
-        [JsonPropertyName("systemName")]
-        public string SystemName { get; set; }
 
-        /// <summary>
-        /// The localized name of the system task.
-        /// </summary>
-        [JsonPropertyName("name")]
-        public string Name { get; set; }
 
         /// <summary>
         /// The document ID in SYS System Icons or SYS System Bitmaps which is the image for the item.
         /// </summary>
         [JsonPropertyName("smallImageID")]
-        public string SmallImageID { get; set; }
+        public string? SmallImageID { get; set; }
 
         /// <summary>
         /// The document ID in SYS System Icons or SYS System Bitmaps which is the image for the item.
         /// </summary>
         [JsonPropertyName("largeImageId")]
-        public string LargeImageId { get; set; }
+        public string? LargeImageId { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
-
-        [JsonExtensionData]
-        public IDictionary<string, object> AdditionalProperties
-        {
-            get { return _additionalProperties ?? (_additionalProperties = new Dictionary<string, object>()); }
-            set { _additionalProperties = value; }
-        }
 
     }
 
@@ -2848,7 +2728,7 @@ public WorkItemTypeEnum Type { get; set; }
         [System.ComponentModel.DataAnnotations.Required]
         public ICollection<SystemTaskModel> Items { get; set; } = new System.Collections.ObjectModel.Collection<SystemTaskModel>();
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -2871,7 +2751,7 @@ public WorkItemTypeEnum Type { get; set; }
         /// </summary>
         [JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        public string Name { get; set; }
+        public string? Name { get; set; }
 
         /// <summary>
         /// List of values for the item in the post data
@@ -2880,7 +2760,7 @@ public WorkItemTypeEnum Type { get; set; }
         [System.ComponentModel.DataAnnotations.Required]
         public ICollection<string> Values { get; set; } = new System.Collections.ObjectModel.Collection<string>();
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -2902,9 +2782,9 @@ public WorkItemTypeEnum Type { get; set; }
         /// List of name/value pairs containing the information submitted from a HTML form by the user.
         /// </summary>
         [JsonPropertyName("fields")]
-        public ICollection<PostDataItemModel> Fields { get; set; }
+        public ICollection<PostDataItemModel>? Fields { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -2932,27 +2812,27 @@ public WorkItemTypeEnum Type { get; set; }
         /// Validation error message if it fails.
         /// </summary>
         [JsonPropertyName("error")]
-        public string Error { get; set; }
+        public string? Error { get; set; }
 
         /// <summary>
         /// The ID of keyword type that causes validation failure.
         /// </summary>
         [JsonPropertyName("keywordTypeId")]
-        public string KeywordTypeId { get; set; }
+        public string? KeywordTypeId { get; set; }
 
         /// <summary>
         /// The name of keyword type that causes validation failure.
         /// </summary>
         [JsonPropertyName("keywordTypeName")]
-        public string KeywordTypeName { get; set; }
+        public string? KeywordTypeName { get; set; }
 
         /// <summary>
         /// The keyword value that causes validation failure.
         /// </summary>
         [JsonPropertyName("keywordValue")]
-        public string KeywordValue { get; set; }
+        public string? KeywordValue { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -2975,15 +2855,15 @@ public WorkItemTypeEnum Type { get; set; }
         /// The unique identifier of the life cycle or zero if the user does not have rights to the life cycle.
         /// </summary>
         [JsonPropertyName("lifeCycleId")]
-        public string LifeCycleId { get; set; }
+        public string? LifeCycleId { get; set; }
 
         /// <summary>
         /// The unique identifier of the queue or zero if the user does not have rights to the queue.
         /// </summary>
         [JsonPropertyName("queueId")]
-        public string QueueId { get; set; }
+        public string? QueueId { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -3005,9 +2885,9 @@ public WorkItemTypeEnum Type { get; set; }
         /// List of life cycle and queue locations a work item is in.
         /// </summary>
         [JsonPropertyName("items")]
-        public ICollection<WorkItemLocationModel> Items { get; set; }
+        public ICollection<WorkItemLocationModel>? Items { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -3029,7 +2909,7 @@ public WorkItemTypeEnum Type { get; set; }
         /// Queue id containing the ad hoc tasks
         /// </summary>
         [JsonPropertyName("queueId")]
-        public object QueueId { get; set; }
+        public object? QueueId { get; set; }
 
         /// <summary>
         /// List of ad hoc task in the queue which can be executed on the work items.
@@ -3038,7 +2918,7 @@ public WorkItemTypeEnum Type { get; set; }
         [System.ComponentModel.DataAnnotations.Required]
         public ICollection<AdHocTaskModel> AdhocTasks { get; set; } = new System.Collections.ObjectModel.Collection<AdHocTaskModel>();
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -3070,7 +2950,7 @@ public WorkItemTypeEnum Type { get; set; }
         [System.ComponentModel.DataAnnotations.Required]
         public ICollection<SystemTaskModel> SystemTasks { get; set; } = new System.Collections.ObjectModel.Collection<SystemTaskModel>();
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -3094,13 +2974,13 @@ public WorkItemTypeEnum Type { get; set; }
         /// <br/>    time with milliseconds and without time zone.
         /// </summary>
         [JsonPropertyName("entryDate")]
-        public string EntryDate { get; set; }
+        public string? EntryDate { get; set; }
 
         /// <summary>
         /// The unique identifier of the user under which the work item entered queue.
         /// </summary>
         [JsonPropertyName("entryUserId")]
-        public string EntryUserId { get; set; }
+        public string? EntryUserId { get; set; }
 
         /// <summary>
         /// The date/time the work item exited the queue. Field is excluded if work item has not exited the queue.
@@ -3108,27 +2988,27 @@ public WorkItemTypeEnum Type { get; set; }
         /// <br/>    time with milliseconds and without time zone.
         /// </summary>
         [JsonPropertyName("exitDate")]
-        public string ExitDate { get; set; }
+        public string? ExitDate { get; set; }
 
         /// <summary>
         /// The unique identifier of the user under which the work item exited the queue or not included. Field is excluded if work item has not exited the queue.
         /// </summary>
         [JsonPropertyName("exitUserId")]
-        public string ExitUserId { get; set; }
+        public string? ExitUserId { get; set; }
 
         /// <summary>
         /// The unique identifier of a life cycle
         /// </summary>
         [JsonPropertyName("lifeCycleId")]
-        public string LifeCycleId { get; set; }
+        public string? LifeCycleId { get; set; }
 
         /// <summary>
         /// The unique identifier of a queue
         /// </summary>
         [JsonPropertyName("queueId")]
-        public string QueueId { get; set; }
+        public string? QueueId { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -3150,15 +3030,15 @@ public WorkItemTypeEnum Type { get; set; }
         /// The unique identifier of the action or rule type
         /// </summary>
         [JsonPropertyName("id")]
-        public string Id { get; set; }
+        public string? Id { get; set; }
 
         /// <summary>
         /// The name of the action or rule type.
         /// </summary>
         [JsonPropertyName("name")]
-        public string Name { get; set; }
+        public string? Name { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -3173,41 +3053,23 @@ public WorkItemTypeEnum Type { get; set; }
     /// Information relating to a workflow action.
     /// </summary>
     
-    public partial class ActionModel
+    public partial class ActionModel : OnBaseItemType
     {
 
-        /// <summary>
-        /// The unique identifier of the action.
-        /// </summary>
-        [JsonPropertyName("id")]
-        public string Id { get; set; }
 
-        /// <summary>
-        /// The name of the action.
-        /// </summary>
-        [JsonPropertyName("systemName")]
-        public string SystemName { get; set; }
 
         /// <summary>
         /// The life cycle id this action is scoped to
         /// </summary>
         [JsonPropertyName("lifeCycleId")]
-        public string LifeCycleId { get; set; }
+        public string? LifeCycleId { get; set; }
 
         /// <summary>
         /// The action type information.
         /// </summary>
         [JsonPropertyName("type")]
-        public TaskTypeModel Type { get; set; }
+        public TaskTypeModel? Type { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
-
-        [JsonExtensionData]
-        public IDictionary<string, object> AdditionalProperties
-        {
-            get { return _additionalProperties ?? (_additionalProperties = new Dictionary<string, object>()); }
-            set { _additionalProperties = value; }
-        }
 
     }
 
@@ -3225,7 +3087,7 @@ public WorkItemTypeEnum Type { get; set; }
         [System.ComponentModel.DataAnnotations.Required]
         public ICollection<ActionModel> Items { get; set; } = new System.Collections.ObjectModel.Collection<ActionModel>();
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -3240,41 +3102,23 @@ public WorkItemTypeEnum Type { get; set; }
     /// Information relating to a workflow rule.
     /// </summary>
     
-    public partial class RuleModel
+    public partial class RuleModel : OnBaseItemType
     {
 
-        /// <summary>
-        /// The unique identifier of the rule.
-        /// </summary>
-        [JsonPropertyName("id")]
-        public string Id { get; set; }
 
-        /// <summary>
-        /// The name of the rule.
-        /// </summary>
-        [JsonPropertyName("systemName")]
-        public string SystemName { get; set; }
 
         /// <summary>
         /// The life cycle id this rule is scoped to
         /// </summary>
         [JsonPropertyName("lifeCycleId")]
-        public string LifeCycleId { get; set; }
+        public string? LifeCycleId { get; set; }
 
         /// <summary>
         /// The rule  type information.
         /// </summary>
         [JsonPropertyName("type")]
-        public TaskTypeModel Type { get; set; }
+        public TaskTypeModel? Type { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
-
-        [JsonExtensionData]
-        public IDictionary<string, object> AdditionalProperties
-        {
-            get { return _additionalProperties ?? (_additionalProperties = new Dictionary<string, object>()); }
-            set { _additionalProperties = value; }
-        }
 
     }
 
@@ -3292,7 +3136,7 @@ public WorkItemTypeEnum Type { get; set; }
         [System.ComponentModel.DataAnnotations.Required]
         public ICollection<RuleModel> Items { get; set; } = new System.Collections.ObjectModel.Collection<RuleModel>();
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -3307,35 +3151,17 @@ public WorkItemTypeEnum Type { get; set; }
     /// Information relating to a  workflow task list.
     /// </summary>
     
-    public partial class TaskListModel
+    public partial class TaskListModel : OnBaseItemType
     {
 
-        /// <summary>
-        /// The unique identifier of the task list.
-        /// </summary>
-        [JsonPropertyName("id")]
-        public string Id { get; set; }
 
-        /// <summary>
-        /// The name of the task list.
-        /// </summary>
-        [JsonPropertyName("systemName")]
-        public string SystemName { get; set; }
 
         /// <summary>
         /// The life cycle id this task list is scoped to
         /// </summary>
         [JsonPropertyName("lifeCycleId")]
-        public string LifeCycleId { get; set; }
+        public string? LifeCycleId { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
-
-        [JsonExtensionData]
-        public IDictionary<string, object> AdditionalProperties
-        {
-            get { return _additionalProperties ?? (_additionalProperties = new Dictionary<string, object>()); }
-            set { _additionalProperties = value; }
-        }
 
     }
 
@@ -3353,7 +3179,7 @@ public WorkItemTypeEnum Type { get; set; }
         [System.ComponentModel.DataAnnotations.Required]
         public ICollection<TaskListModel> Items { get; set; } = new System.Collections.ObjectModel.Collection<TaskListModel>();
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -3368,29 +3194,11 @@ public WorkItemTypeEnum Type { get; set; }
     /// Gets the API task with the associated id.
     /// </summary>
     
-    public partial class ApiTaskModel
+    public partial class ApiTaskModel : OnBaseItemType
     {
 
-        /// <summary>
-        /// The unique identifier of the API task.
-        /// </summary>
-        [JsonPropertyName("id")]
-        public string Id { get; set; }
 
-        /// <summary>
-        /// The system name of the API task.
-        /// </summary>
-        [JsonPropertyName("systemName")]
-        public string SystemName { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
-
-        [JsonExtensionData]
-        public IDictionary<string, object> AdditionalProperties
-        {
-            get { return _additionalProperties ?? (_additionalProperties = new Dictionary<string, object>()); }
-            set { _additionalProperties = value; }
-        }
 
     }
 
@@ -3405,9 +3213,9 @@ public WorkItemTypeEnum Type { get; set; }
         /// List of API tasks.
         /// </summary>
         [JsonPropertyName("items")]
-        public ICollection<ApiTaskModel> Items { get; set; }
+        public ICollection<ApiTaskModel>? Items { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -3432,16 +3240,16 @@ public WorkItemTypeEnum Type { get; set; }
         /// </summary>
         [JsonPropertyName("allowedInteractions")]
         // TODO(system.text.json): Add ItemConverterType with enum converter when supported
-        public ICollection<TaskInteractionTypeEnum> AllowedInteractions { get; set; }
+        public ICollection<TaskInteractionTypeEnum>? AllowedInteractions { get; set; }
 
         /// <summary>
         /// JSON object passed to the execution of the API Task.  The configuration of the API task
         /// <br/>determines the format of this object.
         /// </summary>
         [JsonPropertyName("data")]
-        public object Data { get; set; }
+        public object? Data { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -3456,29 +3264,11 @@ public WorkItemTypeEnum Type { get; set; }
     /// Information relating to a workflow approvals management approval role
     /// </summary>
     
-    public partial class ApprovalRoleModel
+    public partial class ApprovalRoleModel : OnBaseItemType
     {
 
-        /// <summary>
-        /// The unique identifier of the approval role.
-        /// </summary>
-        [JsonPropertyName("id")]
-        public string Id { get; set; }
 
-        /// <summary>
-        /// The name of the approval role.
-        /// </summary>
-        [JsonPropertyName("systemName")]
-        public string SystemName { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
-
-        [JsonExtensionData]
-        public IDictionary<string, object> AdditionalProperties
-        {
-            get { return _additionalProperties ?? (_additionalProperties = new Dictionary<string, object>()); }
-            set { _additionalProperties = value; }
-        }
 
     }
 
@@ -3496,7 +3286,7 @@ public WorkItemTypeEnum Type { get; set; }
         [System.ComponentModel.DataAnnotations.Required]
         public ICollection<ApprovalRoleModel> Items { get; set; } = new System.Collections.ObjectModel.Collection<ApprovalRoleModel>();
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -3508,7 +3298,7 @@ public WorkItemTypeEnum Type { get; set; }
     }
 
     
-    public partial class Body
+    public partial class QueueWorkItemQueryModel
     {
 
         /// <summary>
@@ -3522,28 +3312,28 @@ public WorkItemTypeEnum Type { get; set; }
         /// </summary>
         [JsonPropertyName("queryType")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        public BodyQueryType QueryType { get; set; }
+        public QueueWorkItemQueryType QueryType { get; set; }
 
         /// <summary>
         /// If true and the queue has a default filter configured then the work items returned will be from the filter.
         /// <br/>Default is true.
         /// </summary>
         [JsonPropertyName("applyDefaultFilter")]
-        public bool ApplyDefaultFilter { get; set; }
+        public bool? ApplyDefaultFilter { get; set; }
 
         /// <summary>
         /// If specified, the list of work items will be filtered. This property cannot be set with 'applyDefaultFilter' property.
         /// </summary>
         [JsonPropertyName("filterId")]
-        public int FilterId { get; set; }
+        public int? FilterId { get; set; }
 
         /// <summary>
         /// Limits the number of results that the execution of a query can create.  Default is 2000 items.
         /// </summary>
         [JsonPropertyName("maxResults")]
-        public int MaxResults { get; set; }
+        public int? MaxResults { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -3562,15 +3352,15 @@ public WorkItemTypeEnum Type { get; set; }
         /// The version of the core the REST APIs are using.
         /// </summary>
         [JsonPropertyName("coreVersion")]
-        public string CoreVersion { get; set; }
+        public string? CoreVersion { get; set; }
 
         /// <summary>
         /// The version of the REST APIs.
         /// </summary>
         [JsonPropertyName("RestApiVersion")]
-        public string RestApiVersion { get; set; }
+        public string? RestApiVersion { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -3606,7 +3396,7 @@ public ItemsReason Reason { get; set; }
         /// ID of the API task that was executed
         /// </summary>
         [JsonPropertyName("id")]
-        public string Id { get; set; }
+        public string? Id { get; set; }
 
         /// <summary>
         /// If workflow was unable to find a work item to execute the API tasks On Found task list and the API task
@@ -3614,9 +3404,9 @@ public ItemsReason Reason { get; set; }
         /// <br/>information about the work item that was created.
         /// </summary>
         [JsonPropertyName("createdWorkItem")]
-        public CreatedWorkItem CreatedWorkItem { get; set; }
+        public CreatedWorkItem? CreatedWorkItem { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -3635,7 +3425,7 @@ public ItemsReason Reason { get; set; }
         /// Id of the task that is about to be executed
         /// </summary>
         [JsonPropertyName("taskId")]
-        public string TaskId { get; set; }
+        public string? TaskId { get; set; }
 
         /// <summary>
         /// Determines if the taskId property is the id of an action, rule or task list
@@ -3647,15 +3437,15 @@ public UserInteractionTaskType TaskType { get; set; }
         /// If an ad hoc task is being executed then this is the life cycle ID the task is contained in.
         /// </summary>
         [JsonPropertyName("lifeCycleId")]
-        public string LifeCycleId { get; set; }
+        public string? LifeCycleId { get; set; }
 
         /// <summary>
         /// If an ad hoc task is being executed then this is the queue ID the task is contained in.
         /// </summary>
         [JsonPropertyName("queueId")]
-        public string QueueId { get; set; }
+        public string? QueueId { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -3675,9 +3465,9 @@ public UserInteractionTaskType TaskType { get; set; }
         /// <br/>to create the agenda item.
         /// </summary>
         [JsonPropertyName("message")]
-        public string Message { get; set; }
+        public string? Message { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -3709,9 +3499,9 @@ public UserInteractionTaskType TaskType { get; set; }
         /// The HTML that should be displayed
         /// </summary>
         [JsonPropertyName("html")]
-        public string Html { get; set; }
+        public string? Html { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -3730,7 +3520,7 @@ public UserInteractionTaskType TaskType { get; set; }
         /// The default note text
         /// </summary>
         [JsonPropertyName("noteText")]
-        public string NoteText { get; set; }
+        public string? NoteText { get; set; }
 
         /// <summary>
         /// Determines if the user should be able to view/modify the note text
@@ -3756,7 +3546,7 @@ public UserInteractionTaskType TaskType { get; set; }
         [JsonPropertyName("allowCancel")]
         public bool AllowCancel { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -3807,9 +3597,9 @@ public UserInteractionTaskType TaskType { get; set; }
         /// The document ID of the electronic form to display
         /// </summary>
         [JsonPropertyName("documentId")]
-        public string DocumentId { get; set; }
+        public string? DocumentId { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -3844,9 +3634,9 @@ public UserInteractionTaskType TaskType { get; set; }
         /// The HTML form to display
         /// </summary>
         [JsonPropertyName("html")]
-        public string Html { get; set; }
+        public string? Html { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -3865,9 +3655,9 @@ public UserInteractionTaskType TaskType { get; set; }
         /// The URL to display
         /// </summary>
         [JsonPropertyName("url")]
-        public string Url { get; set; }
+        public string? Url { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -3886,9 +3676,9 @@ public UserInteractionTaskType TaskType { get; set; }
         /// The HTML to display
         /// </summary>
         [JsonPropertyName("html")]
-        public string Html { get; set; }
+        public string? Html { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -3907,13 +3697,13 @@ public UserInteractionTaskType TaskType { get; set; }
         /// The instance ID of the Unity form to display
         /// </summary>
         [JsonPropertyName("instanceId")]
-        public string InstanceId { get; set; }
+        public string? InstanceId { get; set; }
 
         /// <summary>
         /// The language ID used when creating an Image form
         /// </summary>
         [JsonPropertyName("languageId")]
-        public string LanguageId { get; set; }
+        public string? LanguageId { get; set; }
 
         /// <summary>
         /// Determines if 'Discard and Continue' is allowed
@@ -3927,7 +3717,7 @@ public UserInteractionTaskType TaskType { get; set; }
         [JsonPropertyName("allowDiscardAndCancel")]
         public bool AllowDiscardAndCancel { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -3962,9 +3752,9 @@ public UserInteractionTaskType TaskType { get; set; }
         /// URL to display
         /// </summary>
         [JsonPropertyName("url")]
-        public string Url { get; set; }
+        public string? Url { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -3983,9 +3773,9 @@ public UserInteractionTaskType TaskType { get; set; }
         /// List of work items the user can select from
         /// </summary>
         [JsonPropertyName("workItems")]
-        public ICollection<WorkItemIDModel> WorkItems { get; set; }
+        public ICollection<WorkItemIDModel>? WorkItems { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -4004,9 +3794,9 @@ public UserInteractionTaskType TaskType { get; set; }
         /// Message to display to the user.
         /// </summary>
         [JsonPropertyName("message")]
-        public string Message { get; set; }
+        public string? Message { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -4025,25 +3815,25 @@ public UserInteractionTaskType TaskType { get; set; }
         /// Message to display to the user.
         /// </summary>
         [JsonPropertyName("message")]
-        public string Message { get; set; }
+        public string? Message { get; set; }
 
         /// <summary>
         /// Text to display on the Yes button.
         /// </summary>
         [JsonPropertyName("yesButtonCaption")]
-        public string YesButtonCaption { get; set; }
+        public string? YesButtonCaption { get; set; }
 
         /// <summary>
         /// Text to display on the No button.
         /// </summary>
         [JsonPropertyName("noButtonCaption")]
-        public string NoButtonCaption { get; set; }
+        public string? NoButtonCaption { get; set; }
 
         /// <summary>
         /// Text to display on the Cancel button.
         /// </summary>
         [JsonPropertyName("cancelButtonCaption")]
-        public string CancelButtonCaption { get; set; }
+        public string? CancelButtonCaption { get; set; }
 
         /// <summary>
         /// Determines if the Cancel button should be displayed in the message prompt.
@@ -4051,7 +3841,7 @@ public UserInteractionTaskType TaskType { get; set; }
         [JsonPropertyName("includeCancelButton")]
         public bool IncludeCancelButton { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -4086,9 +3876,9 @@ public UserInteractionTaskType TaskType { get; set; }
         /// List of certificates the user should choose from
         /// </summary>
         [JsonPropertyName("certificates")]
-        public ICollection<X509Certificate2Model> Certificates { get; set; }
+        public ICollection<X509Certificate2Model>? Certificates { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -4120,9 +3910,9 @@ public UserInteractionTaskType TaskType { get; set; }
         /// The release date of the verion.  ;a href="https://en.wikipedia.org/wiki/ISO_8601"&gt;ISO-8601 Date ;/a&gt;.
         /// </summary>
         [JsonPropertyName("releaseDate")]
-        public string ReleaseDate { get; set; }
+        public string? ReleaseDate { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -4154,7 +3944,7 @@ public UserInteractionTaskType TaskType { get; set; }
         /// Id of the task that was executed
         /// </summary>
         [JsonPropertyName("taskId")]
-        public string TaskId { get; set; }
+        public string? TaskId { get; set; }
 
         /// <summary>
         /// Determines if the taskId property is the id of an action, rule or task list
@@ -4166,15 +3956,15 @@ public UserInteraction16TaskType TaskType { get; set; }
         /// If an ad hoc task is being executed then this is the life cycle ID the task is contained in.
         /// </summary>
         [JsonPropertyName("lifeCycleId")]
-        public string LifeCycleId { get; set; }
+        public string? LifeCycleId { get; set; }
 
         /// <summary>
         /// If an ad hoc task is being executed then this is the queue ID the task is contained in.
         /// </summary>
         [JsonPropertyName("queueId")]
-        public string QueueId { get; set; }
+        public string? QueueId { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -4193,12 +3983,12 @@ public UserInteraction16TaskType TaskType { get; set; }
         /// Id of the auto fill keyword set
         /// </summary>
         [JsonPropertyName("autoFillKeywordSetId")]
-        public string AutoFillKeywordSetId { get; set; }
+        public string? AutoFillKeywordSetId { get; set; }
 
         [JsonPropertyName("keywordSetInstances")]
-        public ICollection<AutoFillKeywordSetDataModel> KeywordSetInstances { get; set; }
+        public ICollection<AutoFillKeywordSetDataModel>? KeywordSetInstances { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -4230,21 +4020,21 @@ public UserInteraction16TaskType TaskType { get; set; }
         /// List of OnBase user account ids
         /// </summary>
         [JsonPropertyName("userIds")]
-        public ICollection<string> UserIds { get; set; }
+        public ICollection<string>? UserIds { get; set; }
 
         /// <summary>
         /// List of OnBase user accounts
         /// </summary>
         [JsonPropertyName("users")]
-        public ICollection<IDAndNameModel> Users { get; set; }
+        public ICollection<IDAndNameModel>? Users { get; set; }
 
         /// <summary>
         /// Instructions to display in the user interface
         /// </summary>
         [JsonPropertyName("instructions")]
-        public string Instructions { get; set; }
+        public string? Instructions { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -4276,21 +4066,21 @@ public UserInteraction16TaskType TaskType { get; set; }
         /// List of OnBase user group ids
         /// </summary>
         [JsonPropertyName("userGroupIds")]
-        public ICollection<string> UserGroupIds { get; set; }
+        public ICollection<string>? UserGroupIds { get; set; }
 
         /// <summary>
         /// List of OnBase user groups
         /// </summary>
         [JsonPropertyName("userGroups")]
-        public ICollection<IDAndNameModel> UserGroups { get; set; }
+        public ICollection<IDAndNameModel>? UserGroups { get; set; }
 
         /// <summary>
         /// Instructions to display in the user interface
         /// </summary>
         [JsonPropertyName("instructions")]
-        public string Instructions { get; set; }
+        public string? Instructions { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -4322,21 +4112,21 @@ public UserInteraction16TaskType TaskType { get; set; }
         /// List of OnBase role ids
         /// </summary>
         [JsonPropertyName("roleIds")]
-        public ICollection<string> RoleIds { get; set; }
+        public ICollection<string>? RoleIds { get; set; }
 
         /// <summary>
         /// List of OnBase roles
         /// </summary>
         [JsonPropertyName("roles")]
-        public ICollection<IDAndNameModel> Roles { get; set; }
+        public ICollection<IDAndNameModel>? Roles { get; set; }
 
         /// <summary>
         /// Instructions to display in the user interface
         /// </summary>
         [JsonPropertyName("instructions")]
-        public string Instructions { get; set; }
+        public string? Instructions { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -4488,7 +4278,7 @@ public UserInteraction16TaskType TaskType { get; set; }
 
     
     [JsonConverter(typeof(JsonStringEnumConverter))]
-    public enum BodyQueryType
+    public enum QueueWorkItemQueryType
     {
 
         [System.Runtime.Serialization.EnumMember(Value = @"CurrentUserWorkItems")]
@@ -4609,7 +4399,8 @@ public UserInteraction16TaskType TaskType { get; set; }
                 document.RootElement.WriteTo(writer);
             }
 
-            return (TBase)System.Text.Json.JsonSerializer.Deserialize(bufferWriter.ToArray(), subtype, options);
+            return (TBase)(System.Text.Json.JsonSerializer.Deserialize(bufferWriter.ToArray(), subtype, options)
+                ?? throw new System.Text.Json.JsonException("Expected a " + subtype.Name + " but found null."));
         }
 
         public override void Write(System.Text.Json.Utf8JsonWriter writer, TBase value, System.Text.Json.JsonSerializerOptions options)
@@ -4645,7 +4436,7 @@ public UserInteraction16TaskType TaskType { get; set; }
             return type.Name;
         }
 
-        protected System.Type GetDiscriminatorType(System.Text.Json.JsonElement jObject, System.Type objectType, string discriminatorValue)
+        protected System.Type GetDiscriminatorType(System.Text.Json.JsonElement jObject, System.Type objectType, string? discriminatorValue)
         {
             if (discriminatorValue != null)
             {
@@ -4671,7 +4462,7 @@ public UserInteraction16TaskType TaskType { get; set; }
             throw new System.InvalidOperationException("Could not find subtype of '" + objectType.Name + "' with discriminator '" + discriminatorValue + "'.");
         }
 
-        private System.Type GetObjectSubtype(System.Type baseType, string discriminatorValue)
+        private System.Type? GetObjectSubtype(System.Type baseType, string discriminatorValue)
         {
             foreach (var attribute in System.Reflection.CustomAttributeExtensions.GetCustomAttributes<JsonInheritanceAttribute>(System.Reflection.IntrospectionExtensions.GetTypeInfo(baseType), true))
             {
@@ -4682,7 +4473,7 @@ public UserInteraction16TaskType TaskType { get; set; }
             return null;
         }
 
-        private string GetSubtypeDiscriminator(System.Type objectType)
+        private string? GetSubtypeDiscriminator(System.Type objectType)
         {
             foreach (var attribute in System.Reflection.CustomAttributeExtensions.GetCustomAttributes<JsonInheritanceAttribute>(System.Reflection.IntrospectionExtensions.GetTypeInfo(objectType), true))
             {

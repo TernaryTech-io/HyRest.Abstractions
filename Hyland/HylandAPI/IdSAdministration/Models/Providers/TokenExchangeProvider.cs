@@ -11,35 +11,35 @@ public partial class TokenExchangeMetadata
 public partial class TokenExchangeProtocolSettings
 {
     [JsonPropertyName("Metadata")]
-    public TokenExchangeMetadata Metadata { get; set; }
+    public TokenExchangeMetadata? Metadata { get; set; }
 
     [JsonPropertyName("Issuer")]
-    public string Issuer { get; set; }
+    public string? Issuer { get; set; }
 
     [JsonPropertyName("SubjectTokenType")]
-    public string SubjectTokenType { get; set; }
+    public string? SubjectTokenType { get; set; }
 }
 
 public partial class TokenExchangeProvider : IAuthProvider
 {
     [JsonPropertyName("Id")]
-    public string Id { get; set; }
+    public string? Id { get; set; }
 
     [JsonPropertyName("Name")]
-    public string Name { get; set; }
+    public string? Name { get; set; }
 
     [JsonPropertyName("Type")]
     public AuthProviderType Type { get; set; } = AuthProviderType.TokenExchange;
 
     [JsonPropertyName("ProtocolSettings")]
-    public TokenExchangeProtocolSettings ProtocolSettings { get; set; }
+    public TokenExchangeProtocolSettings? ProtocolSettings { get; set; }
 
     [JsonPropertyName("UserAttributeMappingSettings")]
-    public UserAttributeMappingSettings UserAttributeMappingSettings { get; set; }
+    public UserAttributeMappingSettings? UserAttributeMappingSettings { get; set; }
 
     [JsonPropertyName("UserProvisioningSettings")]
-    public UserProvisioningSettings UserProvisioningSettings { get; set; }
+    public UserProvisioningSettings? UserProvisioningSettings { get; set; }
 
     [JsonPropertyName("ClaimTransformationSettings")]
-    public ClaimTransformationSettings ClaimTransformationSettings { get; set; }
+    public ClaimTransformationSettings? ClaimTransformationSettings { get; set; }
 }

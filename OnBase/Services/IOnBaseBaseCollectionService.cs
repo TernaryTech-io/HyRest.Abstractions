@@ -6,8 +6,8 @@ namespace HyRest;
 /// <summary>
 /// Base Rest Service abstract for Collections, like DocumentTypes, Keyword Types, etc
 /// </summary>
-/// <typeparam name="IHylandRestAPI"></typeparam>
-/// <typeparam name="IOnBaseItemService"></typeparam>
+/// <typeparam name="TModule">The module the items belong to.</typeparam>
+/// <typeparam name="TItem">The item type.</typeparam>
 public abstract class OnBaseBaseCollectionService<TModule, TItem> : OnBaseRestService, IOnBaseBaseCollectionService, IReadOnlyCollection<TItem>
     where TModule : class, IOnBaseModule
     where TItem : class, IOnBaseBaseService

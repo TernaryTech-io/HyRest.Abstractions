@@ -99,8 +99,8 @@ public partial class ViewAttributeModel : OnBaseBase
 public enum AttributeTypeDataType
 {
 
-    [System.Runtime.Serialization.EnumMember(Value = @"LargeInt")]
-    LargeInt = 0,
+    [System.Runtime.Serialization.EnumMember(Value = @"LargeInteger")]
+    LargeInteger = 0,
 
     [System.Runtime.Serialization.EnumMember(Value = @"Currency")]
     Currency = 1,
@@ -114,8 +114,8 @@ public enum AttributeTypeDataType
     [System.Runtime.Serialization.EnumMember(Value = @"DateTime")]
     DateTime = 4,
 
-    [System.Runtime.Serialization.EnumMember(Value = @"Char")]
-    Char = 5,
+    [System.Runtime.Serialization.EnumMember(Value = @"Alphanumeric")]
+    Alphanumeric = 5,
 
     [System.Runtime.Serialization.EnumMember(Value = @"Text")]
     Text = 6,

@@ -90,13 +90,13 @@ public partial class KeywordTypeMaskSettings : HylandBase
     /// A value that specifies the mask string for a masked keyword type.
     /// </summary>
     [JsonPropertyName("maskString")]
-    public string MaskString { get; set; }
+    public string? MaskString { get; set; }
 
     /// <summary>
     /// The configured static characters for the keyword mask.
     /// </summary>
     [JsonPropertyName("staticCharacters")]
-    public string StaticCharacters { get; set; }
+    public string? StaticCharacters { get; set; }
 
     /// <summary>
     /// A value indicating whether the mask should be stored to the database or stripped.
