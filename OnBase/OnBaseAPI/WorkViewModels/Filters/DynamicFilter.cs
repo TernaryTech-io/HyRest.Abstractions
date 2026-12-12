@@ -35,7 +35,7 @@ public partial class DynamicFilterModelV2 : HylandBase
     /// The context for which to apply to any Constraints the Filter uses.
     /// </summary>
     [JsonPropertyName("baseObject")]
-    public ObjectModel? BaseObject { get; set; }
+    public ObjectResultKeyModel? BaseObject { get; set; }
 
     /// <summary>
     /// Id of the source Attribute to use for Related Object lookups, if blank or 0, this will use the default.
@@ -79,7 +79,7 @@ public partial class ExecuteFilterSettingsModelV2 : HylandBase
     /// The context for which to apply to any Constraints the Filter uses.
     /// </summary>
     [JsonPropertyName("baseObject")]
-    public ObjectModel? BaseObject { get; set; }
+    public ObjectResultKeyModel? BaseObject { get; set; }
 
     /// <summary>
     /// The collection of Constraints that will be used by the query to constrain object results. If using a macro, The baseObject will be used to resolve it if necessary.

@@ -160,5 +160,5 @@ public partial interface IOnBaseWorkViewAPI : IHylandRestAPI
     /// </exception>
     [Headers("Accept: application/json", "Content-Type: application/json")]
     [Post("/onbase/workview/classes/{classId}/objects")]
-    Task<ApiResponse<ObjectResultModel>> ObjectsPost(string classId, [Body] ObjectCreateModel body, [Header("Accept-Language")] string accept_Language = "en-US");
+    Task<ApiResponse<ObjectResultKeyModel>> ObjectsPost(string classId, [Body] ObjectCreateModel body, [Header("Accept-Language")] string accept_Language = "en-US");
 }

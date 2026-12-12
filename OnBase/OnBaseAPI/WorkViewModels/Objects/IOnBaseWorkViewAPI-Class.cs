@@ -158,5 +158,5 @@ public partial interface IOnBaseWorkViewAPI : IHylandRestAPI
     /// </exception>
     [Headers("Accept: application/json")]
     [Get("/onbase/workview/objects/{key}/view-data/{queryId}")]
-    Task<ObjectResultModel> ViewDataGet(string key, string queryId, [Header("Accept-Language")] string accept_Language = "en-US");
+    Task<ApiResponse<ObjectResultModel>> ViewDataGet(string key, string queryId, [Header("Accept-Language")] string accept_Language = "en-US");
 }

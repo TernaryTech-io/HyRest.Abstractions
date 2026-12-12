@@ -79,3 +79,15 @@ public interface IObjectBaseModel
 {
     AttributeValuesModel Values { get; set; }
 }
+
+/// <summary>
+/// Identifies an Object by its key: returned when an Object is created, and sent as the context of a query.
+/// </summary>
+public partial class ObjectResultKeyModel : HylandBase
+{
+    /// <summary>
+    /// Identifier for an Object.
+    /// </summary>
+    [JsonPropertyName("key")]
+    public string? Key { get; set; }
+}

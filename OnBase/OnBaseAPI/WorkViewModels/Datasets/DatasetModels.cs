@@ -65,3 +65,27 @@ public partial class DataSetValueModel : OnBaseBase
     [JsonPropertyName("backingValue")]
     public string? BackingValue { get; set; } 
 }
+
+/// <summary>
+/// Used to constrain a Filter backed Data Set.
+/// </summary>
+public partial class FilterDataSetModelV2 : HylandBase
+{
+    /// <summary>
+    /// Identifier for the Object the Data Set is evaluated for.
+    /// </summary>
+    [JsonPropertyName("key")]
+    public string? Key { get; set; }
+
+    /// <summary>
+    /// String used to constrain the results of a Filter Data Set query.
+    /// </summary>
+    [JsonPropertyName("searchTerm")]
+    public string? SearchTerm { get; set; }
+
+    /// <summary>
+    /// The maximum results to be returned by this query. OnBase defaults to 50.
+    /// </summary>
+    [JsonPropertyName("maxResults")]
+    public int? MaxResults { get; set; }
+}

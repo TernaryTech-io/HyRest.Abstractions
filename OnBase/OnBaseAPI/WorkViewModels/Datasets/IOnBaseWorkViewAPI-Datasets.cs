@@ -60,7 +60,7 @@ public partial interface IOnBaseWorkViewAPI : IHylandRestAPI
     /// </exception>
     [Headers("Accept: application/json")]
     [Get("/onbase/workview/datasets/{dataSetId}/values")]
-    Task<ApiResponse<DataSetValueCollectionModel>> Values(string dataSetId, [Query] string parentValue, [Header("Accept-Language")] string accept_Language = "en-US");
+    Task<ApiResponse<DataSetValueCollectionModel>> Values(string dataSetId, [Query] string? parentValue, [Header("Accept-Language")] string accept_Language = "en-US");
 
     /// <summary>Creates the query for the given Data Set model and returns the location of the query results.</summary>
     /// <param name="dataSetId">Id of a Data Set.</param>
@@ -98,7 +98,7 @@ public partial interface IOnBaseWorkViewAPI : IHylandRestAPI
     /// </exception>
     [Headers("Accept: application/json", "Content-Type: application/json")]
     [Post("/onbase/workview/datasets/{dataSetId}/filter-queries")]
-    Task<ApiResponse<PostQueryResponseModel>> FilterQueriesPost(string dataSetId, [Body] FilterDataSetModel body, [Header("Accept-Language")] string accept_Language, [Header("Hyland-Include-Item-Count")] bool? hyland_Include_Item_Count);
+    Task<ApiResponse<PostQueryResponseModel>> FilterQueriesPost(string dataSetId, [Body] FilterDataSetModelV2 body, [Header("Accept-Language")] string accept_Language, [Header("Hyland-Include-Item-Count")] bool? hyland_Include_Item_Count);
 
     /// <summary>Gets the Data Set values from the specified Data Set query.</summary>
     /// <param name="dataSetId">Id of a Data Set.</param>

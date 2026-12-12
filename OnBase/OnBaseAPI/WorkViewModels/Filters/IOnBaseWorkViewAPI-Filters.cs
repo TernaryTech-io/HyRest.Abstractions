@@ -73,6 +73,33 @@ public partial interface IOnBaseWorkViewAPI : IHylandRestAPI
     [Post("/onbase/workview/v2/object-queries")]
     Task<ApiResponse<PostQueryResponseModel>> ObjectQueriesPost2([Body] DynamicFilterModelV2 body, [Header("Accept-Language")] string accept_Language, [Header("Hyland-Include-Item-Count")] bool? hyland_Include_Item_Count);
 
+    /// <summary>Creates a query that runs a saved Filter, and returns the id to read its results from.</summary>
+    /// <remarks>The same endpoint as <see cref="ObjectQueriesPost2"/>, with the Filter execution body.</remarks>
+    /// <param name="body">The Filter to run, with its entry constraint values and context Object.</param>
+    /// <param name="accept_Language">The language of the results.</param>
+    /// <param name="hyland_Include_Item_Count">Asks OnBase to count the results.</param>
+    [Headers("Accept: application/json", "Content-Type: application/json")]
+    [Post("/onbase/workview/v2/object-queries")]
+    Task<ApiResponse<PostQueryResponseModel>> FilterQueriesPost2([Body] ExecuteFilterSettingsModelV2 body, [Header("Accept-Language")] string accept_Language, [Header("Hyland-Include-Item-Count")] bool? hyland_Include_Item_Count);
+
+    /// <summary>Creates a query for the values of a Data Set used by one of a Filter's entry constraints.</summary>
+    /// <param name="filterId">The Filter.</param>
+    /// <param name="dataSetId">The Data Set of the entry constraint.</param>
+    /// <param name="body">The search term, the other constraints and the context Object.</param>
+    /// <param name="accept_Language">The language of the results.</param>
+    /// <param name="hyland_Include_Item_Count">Asks OnBase to count the results.</param>
+    [Headers("Accept: application/json", "Content-Type: application/json")]
+    [Post("/onbase/workview/filters/{filterId}/datasets/{dataSetId}")]
+    Task<ApiResponse<PostQueryResponseModel>> FilterDataSetQueriesPost(string filterId, string dataSetId, [Body] FilterDataSetModel body, [Header("Accept-Language")] string accept_Language, [Header("Hyland-Include-Item-Count")] bool? hyland_Include_Item_Count);
+
+    /// <summary>Reads the results of a query created by <see cref="FilterDataSetQueriesPost"/>.</summary>
+    /// <param name="queryId">The query id OnBase returned.</param>
+    /// <param name="accept_Language">The language of the results.</param>
+    /// <param name="hyland_Include_Item_Count">Asks OnBase to count the results.</param>
+    [Headers("Accept: application/json")]
+    [Get("/onbase/workview/filters-datasets/{queryId}")]
+    Task<ApiResponse<DataSetValueCollectionModel>> FilterDataSetQueriesGet(string queryId, [Header("Accept-Language")] string accept_Language, [Header("Hyland-Include-Item-Count")] bool? hyland_Include_Item_Count);
+
     /// <summary>Gets the results for the query specified.</summary>
     /// <param name="accept_Language">
     /// The  ;a href="https://tools.ietf.org/html/rfc7231#section-5.3.5"&gt;Accept-Language ;/a&gt;

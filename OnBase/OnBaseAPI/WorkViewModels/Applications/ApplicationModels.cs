@@ -34,4 +34,10 @@ public partial class ApplicationModel : OnBaseItemType
     [JsonPropertyName("defaultFilterId")]
     public string? DefaultFilterId { get; set; }
 
+    /// <summary>
+    /// Identifier of the default Calendar for this Application.
+    /// </summary>
+    [JsonPropertyName("defaultCalendarId")]
+    public string? DefaultCalendarId { get; set; }
+
 }
