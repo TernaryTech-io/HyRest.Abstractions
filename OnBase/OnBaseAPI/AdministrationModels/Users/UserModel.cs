@@ -130,14 +130,14 @@ public partial class UserGroupUserAssignmentModel : HylandBase
     /// </summary>
     [JsonPropertyName("userGroupId")]
     [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-    public string UserGroupId { get; set; }
+    public string? UserGroupId { get; set; }
 
     /// <summary>
     /// Id of the user.
     /// </summary>
     [JsonPropertyName("userId")]
     [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-    public string UserId { get; set; }
+    public string? UserId { get; set; }
 }
 
 public partial class UsersUserGroupsModel : HylandBase
@@ -166,7 +166,7 @@ public partial class UserPasswordModel : HylandBase
     /// The password for the user.
     /// </summary>
     [JsonPropertyName("password")]
-    public string Password { get; set; }
+    public string? Password { get; set; }
 
     /// <summary>
     /// Force the user to update their password the next time they login.

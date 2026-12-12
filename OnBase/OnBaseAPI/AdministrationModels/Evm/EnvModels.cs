@@ -12,7 +12,7 @@ public partial class ValueSetModel : OnBaseItem
     /// </summary>
     [JsonPropertyName("name")]
     [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-    public string? Name { get; set; }
+    public override string? Name { get; set; }
 
     /// <summary>
     /// The value of the system setting.

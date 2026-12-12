@@ -11,37 +11,37 @@ public partial class DynamicFilterModelV2 : HylandBase
     /// Id of a Class.
     /// </summary>
     [JsonPropertyName("classId")]
-    public string ClassId { get; set; }
+    public string? ClassId { get; set; }
 
     /// <summary>
     /// The collection of Constraints that will be used by the query to constrain object results. If using a macro, The baseObject will be used to resolve it if necessary.
     /// </summary>
     [JsonPropertyName("constraints")]
-    public ICollection<ConstraintModelV2> Constraints { get; set; }
+    public ICollection<ConstraintModelV2>? Constraints { get; set; }
 
     /// <summary>
     /// The result columns that will be returned from query execution.
     /// </summary>
     [JsonPropertyName("columns")]
-    public ICollection<ColumnModel> Columns { get; set; }
+    public ICollection<ColumnModel>? Columns { get; set; }
 
     /// <summary>
     /// The Attributes by which to sort the data.
     /// </summary>
     [JsonPropertyName("sorts")]
-    public ICollection<SortModel> Sorts { get; set; }
+    public ICollection<SortModel>? Sorts { get; set; }
 
     /// <summary>
     /// The context for which to apply to any Constraints the Filter uses.
     /// </summary>
     [JsonPropertyName("baseObject")]
-    public ObjectModel BaseObject { get; set; }
+    public ObjectModel? BaseObject { get; set; }
 
     /// <summary>
     /// Id of the source Attribute to use for Related Object lookups, if blank or 0, this will use the default.
     /// </summary>
     [JsonPropertyName("sourceAttribute")]
-    public string SourceAttribute { get; set; }
+    public string? SourceAttribute { get; set; }
 
     /// <summary>
     /// The maximum results to be returned by this query.
@@ -73,19 +73,19 @@ public partial class ExecuteFilterSettingsModelV2 : HylandBase
     /// </summary>
     [JsonPropertyName("filterId")]
     [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-    public string FilterId { get; set; }
+    public string? FilterId { get; set; }
 
     /// <summary>
     /// The context for which to apply to any Constraints the Filter uses.
     /// </summary>
     [JsonPropertyName("baseObject")]
-    public ObjectModel BaseObject { get; set; }
+    public ObjectModel? BaseObject { get; set; }
 
     /// <summary>
     /// The collection of Constraints that will be used by the query to constrain object results. If using a macro, The baseObject will be used to resolve it if necessary.
     /// </summary>
     [JsonPropertyName("constraints")]
-    public ICollection<ConstraintModelV2> Constraints { get; set; }
+    public ICollection<ConstraintModelV2>? Constraints { get; set; }
 
     /// <summary>
     /// The maximum results to be returned by this query. If the filter has a Maximum Results value configured, its value will take precedence over the value in the request.
@@ -111,14 +111,14 @@ public partial class ConstraintModelV2 : HylandBase
     /// </summary>
     [JsonPropertyName("dataAddress")]
     [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-    public string DataAddress { get; set; }
+    public string? DataAddress { get; set; }
 
     /// <summary>
     /// Value of the Constraint. Macros that are supported in Filter Constraints may be used.
     /// </summary>
     [JsonPropertyName("value")]
     [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-    public string Value { get; set; }
+    public string? Value { get; set; }
 
     [JsonPropertyName("operator")]
     [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]

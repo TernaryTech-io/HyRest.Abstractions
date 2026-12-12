@@ -16,7 +16,7 @@ public partial class KeywordCollectionModel : OnBaseBase
     /// An array of T items.
     /// </summary>
     [JsonPropertyName("items")]
-    public new ICollection<KeywordGroupModel> Items { get; set; } = [];
+    public ICollection<KeywordGroupModel> Items { get; set; } = [];
 }
 
 /// <summary>
@@ -30,7 +30,7 @@ public partial class KeywordGroupModel : OnBaseItem
     /// <br/>group.
     /// </summary>
     [JsonPropertyName("typeGroupId")]
-    public override string? Id { get; set; } //changed to override
+    public override string Id { get; set; } = null!; //changed to override
     //public override string Id { get => base.Id; set => base.Id = value; }
 
     /// <summary>

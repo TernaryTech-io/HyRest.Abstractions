@@ -23,7 +23,7 @@ public partial class SecurityKeywordBaseModel : HylandBase
     /// The keyword of this security keyword
     /// </summary>
     [JsonPropertyName("keyword")]
-    public KeywordModel Keyword { get; set; }
+    public KeywordModel? Keyword { get; set; }
 
     /// <summary>
     /// The Security Keyword Operator, defined as either Equal or NotEqual
@@ -45,7 +45,7 @@ public partial class UserSecurityKeywordModel : SecurityKeywordBaseModel
     /// The unique identifier for the user.
     /// </summary>
     [JsonPropertyName("userId")]
-    public string UserId { get; set; }
+    public string? UserId { get; set; }
 }
 
 
@@ -55,7 +55,7 @@ public partial class UserGroupSecurityKeywordModel : SecurityKeywordBaseModel
     /// The unique identifier for the user group.
     /// </summary>
     [JsonPropertyName("userGroupId")]
-    public string UserGroupId { get; set; }
+    public string? UserGroupId { get; set; }
 }
 
 /// <summary>
@@ -68,7 +68,7 @@ public partial class UserSecurityKeywordCollection : HylandBase
     /// An array of security keywords
     /// </summary>
     [JsonPropertyName("items")]
-    public ICollection<UserSecurityKeywordModel> Items { get; set; }
+    public ICollection<UserSecurityKeywordModel>? Items { get; set; }
 }
 
 /// <summary>
@@ -82,5 +82,5 @@ public partial class UserGroupSecurityKeywordCollection : HylandBase
     /// An array of security keywords
     /// </summary>
     [JsonPropertyName("items")]
-    public ICollection<UserGroupSecurityKeywordModel> Items { get; set; }
+    public ICollection<UserGroupSecurityKeywordModel>? Items { get; set; }
 }

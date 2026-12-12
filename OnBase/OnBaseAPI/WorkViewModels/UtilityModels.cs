@@ -9,9 +9,9 @@ public partial class SettingModel
 {
 
     [JsonPropertyName("setting")]
-    public string Setting { get; set; }
+    public string? Setting { get; set; }
 
-    private IDictionary<string, object> _additionalProperties;
+    private IDictionary<string, object>? _additionalProperties;
 
     [JsonExtensionData]
     public IDictionary<string, object> AdditionalProperties
@@ -33,27 +33,27 @@ public partial class ValidationItemDetailModel
     /// Data address of the attibute being set.
     /// </summary>
     [JsonPropertyName("dataAddress")]
-    public string DataAddress { get; set; }
+    public string? DataAddress { get; set; }
 
     /// <summary>
     /// System name of the attibute being set.
     /// </summary>
     [JsonPropertyName("attributeName")]
-    public string AttributeName { get; set; }
+    public string? AttributeName { get; set; }
 
     /// <summary>
     /// The bad value requested to be set for the Attribute.
     /// </summary>
     [JsonPropertyName("value")]
-    public string Value { get; set; }
+    public string? Value { get; set; }
 
     /// <summary>
     /// Text describing the detail of the error
     /// </summary>
     [JsonPropertyName("problemDescription")]
-    public string ProblemDescription { get; set; }
+    public string? ProblemDescription { get; set; }
 
-    private IDictionary<string, object> _additionalProperties;
+    private IDictionary<string, object>? _additionalProperties;
 
     [JsonExtensionData]
     public IDictionary<string, object> AdditionalProperties
@@ -81,6 +81,6 @@ public partial class ValidationProblemModel : ProblemModel
     /// An array of any dataType validation failures.
     /// </summary>
     [JsonPropertyName("validationDetail")]
-    public ICollection<ValidationItemDetailModel> ValidationDetail { get; set; }
+    public ICollection<ValidationItemDetailModel>? ValidationDetail { get; set; }
 
 }

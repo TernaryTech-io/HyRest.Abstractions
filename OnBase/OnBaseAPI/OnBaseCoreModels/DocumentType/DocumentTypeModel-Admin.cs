@@ -151,7 +151,7 @@ public partial class DocumentTypeModel : OnBaseItemType
     /// Query Restriction Options.
     /// </summary>
     [JsonPropertyName("queryRestrictions")]
-    public QueryRestrictions QueryRestrictions { get; set; }
+    public QueryRestrictions? QueryRestrictions { get; set; }
 
 }
 
@@ -204,21 +204,21 @@ public partial class DocumentTypeKeywordTypeAssignment : OnBaseBase
     /// </summary>
     [JsonPropertyName("keywordTypeId")]
     [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-    public string KeywordTypeId { get; set; }
+    public string? KeywordTypeId { get; set; }
 
     /// <summary>
     /// Id of the document type.  Must match the Id in the route.
     /// </summary>
     [JsonPropertyName("documentTypeId")]
     [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-    public string DocumentTypeId { get; set; }
+    public string? DocumentTypeId { get; set; }
 
     /// <summary>
     /// Id of the keyword type group this keyword is in.
     /// <br/>0 if not in a group.
     /// </summary>
     [JsonPropertyName("keywordTypeGroupId")]
-    public string KeywordTypeGroupId { get; set; }
+    public string? KeywordTypeGroupId { get; set; }
 
     /// <summary>
     /// Indicates a value is required for indexing new documents.
@@ -243,7 +243,7 @@ public partial class DocumentTypeKeywordTypeAssignment : OnBaseBase
     /// Default value for the keyword.
     /// </summary>
     [JsonPropertyName("defaultKeywordValue")]
-    public string DefaultKeywordValue { get; set; }
+    public string? DefaultKeywordValue { get; set; }
 
     /// <summary>
     /// Indicates the keyword is used to determine the uniqueness of new documents.
@@ -307,12 +307,12 @@ public partial class UserGroupDocumentTypeAssignment : OnBaseBase
     /// </summary>
     [JsonPropertyName("userGroupId")]
     [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-    public string UserGroupId { get; set; }
+    public string? UserGroupId { get; set; }
 
     /// <summary>
     /// Id of the document type.
     /// </summary>
     [JsonPropertyName("documentTypeId")]
     [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-    public string DocumentTypeId { get; set; }
+    public string? DocumentTypeId { get; set; }
 }

@@ -23,7 +23,7 @@ public partial class DocumentTypeGroupModel : OnBaseItemType
     /// Used for connecting to an external source.
     /// </summary>
     [JsonPropertyName("connectionInfo")]
-    public ConnectionInfoSettings ConnectionInfo { get; set; }
+    public ConnectionInfoSettings? ConnectionInfo { get; set; }
 }
 
 
@@ -34,7 +34,7 @@ public partial class DocumentTypeGroupPOST : DocumentTypeGroupModel
     /// Indicates initial user groups for this Document Type Group to be added to
     /// </summary>
     [JsonPropertyName("userGroupIds")]
-    public ICollection<int> UserGroupIds { get; set; }
+    public ICollection<int>? UserGroupIds { get; set; }
 }
 
 /// <summary>
@@ -56,12 +56,12 @@ public partial class UserGroupDocumentTypeGroupAssignment : OnBaseBase
     /// </summary>
     [JsonPropertyName("userGroupId")]
     [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-    public string UserGroupId { get; set; }
+    public string? UserGroupId { get; set; }
 
     /// <summary>
     /// Id of the document type group.
     /// </summary>
     [JsonPropertyName("documentTypeGroupId")]
     [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-    public string DocumentTypeGroupId { get; set; }
+    public string? DocumentTypeGroupId { get; set; }
 }

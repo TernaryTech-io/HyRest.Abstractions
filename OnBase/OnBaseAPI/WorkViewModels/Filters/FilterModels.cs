@@ -55,7 +55,7 @@ public partial class ColumnModel : HylandBase
     /// Path to the Attribute representing the desired column.
     /// </summary>
     [JsonPropertyName("dataAddress")]
-    public string DataAddress { get; set; }
+    public string? DataAddress { get; set; }
 }
 
 public partial class EntryConstraintModel : HylandBase
@@ -137,7 +137,7 @@ public partial class SortModel : HylandBase
     /// Path to the Attribute used in the sort.
     /// </summary>
     [JsonPropertyName("dataAddress")]
-    public string DataAddress { get; set; }
+    public string? DataAddress { get; set; }
 
     [JsonPropertyName("sortOrder")]
     [JsonConverter(typeof(JsonStringEnumConverter))]

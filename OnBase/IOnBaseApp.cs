@@ -20,11 +20,11 @@ public abstract class OnBaseAppBase : IOnBaseApp
     IHylandClientFactory IHyRestApp.ClientFactory => _clientFactory;
     public virtual ILogger<IOnBaseApp> Logger => _logger;
     ILogger IHyRestApp.Logger => _logger;
-    public virtual IOnBaseSession Session { get; protected set; }
-    public virtual IOnBaseCore Core { get; protected set; }
-    public virtual IOnBaseWorkView WorkView { get; protected set; }
-    public virtual IOnBaseWorkflow Workflow { get; protected set; }
-    public virtual IOnBaseAdministration Administration { get; protected set; }
+    public virtual IOnBaseSession Session { get; protected set; } = null!;
+    public virtual IOnBaseCore Core { get; protected set; } = null!;
+    public virtual IOnBaseWorkView WorkView { get; protected set; } = null!;
+    public virtual IOnBaseWorkflow Workflow { get; protected set; } = null!;
+    public virtual IOnBaseAdministration Administration { get; protected set; } = null!;
     public abstract bool IsConnected { get; }
 }
 

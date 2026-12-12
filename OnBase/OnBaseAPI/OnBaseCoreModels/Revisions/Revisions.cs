@@ -16,11 +16,11 @@ public partial class RevisionCollectionModel : OnBaseItemCollection<RevisionMode
 public partial class RevisionModel : OnBaseItem
 {
     [JsonPropertyName("revisionId")]
-    public override string Id { get; set; }
+    public override string Id { get; set; } = null!;
     [JsonIgnore]
-    public override string Name { get => string.Empty; set => base.Name = string.Empty; }
+    public override string? Name { get => string.Empty; set { } }
     [JsonIgnore]
-    public override string SystemName { get => string.Empty; set => base.Name = string.Empty; }
+    public override string? SystemName { get => string.Empty; set { } }
     /// <summary>
     /// The revision number for display purposes and provide ordering of revisions.
     /// </summary>

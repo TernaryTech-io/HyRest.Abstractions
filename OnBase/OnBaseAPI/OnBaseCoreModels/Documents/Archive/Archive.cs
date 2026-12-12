@@ -12,7 +12,7 @@ public partial class UploadPostRequestModel : HylandBase
     /// </summary>
     [JsonPropertyName("fileExtension")]
     [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-    public string FileExtension { get; set; }
+    public string? FileExtension { get; set; }
 
     /// <summary>
     /// Size of the file in bytes. Recommended maximum size of a file is 4GB, but the maximum size is only limited by the programming language being used and the host's file system.
@@ -29,7 +29,7 @@ public partial class UploadsPostResponseModel : HylandBase
     /// Unique reference for the uploaded file
     /// </summary>
     [JsonPropertyName("id")]
-    public string Id { get; set; }
+    public string? Id { get; set; }
 
     /// <summary>
     /// Size in bytes of the file parts that will be uploaded. All file parts except the last one must be of size filePartSize. Last part will be either less than or equal to filePartSize.
@@ -92,13 +92,13 @@ public partial class DocumentArchivePropertiesModel : HylandBase
     /// </summary>
     [JsonPropertyName("documentTypeId")]
     [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-    public string DocumentTypeId { get; set; }
+    public string? DocumentTypeId { get; set; }
 
     /// <summary>
     /// Id of the file Type for the document.
     /// </summary>
     [JsonPropertyName("fileTypeId")]
-    public string FileTypeId { get; set; }
+    public string? FileTypeId { get; set; }
 
     /// <summary>
     /// Boolean indicating if the document should be stored as a new document.
@@ -112,7 +112,7 @@ public partial class DocumentArchivePropertiesModel : HylandBase
     /// Comments if the document type is Revisable/Renditionable.
     /// </summary>
     [JsonPropertyName("comment")]
-    public string Comment { get; set; }
+    public string? Comment { get; set; }
 
     /// <summary>
     /// Document's date
@@ -132,7 +132,7 @@ public partial class DocumentArchivePropertiesModel : HylandBase
     /// An array of keywords grouped by the keyword group they belong to.
     /// </summary>
     [JsonPropertyName("keywordCollection")]
-    public KeywordCollectionModel KeywordCollection { get; set; }
+    public KeywordCollectionModel? KeywordCollection { get; set; }
 }
 
 /// <summary>
@@ -146,25 +146,25 @@ public partial class RevisionArchivePropertiesModel : DiscriminatorObject
     /// Comment for the revision
     /// </summary>
     [JsonPropertyName("comment")]
-    public string Comment { get; set; }
+    public string? Comment { get; set; }
 
     /// <summary>
     /// Id of the File Type for the document. If File Type Id is not provided, Document Type's default File Type will be used.
     /// </summary>
     [JsonPropertyName("fileTypeId")]
-    public string FileTypeId { get; set; }
+    public string? FileTypeId { get; set; }
 
     /// <summary>
     /// List of references to uploaded files. The order of uploaded file references will be used for the document page order.
     /// </summary>
     [JsonPropertyName("uploads")]
-    public ICollection<UploadModel> Uploads { get; set; }
+    public ICollection<UploadModel>? Uploads { get; set; }
 
     /// <summary>
     /// An array of keywords grouped by the keyword group they belong to.
     /// </summary>
     [JsonPropertyName("keywordCollection")]
-    public KeywordCollectionModel KeywordCollection { get; set; }
+    public KeywordCollectionModel? KeywordCollection { get; set; }
 
 }
 
@@ -179,13 +179,13 @@ public partial class RenditionArchivePropertiesModel : DiscriminatorObject
     /// Comment for the rendition
     /// </summary>
     [JsonPropertyName("comment")]
-    public string Comment { get; set; }
+    public string? Comment { get; set; }
 
     /// <summary>
     /// Id of the File Type for the document. If a File Type Id is not provided, then the Document Type's default File Type ID will be used. If the revision already contains the File Type Id then 400 Bad Request will be returned.
     /// </summary>
     [JsonPropertyName("fileTypeId")]
-    public string FileTypeId { get; set; }
+    public string? FileTypeId { get; set; }
 
     /// <summary>
     /// List of references to uploaded files. The order of uploaded file references will be used for the document page order.
@@ -198,7 +198,7 @@ public partial class RenditionArchivePropertiesModel : DiscriminatorObject
     /// An array of keywords grouped by the keyword group they belong to.
     /// </summary>
     [JsonPropertyName("keywordCollection")]
-    public KeywordCollectionModel KeywordCollection { get; set; }
+    public KeywordCollectionModel? KeywordCollection { get; set; }
 
 }
 
@@ -213,7 +213,7 @@ public class ReindexPutResponseModel : HylandBase
 public class ReindexResponseItemsModel
 {
     [JsonPropertyName("id")]
-    public string Id { get; set; }
+    public string? Id { get; set; }
     [JsonPropertyName("canAddAsRevision")]
     public bool CanAddAsRevision { get; set; }
     [JsonPropertyName("canAddAsRendition")]

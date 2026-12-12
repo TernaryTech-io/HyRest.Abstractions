@@ -33,9 +33,9 @@ public static class ApiCall
         var response = await call().WaitAsync(token).ConfigureAwait(false);
         if (!Accept(response, logger, stopwatch, typeof(TOut).Name))
             return null;
-        if (response.Content is HylandBase model)
+        if (response.Content is HylandBase model && response.Headers is { } headers)
         {
-            foreach (var header in response.Headers)
+            foreach (var header in headers)
                 model.AdditionalProperties[header.Key] = header.Value;
         }
         return response.Content;

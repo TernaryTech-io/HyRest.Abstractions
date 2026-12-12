@@ -12,5 +12,5 @@ public partial class PostQueryResponseModel : HylandBase
     /// Id of the query.
     /// </summary>
     [JsonPropertyName("queryId")]
-    public string QueryId { get; set; }
+    public string? QueryId { get; set; }
 }

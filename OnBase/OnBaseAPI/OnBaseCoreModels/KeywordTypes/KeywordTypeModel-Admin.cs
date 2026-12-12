@@ -65,19 +65,19 @@ public partial class KeywordTypeModel : OnBaseItemType
     /// Advanced Keyword Type Options
     /// </summary>
     [JsonPropertyName("advanced")]
-    public Advanced Advanced { get; set; }
+    public Advanced? Advanced { get; set; }
 
     /// <summary>
     /// Keyword Type Classification Options
     /// </summary>
     [JsonPropertyName("classification")]
-    public Classification Classification { get; set; }
+    public Classification? Classification { get; set; }
 
     /// <summary>
     /// Keyword Type Display Options
     /// </summary>
     [JsonPropertyName("display")]
-    public Display Display { get; set; }
+    public Display? Display { get; set; }
 }
 
 public partial class Advanced : HylandBase

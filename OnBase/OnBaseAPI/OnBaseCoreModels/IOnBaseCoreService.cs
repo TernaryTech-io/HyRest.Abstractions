@@ -30,6 +30,7 @@ public interface IOnBaseCoreService : IOnBaseService
     Task CreateDocumentLock(string id, LockType type, CancellationToken token = default);
     Task DeleteDocumentLock(string id, LockType type, CancellationToken token = default);
     Task DeleteDocument(string id, CancellationToken token = default);
+    Task<ReindexPutResponseModel?> ReindexDocument(string id, DocumentReindexPropertiesModel properties, CancellationToken token = default);
     Task PatchDocumentDate(string id, DocumentPatchRequestModel documentDate, CancellationToken token = default);
     Task PutKeywordsForDocument(string id, KeywordCollectionModel keyColl, CancellationToken token = default);
     Task<KeywordCollectionModel?> GetKeywordsForDocument(string id, bool? unmask = false, CancellationToken token = default);
@@ -50,7 +51,7 @@ public interface IOnBaseCoreService : IOnBaseService
     Task<DocumentTypeCollectionModel?> GetDocumentTypesForDocumentTypeGroup(string id, CancellationToken token = default);
     Task<FileTypeCollectionModel?> GetFileTypes(CancellationToken token = default);
     Task<FileTypeModel?> GetFileType(string identifier, CancellationToken token = default);
-    Task<FileTypeModel> GetBestGuessFileType(string extension, CancellationToken token);
+    Task<FileTypeModel?> GetBestGuessFileType(string extension, CancellationToken token);
     Task<KeywordTypeGroupCollectionModel?> GetKeywordTypeGroups(CancellationToken token = default);
     Task<KeywordTypeGroupModel?> GetKeywordTypeGroup(string identifier, CancellationToken token = default);
     Task<KeywordTypeCollectionModel?> GetKeywordTypesForKeywordTypeGroup(string id, CancellationToken token = default);

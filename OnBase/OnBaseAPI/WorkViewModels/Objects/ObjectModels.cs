@@ -20,7 +20,7 @@ public partial class AbbreviatedObjectModel : ObjectModel
 {  
 
     [JsonPropertyName("modifiedValues")]
-    public override AttributeValuesModel Values { get; set; } 
+    public override AttributeValuesModel Values { get; set; } = new();
 }
 
 /// <summary>
@@ -59,10 +59,10 @@ public partial class ObjectModel : ObjectBaseModel
     /// Identifier for an Object.
     /// </summary>
     [JsonPropertyName("key")]
-    public string Key { get; set; }
+    public string? Key { get; set; }
 
     [JsonPropertyName("values")]
-    public override  AttributeValuesModel Values { get; set; }
+    public override AttributeValuesModel Values { get; set; } = new();
 }
 
 /// <summary>

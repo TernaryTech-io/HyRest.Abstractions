@@ -9,10 +9,10 @@ namespace HyRest;
 public abstract class OnBaseItemType : HylandBase, IOnBaseItemType
 {
     /// <summary>
-    /// The unique identifier of the object.
+    /// The unique identifier of the object. Every item OnBase returns has one; it is unset only on a model being built for a request.
     /// </summary>
     [JsonPropertyName("id")]
-    public virtual string? Id { get; set; }
+    public virtual string Id { get; set; } = null!;
     /// <summary>
     /// The localized name of the object
     /// </summary>

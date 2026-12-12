@@ -11,7 +11,7 @@ public partial class DataSetModel : HylandBase
     /// Identifier for the data set.
     /// </summary>
     [JsonPropertyName("dataSetId")]
-    public string DataSetId { get; set; }
+    public string? DataSetId { get; set; }
 
     [JsonPropertyName("dataSetType")]
     public DataSetType DataSetType { get; set; }
@@ -20,13 +20,13 @@ public partial class DataSetModel : HylandBase
     /// If this Data Set is a normal Data Set, and this Data Set has a parent Data Set, then this will be the identifier for that Data Set that is the parent.
     /// </summary>
     [JsonPropertyName("parentDataSetId")]
-    public string ParentDataSetId { get; set; }
+    public string? ParentDataSetId { get; set; }
 
     /// <summary>
     /// If the Data Set is a Filter-backed Data Set, then this value will be the identifier for the Filter that is to be used.
     /// </summary>
     [JsonPropertyName("filterId")]
-    public string FilterId { get; set; }
+    public string? FilterId { get; set; }
 }
 
 /// <summary>
@@ -57,11 +57,11 @@ public partial class DataSetValueModel : OnBaseBase
     /// Localized value that is displayed in the client.
     /// </summary>
     [JsonPropertyName("displayValue")]
-    public string DisplayValue { get; set; }
+    public string? DisplayValue { get; set; }
 
     /// <summary>
     /// Database value for the option.
     /// </summary>
     [JsonPropertyName("backingValue")]
-    public string BackingValue { get; set; } 
+    public string? BackingValue { get; set; } 
 }

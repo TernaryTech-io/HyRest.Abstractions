@@ -55,16 +55,16 @@ public partial class InsightDiscoveryCollection
     /// </summary>
     [JsonPropertyName("id")]
     [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-    public string Id { get; set; }
+    public string? Id { get; set; }
 
     /// <summary>
     /// The name of the Insight Collection to relate to documents types
     /// </summary>
     [JsonPropertyName("name")]
     [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-    public string Name { get; set; }
+    public string? Name { get; set; }
 
-    private IDictionary<string, object> _additionalProperties;
+    private IDictionary<string, object>? _additionalProperties;
 
     [JsonExtensionData]
     public IDictionary<string, object> AdditionalProperties
@@ -85,9 +85,9 @@ public partial class InsightDiscoveryCollectionCollection
     /// An array of Insight Discovery collection.
     /// </summary>
     [JsonPropertyName("items")]
-    public ICollection<InsightDiscoveryCollection> Items { get; set; }
+    public ICollection<InsightDiscoveryCollection>? Items { get; set; }
 
-    private IDictionary<string, object> _additionalProperties;
+    private IDictionary<string, object>? _additionalProperties;
 
     [JsonExtensionData]
     public IDictionary<string, object> AdditionalProperties
@@ -110,22 +110,22 @@ public partial class InsightCollectionDocumentTypeAssignment
     /// </summary>
     [JsonPropertyName("insightCollectionId")]
     [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-    public string InsightCollectionId { get; set; }
+    public string? InsightCollectionId { get; set; }
 
     /// <summary>
     /// Id of the document type.
     /// </summary>
     [JsonPropertyName("documentTypeId")]
     [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-    public string DocumentTypeId { get; set; }
+    public string? DocumentTypeId { get; set; }
 
     /// <summary>
     /// Document creation date.
     /// </summary>
     [JsonPropertyName("beginDate")]
-    public string BeginDate { get; set; }
+    public string? BeginDate { get; set; }
 
-    private IDictionary<string, object> _additionalProperties;
+    private IDictionary<string, object>? _additionalProperties;
 
     [JsonExtensionData]
     public IDictionary<string, object> AdditionalProperties
@@ -147,9 +147,9 @@ public partial class InsightCollectionDocumentTypeAssignmentCollection
     /// An array of insight collection, document type assignments.
     /// </summary>
     [JsonPropertyName("items")]
-    public ICollection<InsightCollectionDocumentTypeAssignment> Items { get; set; }
+    public ICollection<InsightCollectionDocumentTypeAssignment>? Items { get; set; }
 
-    private IDictionary<string, object> _additionalProperties;
+    private IDictionary<string, object>? _additionalProperties;
 
     [JsonExtensionData]
     public IDictionary<string, object> AdditionalProperties
@@ -172,23 +172,23 @@ public partial class InsightCollectionKeywordTypeAssignment
     /// </summary>
     [JsonPropertyName("insightCollectionId")]
     [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-    public string InsightCollectionId { get; set; }
+    public string? InsightCollectionId { get; set; }
 
     /// <summary>
     /// Id of the item type.
     /// </summary>
     [JsonPropertyName("documentTypeId")]
     [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-    public string DocumentTypeId { get; set; }
+    public string? DocumentTypeId { get; set; }
 
     /// <summary>
     /// Id of the keyword type.
     /// </summary>
     [JsonPropertyName("keywordTypeId")]
     [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-    public string KeywordTypeId { get; set; }
+    public string? KeywordTypeId { get; set; }
 
-    private IDictionary<string, object> _additionalProperties;
+    private IDictionary<string, object>? _additionalProperties;
 
     [JsonExtensionData]
     public IDictionary<string, object> AdditionalProperties
@@ -210,9 +210,9 @@ public partial class InsightCollectionKeywordTypeAssignmentCollection
     /// An array of insight collection, keyword type assignments.
     /// </summary>
     [JsonPropertyName("items")]
-    public ICollection<InsightCollectionKeywordTypeAssignment> Items { get; set; }
+    public ICollection<InsightCollectionKeywordTypeAssignment>? Items { get; set; }
 
-    private IDictionary<string, object> _additionalProperties;
+    private IDictionary<string, object>? _additionalProperties;
 
     [JsonExtensionData]
     public IDictionary<string, object> AdditionalProperties
@@ -235,23 +235,23 @@ public partial class InsightCollectionFileTypesAssignment
     /// </summary>
     [JsonPropertyName("insightCollectionId")]
     [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-    public string InsightCollectionId { get; set; }
+    public string? InsightCollectionId { get; set; }
 
     /// <summary>
     /// Id of the item type.
     /// </summary>
     [JsonPropertyName("documentTypeId")]
     [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-    public string DocumentTypeId { get; set; }
+    public string? DocumentTypeId { get; set; }
 
     /// <summary>
     /// Id of the file type.
     /// </summary>
     [JsonPropertyName("fileTypeId")]
     [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-    public string FileTypeId { get; set; }
+    public string? FileTypeId { get; set; }
 
-    private IDictionary<string, object> _additionalProperties;
+    private IDictionary<string, object>? _additionalProperties;
 
     [JsonExtensionData]
     public IDictionary<string, object> AdditionalProperties
@@ -272,9 +272,9 @@ public partial class InsightCollectionFileTypesAssignmentCollection
     /// An array of insight collection, file type assignments.
     /// </summary>
     [JsonPropertyName("items")]
-    public ICollection<InsightCollectionFileTypesAssignment> Items { get; set; }
+    public ICollection<InsightCollectionFileTypesAssignment>? Items { get; set; }
 
-    private IDictionary<string, object> _additionalProperties;
+    private IDictionary<string, object>? _additionalProperties;
 
     [JsonExtensionData]
     public IDictionary<string, object> AdditionalProperties

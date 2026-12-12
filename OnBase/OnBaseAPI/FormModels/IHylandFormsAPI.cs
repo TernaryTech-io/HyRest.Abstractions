@@ -219,9 +219,9 @@ namespace HyRest.API
         /// A collection of E-Form templates.
         /// </summary>
         [JsonPropertyName("items")]
-        public ICollection<EFormTemplate> Items { get; set; }
+        public ICollection<EFormTemplate>? Items { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -243,7 +243,7 @@ namespace HyRest.API
         /// The localized name of the E-Form template.
         /// </summary>
         [JsonPropertyName("name")]
-        public string Name { get; set; }
+        public string? Name { get; set; }
 
         /// <summary>
         /// The untranslated system name of the E-Form template.
@@ -252,15 +252,15 @@ namespace HyRest.API
         /// <br/>header.
         /// </summary>
         [JsonPropertyName("systemName")]
-        public string SystemName { get; set; }
+        public string? SystemName { get; set; }
 
         /// <summary>
         /// The unique identifier of the document type for the E-Form template.
         /// </summary>
         [JsonPropertyName("documentTypeId")]
-        public string DocumentTypeId { get; set; }
+        public string? DocumentTypeId { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -279,15 +279,15 @@ namespace HyRest.API
         /// The unique id for the E-Form Revision.
         /// </summary>
         [JsonPropertyName("revisionId")]
-        public string RevisionId { get; set; }
+        public string? RevisionId { get; set; }
 
         /// <summary>
         /// The list of fields for the E-Form.
         /// </summary>
         [JsonPropertyName("fields")]
-        public ICollection<EFormField> Fields { get; set; }
+        public ICollection<EFormField>? Fields { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -306,15 +306,15 @@ namespace HyRest.API
         /// The name of the field.
         /// </summary>
         [JsonPropertyName("name")]
-        public string Name { get; set; }
+        public string? Name { get; set; }
 
         /// <summary>
         /// The value of the field.
         /// </summary>
         [JsonPropertyName("value")]
-        public string Value { get; set; }
+        public string? Value { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -336,9 +336,9 @@ namespace HyRest.API
         /// A collection of Unity Form templates.
         /// </summary>
         [JsonPropertyName("items")]
-        public ICollection<UnityFormTemplate> Items { get; set; }
+        public ICollection<UnityFormTemplate>? Items { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -360,13 +360,13 @@ namespace HyRest.API
         /// The unique identifier of the Unity Form template.
         /// </summary>
         [JsonPropertyName("id")]
-        public string Id { get; set; }
+        public string? Id { get; set; }
 
         /// <summary>
         /// The localized name of the Unity Form template.
         /// </summary>
         [JsonPropertyName("name")]
-        public string Name { get; set; }
+        public string? Name { get; set; }
 
         /// <summary>
         /// The untranslated system name of the Unity Form template.
@@ -375,7 +375,7 @@ namespace HyRest.API
         /// <br/>header.
         /// </summary>
         [JsonPropertyName("systemName")]
-        public string SystemName { get; set; }
+        public string? SystemName { get; set; }
 
         /// <summary>
         /// The type of Unity Form template.
@@ -395,7 +395,7 @@ public UnityFormTemplateType Type { get; set; }
         /// The unique identifier of the document type for the Unity Form template.
         /// </summary>
         [JsonPropertyName("documentTypeId")]
-        public string DocumentTypeId { get; set; }
+        public string? DocumentTypeId { get; set; }
 
         /// <summary>
         /// The revision number for display and ordering purposes of the Unity Form template.
@@ -407,9 +407,9 @@ public UnityFormTemplateType Type { get; set; }
         /// The collection of form field definitions on the Unity Form template.
         /// </summary>
         [JsonPropertyName("formFieldDefinitions")]
-        public ICollection<CalculatedFieldDefinition> FormFieldDefinitions { get; set; }
+        public ICollection<CalculatedFieldDefinition>? FormFieldDefinitions { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -428,7 +428,7 @@ public UnityFormTemplateType Type { get; set; }
         /// The name of the definition.
         /// </summary>
         [JsonPropertyName("name")]
-        public string Name { get; set; }
+        public string? Name { get; set; }
 
         /// <summary>
         /// Returns whether or not the field is editable. The property will be Omitted if `includeFieldSecurityProperties` is false.
@@ -452,7 +452,7 @@ public UnityFormTemplateType Type { get; set; }
         /// The name of the field definition.
         /// </summary>
         [JsonPropertyName("name")]
-        public object Name { get; set; }
+        public object? Name { get; set; }
 
         /// <summary>
         /// Describes the type of data represented by the keyword type or field definition.
@@ -479,7 +479,7 @@ public UnityFormTemplateType Type { get; set; }
         [JsonPropertyName("dataType")]
 public FieldDefinitionDataType DataType { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -501,13 +501,13 @@ public FieldDefinitionDataType DataType { get; set; }
         /// The child (sub) nested table definition under the top nested table definition.
         /// </summary>
         [JsonPropertyName("childNestedTableDefinition")]
-        public NestedTableDefinition ChildNestedTableDefinition { get; set; }
+        public NestedTableDefinition? ChildNestedTableDefinition { get; set; }
 
         /// <summary>
         /// The collection of field definitions on the Unity Form template.
         /// </summary>
         [JsonPropertyName("fieldDefinitions")]
-        public ICollection<CalculatedFieldDefinition> FieldDefinitions { get; set; }
+        public ICollection<CalculatedFieldDefinition>? FieldDefinitions { get; set; }
 
     }
 
@@ -522,13 +522,13 @@ public FieldDefinitionDataType DataType { get; set; }
         /// The ID of the keyword type group associated with the Repeater.
         /// </summary>
         [JsonPropertyName("keywordTypeGroupId")]
-        public string KeywordTypeGroupId { get; set; }
+        public string? KeywordTypeGroupId { get; set; }
 
         /// <summary>
         /// The collection of field definitions on the Unity Form template.
         /// </summary>
         [JsonPropertyName("fieldDefinitions")]
-        public ICollection<CalculatedFieldDefinition> FieldDefinitions { get; set; }
+        public ICollection<CalculatedFieldDefinition>? FieldDefinitions { get; set; }
 
     }
 
@@ -576,31 +576,31 @@ public FieldDefinitionDataType DataType { get; set; }
         /// The unique identifier of the currency format, if applicable.
         /// </summary>
         [JsonPropertyName("currencyFormatId")]
-        public string CurrencyFormatId { get; set; }
+        public string? CurrencyFormatId { get; set; }
 
         /// <summary>
         /// The default value of the field, if applicable.
         /// </summary>
         [JsonPropertyName("defaultValue")]
-        public string DefaultValue { get; set; }
+        public string? DefaultValue { get; set; }
 
         /// <summary>
         /// The unique identifier of the keyword type, if applicable.
         /// </summary>
         [JsonPropertyName("keywordTypeId")]
-        public string KeywordTypeId { get; set; }
+        public string? KeywordTypeId { get; set; }
 
         /// <summary>
         /// The mask, if applicable.
         /// </summary>
         [JsonPropertyName("mask")]
-        public string Mask { get; set; }
+        public string? Mask { get; set; }
 
         /// <summary>
         /// The maximum length of the value field.
         /// </summary>
         [JsonPropertyName("maximumLength")]
-        public string MaximumLength { get; set; }
+        public string? MaximumLength { get; set; }
 
         /// <summary>
         /// The boolean value representing whether or not the value field is required.
@@ -612,13 +612,13 @@ public FieldDefinitionDataType DataType { get; set; }
         /// The workflow property represented by the value field definition.
         /// </summary>
         [JsonPropertyName("workflowProperty")]
-        public string WorkflowProperty { get; set; }
+        public string? WorkflowProperty { get; set; }
 
         /// <summary>
         /// The name of the field definition.
         /// </summary>
         [JsonPropertyName("name")]
-        public object Name { get; set; }
+        public new object? Name { get; set; }
 
         /// <summary>
         /// Describes the type of data represented by the keyword type or field definition.
@@ -658,21 +658,21 @@ public FieldDefinitionDataType DataType { get; set; }
         /// The unique identifier of the Unity Form template
         /// </summary>
         [JsonPropertyName("templateId")]
-        public string TemplateId { get; set; }
+        public string? TemplateId { get; set; }
 
         /// <summary>
         /// The unique id for the Unity Form Revision.
         /// </summary>
         [JsonPropertyName("revisionId")]
-        public string RevisionId { get; set; }
+        public string? RevisionId { get; set; }
 
         /// <summary>
         /// The collection of fields on the Unity Form
         /// </summary>
         [JsonPropertyName("formFields")]
-        public ICollection<Field> FormFields { get; set; }
+        public ICollection<Field>? FormFields { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -694,7 +694,7 @@ public FieldDefinitionDataType DataType { get; set; }
         /// The value of the field
         /// </summary>
         [JsonPropertyName("value")]
-        public string Value { get; set; }
+        public string? Value { get; set; }
 
     }
 
@@ -706,7 +706,7 @@ public FieldDefinitionDataType DataType { get; set; }
     {
 
         [JsonPropertyName("repeaterItems")]
-        public ICollection<RepeaterItem> RepeaterItems { get; set; }
+        public ICollection<RepeaterItem>? RepeaterItems { get; set; }
 
     }
 
@@ -718,9 +718,9 @@ public FieldDefinitionDataType DataType { get; set; }
         /// An array of fields.
         /// </summary>
         [JsonPropertyName("fields")]
-        public ICollection<Field> Fields { get; set; }
+        public ICollection<Field>? Fields { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -739,7 +739,7 @@ public FieldDefinitionDataType DataType { get; set; }
     {
 
         [JsonPropertyName("nestedTableItems")]
-        public ICollection<NestedTableItem> NestedTableItems { get; set; }
+        public ICollection<NestedTableItem>? NestedTableItems { get; set; }
 
     }
 
@@ -751,15 +751,15 @@ public FieldDefinitionDataType DataType { get; set; }
         /// The child (sub) nested table under the top nested table.
         /// </summary>
         [JsonPropertyName("childNestedTable")]
-        public NestedTable ChildNestedTable { get; set; }
+        public NestedTable? ChildNestedTable { get; set; }
 
         /// <summary>
         /// An array of fields.
         /// </summary>
         [JsonPropertyName("fields")]
-        public ICollection<Field> Fields { get; set; }
+        public ICollection<Field>? Fields { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -778,7 +778,7 @@ public FieldDefinitionDataType DataType { get; set; }
         /// The name of the field definition.
         /// </summary>
         [JsonPropertyName("definitionName")]
-        public string DefinitionName { get; set; }
+        public string? DefinitionName { get; set; }
 
     }
 
@@ -801,14 +801,14 @@ public FieldDefinitionDataType DataType { get; set; }
         /// <br/>for the problem type (e.g., using HTML).
         /// </summary>
         [JsonPropertyName("type")]
-        public System.Uri Type { get; set; }
+        public System.Uri? Type { get; set; }
 
         /// <summary>
         /// A short, human-readable summary of the problem type. It should
         /// <br/>not change from occurrence to occurrence of the problem.
         /// </summary>
         [JsonPropertyName("title")]
-        public string Title { get; set; }
+        public string? Title { get; set; }
 
         /// <summary>
         /// The HTTP status code generated by the origin server for this
@@ -823,7 +823,7 @@ public FieldDefinitionDataType DataType { get; set; }
         /// <br/>problem.
         /// </summary>
         [JsonPropertyName("detail")]
-        public string Detail { get; set; }
+        public string? Detail { get; set; }
 
         /// <summary>
         /// A URI reference that identifies the specific occurrence of
@@ -831,9 +831,9 @@ public FieldDefinitionDataType DataType { get; set; }
         /// <br/>if dereferenced.
         /// </summary>
         [JsonPropertyName("instance")]
-        public System.Uri Instance { get; set; }
+        public System.Uri? Instance { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties
@@ -857,9 +857,9 @@ public FieldDefinitionDataType DataType { get; set; }
         /// The object type of the schema specified for the request body or used for the response payload.          
         /// </summary>
         [JsonPropertyName("objectType")]
-        public string ObjectType { get; set; }
+        public string? ObjectType { get; set; }
 
-        private IDictionary<string, object> _additionalProperties;
+        private IDictionary<string, object>? _additionalProperties;
 
         [JsonExtensionData]
         public IDictionary<string, object> AdditionalProperties

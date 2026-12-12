@@ -76,8 +76,9 @@ public class StructToStringConverter<T> : JsonConverter<T>
             throw new JsonException("Expected a string for Type.");
 
         string strValue = reader.GetString() ?? string.Empty;
-        var item = T.MapByValue(strValue);
-        return (T)item;
+        return T.MapByValue(strValue) is T item
+            ? item
+            : throw new JsonException($"'{strValue}' is not a known {typeof(T).Name}.");
     }
     public override void Write(Utf8JsonWriter writer, T value, JsonSerializerOptions options)
     {
